@@ -80,7 +80,7 @@ export default function LandingPage() {
           <aside className="hero-feature-card" data-testid="sample-card" aria-labelledby="sample-title">
             <div className="hero-feature-card__top">
               <span className="status-dot" />
-              <span>ILLUSTRATIVE PROFILE</span>
+              <span>ILLUSTRATIVE EXAMPLE</span>
             </div>
             <p className="hero-feature-card__kicker">A life shaped by work and family</p>
             <h2 id="sample-title">{ARCHETYPE.nameEn}</h2>
