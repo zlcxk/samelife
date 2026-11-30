@@ -56,6 +56,13 @@ const CONTENT_TYPES: ContentType[] = [
   'composite_scenario',
 ];
 
+export const CONTENT_TYPE_LABELS: Record<ContentType, string> = {
+  statistical_fact: 'Statistical fact',
+  research_finding: 'Research finding',
+  real_case: 'Real case',
+  composite_scenario: 'Composite scenario',
+};
+
 const STIGMATIZING_TERMS = ['loser', 'low class', 'failed', 'inferior', 'subhuman'];
 
 function isNonEmpty(value: string): boolean {
@@ -101,6 +108,15 @@ export function validateArchetype(
 
   if (!isNonEmpty(archetype.nameEn) || !isNonEmpty(archetype.nameZh)) {
     issues.push({ path: 'name', message: 'Archetype needs English and Chinese names.' });
+  }
+  if (!isNonEmpty(archetype.region)) {
+    issues.push({ path: 'region', message: 'Archetype needs a region for Atlas filters.' });
+  }
+  if (archetype.occupationTags.length === 0) {
+    issues.push({ path: 'occupationTags', message: 'Archetype needs occupation tags.' });
+  }
+  if (archetype.lifeStageTags.length === 0) {
+    issues.push({ path: 'lifeStageTags', message: 'Archetype needs life-stage tags.' });
   }
   for (const term of STIGMATIZING_TERMS) {
     if (archetype.nameEn.toLowerCase().includes(term)) {

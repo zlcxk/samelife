@@ -1,6 +1,8 @@
 import { AppStateProvider } from './app/AppState';
 import { useRoute } from './app/router';
+import ArchetypePage from './pages/ArchetypePage';
 import AssessmentPage from './pages/AssessmentPage';
+import AtlasPage from './pages/AtlasPage';
 import LandingPage from './pages/LandingPage';
 import ModelCardPage from './pages/ModelCardPage';
 import PlaceholderPage from './pages/PlaceholderPage';
@@ -19,19 +21,9 @@ function RouterView() {
     case 'result':
       return <ResultPage />;
     case 'atlas':
-      return (
-        <PlaceholderPage
-          title="China Life Atlas"
-          description="The public archetype directory will appear here."
-        />
-      );
+      return <AtlasPage />;
     case 'archetype':
-      return (
-        <PlaceholderPage
-          title="Archetype profile"
-          description={`The public profile for ${route.id} will appear here.`}
-        />
-      );
+      return <ArchetypePage />;
     case 'postcard':
       return (
         <PlaceholderPage

@@ -276,6 +276,10 @@ export interface Archetype {
   nameEn: string;
   nameZh: string;
   domain: string;
+  region: string;
+  occupationTags: string[];
+  lifeStageTags: string[];
+  economyBand: string;
   summary: string;
   status: ContentState;
   contentVersion: string;

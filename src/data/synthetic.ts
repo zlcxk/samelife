@@ -11,6 +11,19 @@ import type {
 export const SYNTHETIC_NOTICE =
   'Synthetic fixture data. This is an illustrative Phase 0.5 prototype, not a real statistical dataset or a personal prediction.';
 
+export const ATLAS_DOMAINS = [
+  'Rural & Agricultural Life',
+  'Migrant & Mobile Life',
+  'Industrial & Skilled Labor',
+  'Platform & Gig Economy',
+  'Service & Care Work',
+  'County & Community Life',
+  'Salaried & Professional Life',
+  'Business & Self-Employment',
+  'Youth & Education',
+  'Retirement & Vulnerable Living',
+];
+
 export const INCOME_RANGES: Record<string, [number, number]> = {
   under_25k: [0, 25_000],
   '25_50k': [25_000, 50_000],
@@ -624,6 +637,10 @@ export const ARCHETYPE: Archetype = {
   nameEn: 'Factory Shift Worker Household',
   nameZh: '工厂轮班工人家庭',
   domain: 'Industrial & Skilled Labor',
+  region: 'Pearl River Delta',
+  occupationTags: ['manufacturing', 'shift work'],
+  lifeStageTags: ['mid career', 'family with children'],
+  economyBand: 'moderate income',
   summary: 'A household organized around rotating factory shifts, shared care, and housing near an industrial park.',
   status: 'Published',
   contentVersion: 'sample-archetype-1',

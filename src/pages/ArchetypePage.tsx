@@ -1,0 +1,186 @@
+import { ARCHETYPES, SOURCES, SYNTHETIC_NOTICE } from '../data/synthetic';
+import { useRoute, navigate } from '../app/router';
+import { CONTENT_TYPE_LABELS, LIFE_STORY_SECTIONS } from '../domain/content-model';
+import type { CompositePersona, LifeProfile } from '../domain/types';
+import { EmptyState } from '../ui/interaction';
+import { useDocumentMeta } from '../ui/meta';
+
+const PROFILE_LABELS: { key: keyof LifeProfile; label: string }[] = [
+  { key: 'definition', label: 'Definition' },
+  { key: 'inclusion', label: 'Inclusion' },
+  { key: 'exclusion', label: 'Exclusion' },
+  { key: 'population', label: 'Population' },
+  { key: 'demographics', label: 'Demographics' },
+  { key: 'work', label: 'Work' },
+  { key: 'income', label: 'Income' },
+  { key: 'assets', label: 'Assets and debt' },
+  { key: 'housing', label: 'Housing' },
+  { key: 'consumption', label: 'Consumption' },
+  { key: 'protection', label: 'Protection' },
+  { key: 'geography', label: 'Geography' },
+  { key: 'mobility', label: 'Mobility' },
+  { key: 'limitations', label: 'Data limitations' },
+];
+
+const PERSONA_LABELS: { key: keyof CompositePersona; label: string }[] = [
+  { key: 'background', label: 'Background' },
+  { key: 'work', label: 'Work' },
+  { key: 'income', label: 'Income' },
+  { key: 'housing', label: 'Housing' },
+  { key: 'family', label: 'Family' },
+  { key: 'daily', label: 'Daily life' },
+  { key: 'culture', label: 'Culture and free time' },
+  { key: 'hopes', label: 'Hopes' },
+  { key: 'challenges', label: 'Challenges' },
+];
+
+export default function ArchetypePage() {
+  const route = useRoute();
+  const archetype = ARCHETYPES.find(
+    (item) => item.id === (route.name === 'archetype' ? route.id : '') && item.status === 'Published',
+  );
+
+  useDocumentMeta({
+    title: archetype ? `${archetype.nameEn} — SAME LIFE` : 'Profile not found — SAME LIFE',
+    description: archetype?.summary ?? 'This profile is not published.',
+    type: 'article',
+  });
+
+  if (!archetype) {
+    return (
+      <EmptyState
+        title="Profile not found or not published"
+        description="Published profiles appear in the Atlas. Draft profiles are not public."
+        actionLabel="Back to the Atlas"
+        onAction={() => navigate({ name: 'atlas' })}
+      />
+    );
+  }
+
+  const sourceById = new Map(SOURCES.map((source) => [source.id, source]));
+  const evidenceById = new Map(archetype.evidence.map((evidence) => [evidence.id, evidence]));
+
+  return (
+    <article className="archetype-page" data-testid="archetype-page" aria-labelledby="archetype-title">
+      <p className="eyebrow">{archetype.domain}</p>
+      <h1 id="archetype-title">{archetype.nameEn}</h1>
+      <p className="sample-card__zh" lang="zh-CN">
+        {archetype.nameZh}
+      </p>
+      <p className="hero__lede">{archetype.summary}</p>
+      <p className="hero__boundary">A population-level comparison, not a personal prediction.</p>
+      <p className="notice">{SYNTHETIC_NOTICE}</p>
+
+      <section aria-labelledby="life-profile-title" data-testid="life-profile">
+        <h2 id="life-profile-title">Life Profile</h2>
+        <dl className="profile-list">
+          {PROFILE_LABELS.map(({ key, label }) => (
+            <div key={key}>
+              <dt>{label}</dt>
+              <dd>{archetype.lifeProfile[key]}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section aria-labelledby="life-story-title" data-testid="life-story">
+        <h2 id="life-story-title">Life Story</h2>
+        {LIFE_STORY_SECTIONS.map((section) => (
+          <div key={section.id} className="story-section">
+            <h3>{section.label}</h3>
+            <p>{archetype.lifeStory.sections[section.id]}</p>
+          </div>
+        ))}
+      </section>
+
+      <section aria-labelledby="personas-title">
+        <h2 id="personas-title">Composite Personas</h2>
+        <p>These are illustrative profiles, not real interviewees.</p>
+        <div className="persona-grid">
+          {archetype.personas.map((persona) => (
+            <article className="persona-card" key={persona.id} data-testid={`persona-${persona.id}`}>
+              <p className="eyebrow">{persona.label}</p>
+              <h3>{persona.name}</h3>
+              <dl className="persona-list">
+                {PERSONA_LABELS.map(({ key, label }) => (
+                  <div key={key}>
+                    <dt>{label}</dt>
+                    <dd>{persona[key]}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p className="evidence-links">
+                Evidence:{' '}
+                {persona.evidenceIds.map((evidenceId) => {
+                  const evidence = evidenceById.get(evidenceId);
+                  return evidence ? (
+                    <a key={evidenceId} href={`#evidence-${evidenceId}`}>
+                      {evidenceId}
+                    </a>
+                  ) : null;
+                })}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="life-cards-title">
+        <h2 id="life-cards-title">Life details</h2>
+        <div className="life-card-grid">
+          {archetype.lifeCards.map((card) => {
+            const evidence = evidenceById.get(card.evidenceId);
+            const source = evidence ? sourceById.get(evidence.sourceId) : undefined;
+            return (
+              <article className="life-card" key={card.id} data-testid={`life-card-${card.id}`}>
+                <p className="eyebrow">{CONTENT_TYPE_LABELS[card.contentType]}</p>
+                <h3>{card.title}</h3>
+                <p>{card.body}</p>
+                {evidence ? (
+                  <p className="life-card__source">
+                    {evidence.claim} {source?.title} · {evidence.referenceYear} · {evidence.region}
+                  </p>
+                ) : null}
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section aria-labelledby="media-title">
+        <h2 id="media-title">Images</h2>
+        <div className="media-grid">
+          {archetype.media.map((asset) => (
+            <figure key={asset.id} data-testid={`media-${asset.id}`}>
+              <div className="media-placeholder" role="img" aria-label={asset.alt}>
+                <span>{asset.kind === 'ai_illustration' ? 'AI illustration' : 'Illustrative image'}</span>
+              </div>
+              <figcaption>
+                {asset.source} · {asset.author} · {asset.license}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      <details className="evidence-register" aria-labelledby="evidence-title">
+        <summary id="evidence-title">Evidence register</summary>
+        <ul>
+          {archetype.evidence.map((evidence) => {
+            const source = sourceById.get(evidence.sourceId);
+            return (
+              <li key={evidence.id} id={`evidence-${evidence.id}`} data-testid={`evidence-${evidence.id}`}>
+                <strong>{CONTENT_TYPE_LABELS[evidence.contentType]}</strong> {evidence.claim}{' '}
+                {source?.title} · {evidence.referenceYear} · {evidence.region}
+              </li>
+            );
+          })}
+        </ul>
+      </details>
+
+      <a className="text-link" href="#/atlas">
+        Back to the Atlas
+      </a>
+    </article>
+  );
+}
