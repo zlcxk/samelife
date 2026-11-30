@@ -12,3 +12,4 @@ evidence/IR-002/playwright-report/
 evidence/IR-002/test-results/
 !evidence/IR-002/*.log
 !evidence/IR-003/*.log
+!evidence/IR-004/*.log

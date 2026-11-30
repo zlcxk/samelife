@@ -5,7 +5,7 @@
 
 ## 状态
 
-进行中
+部分完成
 
 ## 意图
 
@@ -23,12 +23,12 @@
 
 ## 交付项
 
-- [ ] Basic Assessment 采集年龄带、宽泛美国地区、城乡、家庭规模、教育、就业、收入、稳定性和住房
-- [ ] 收入者数量和社会保障移入 Detailed Assessment，Basic 仍保持 10–12 题
-- [ ] NormalizedProfile 保存年龄带和宽泛地区，缺失时降低覆盖度
-- [ ] MappingResult 提供 whyMatch、confidenceBasis 和 materialDifferences
-- [ ] 结果页展示“Why this match”、纯语言证据充分度、关键差异和角色视觉预览
-- [ ] assessment/mapping 规约、核心体验契约文本、README 和证据更新
+- [x] Basic Assessment 采集年龄带、宽泛美国地区、城乡、家庭规模、教育、就业、收入、稳定性和住房
+- [x] 收入者数量和社会保障移入 Detailed Assessment，Basic 仍保持 10–12 题
+- [x] NormalizedProfile 保存年龄带和宽泛地区，缺失时降低覆盖度
+- [x] MappingResult 提供 whyMatch、confidenceBasis 和 materialDifferences
+- [x] 结果页展示“Why this match”、纯语言证据充分度、关键差异和角色视觉预览
+- [x] assessment/mapping 规约、核心体验契约文本、README 和证据更新
 - [ ] 真实角色库和用户研究仍待执行
 
 ## 任务
@@ -57,7 +57,7 @@
 
 - `verification-matrix.md`：assessment/mapping 条目与测试的映射。
 - 测试日志、结果页截图和 commit SHA。
-- `core-experience-contract.md`：Basic/Detailed 问题审计、映射结果契约和角色模板。
+- `../validation/phase-0-5/core-experience-contract.md`：Basic/Detailed 问题审计、映射结果契约和角色模板。
 
 验证规则：
 
@@ -67,3 +67,14 @@
 - 角色预览必须明确为 illustrative；不得把合成 role 冒充真实研究。
 - 未执行的真实角色/用户研究保持未完成。
 - 业务逻辑不明或需要改变对外行为时，先确认再修订规约。
+
+## 执行结果
+
+- 核心体验代码执行于 `a24d43ef6afec5811acefab36c54dce1e20dbc66`。
+- `npm run typecheck`、`npm run lint`、`npm run test`、`npm run build`、`npm run test:e2e`、`npm run test:a11y`、`npm run test:responsive`、`npm run test:research` 和 `npx @sublang/spex lint` 均退出 0。
+- Vitest：16 个测试文件、72 个测试通过。
+- Playwright：15 个端到端测试通过；3 个 axe 测试通过，0 个 WCAG A/AA 违规；7 个响应式测试通过；2 个研究导出测试通过。
+- 结果页截图和完整闭环截图见 `evidence/IR-004/`。
+- Basic Assessment 保持 12 题；年龄带和地区已采集；`earners`/`protection` 已移入 Detailed。
+- 结果页展示 whyMatch、confidenceBasis、关键差异和角色视觉预览，且不显示百分比。
+- 真实角色库、三到八个试点角色、真实图片和用户测试仍未执行。

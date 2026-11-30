@@ -48,6 +48,8 @@ Do not use the older logs as proof for the latest UI.
 
 Research instrumentation evidence is in [`evidence/IR-003/`](evidence/IR-003/), including an anonymized sample export and the analytics-14/15/16/17 mapping.
 
+Core experience alignment evidence is in [`evidence/IR-004/`](evidence/IR-004/): Basic Assessment age band/region, mapping explanation, plain-language evidence basis, result screenshot and the assessment/mapping verification matrix.
+
 ## Research session export
 
 The Studio page (`/#/studio`, direct URL only) provides an **anonymized research session export** for WP-2 and WP-5.
@@ -61,9 +63,9 @@ The export contains a random session ID, `prototype` environment, build version,
 | --- | --- |
 | Home | Mobbin-inspired discovery layout, illustrative example, prototype/synthetic notice, privacy entry, one primary CTA |
 | Atlas | Published-only discovery directory, keyword search, domain/region/life-stage filters, no social ranking |
-| Assessment | 12-question Quick Profile, optional Deeper branch, Skip/Prefer not to say, progress, profile review |
+| Assessment | 12-question Basic Profile with age band, broad US region, settlement, household, education, work, income and housing; optional Detailed branch with earners, protection and conditional follow-ups |
 | Mapping | Normalization, origin percentiles, weighted fixture matching, four separate confidence fields, stop rules, model card, versioned results |
-| Result | Primary match, similar/different/not-comparable dimensions, feedback, save/delete controls |
+| Result | Primary match, why-match explanation, Strong/Moderate/Exploratory evidence basis, material differences, role preview, feedback and save/delete controls |
 | Role detail | Life Profile, Life Story, personas, life cards, evidence and media credits |
 | Postcard | Template, field toggles, preview, SVG download, link copy, confirmation before public sharing |
 | Shared card | Public route with only approved card fields; no raw answers or editing controls |
@@ -98,8 +100,10 @@ evidence/     verification logs and matrices
 | WP-5 Postcard sharing test | Pending; experiment template only |
 | WP-6 Cost, privacy and compliance | Pending; register templates only |
 | WP-7 Go / Revise / Stop | Not decided |
+| Core experience alignment (v0.2 Phase A/C) | Engineering contract implemented; real role library and user testing pending |
 
 See [`validation/phase-0-5/`](validation/phase-0-5/) for the work-package status and templates.
+The core experience audit, mapping result contract and role template are in [`core-experience-contract.md`](validation/phase-0-5/core-experience-contract.md).
 
 ## Scope and limits
 
