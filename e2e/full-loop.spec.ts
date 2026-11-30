@@ -6,9 +6,7 @@ test('completes the privacy-safe core loop', async ({ page, context }) => {
   await page.goto('/');
 
   await expect(page.getByRole('heading', { name: 'SAME LIFE' })).toBeVisible();
-  await expect(page.getByTestId('boundary-notice')).toContainText(
-    'not a personal prediction',
-  );
+  await expect(page.getByTestId('boundary-notice')).toHaveCount(0);
 
   await completeToResult(page);
   await expect(page.getByTestId('primary-match')).toContainText(
