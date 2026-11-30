@@ -1,0 +1,11 @@
+
+> same-life@0.1.0 test:research
+> playwright test e2e/research.spec.ts
+
+
+Running 2 tests using 2 workers
+
+  ok 2 [chromium] › e2e\research.spec.ts:49:1 › records a skipped question without recording its answer (1.3s)
+  ok 1 [chromium] › e2e\research.spec.ts:18:1 › exports an anonymized research session without answer values (3.8s)
+
+  2 passed (5.1s)

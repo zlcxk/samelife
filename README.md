@@ -62,11 +62,11 @@ The export contains a random session ID, `prototype` environment, build version,
 | Area | Behavior |
 | --- | --- |
 | Home | Mobbin-inspired discovery layout, illustrative example, prototype/synthetic notice, privacy entry, one primary CTA |
-| Atlas | Published-only discovery directory, keyword search, domain/region/life-stage filters, no social ranking |
+| Atlas | Published-only discovery directory with three illustrative pilot roles, keyword search, domain/region/life-stage filters, no social ranking |
 | Assessment | 12-question Basic Profile with age band, broad US region, settlement, household, education, work, income and housing; optional Detailed branch with earners, protection and conditional follow-ups |
 | Mapping | Normalization, origin percentiles, weighted fixture matching, four separate confidence fields, stop rules, model card, versioned results |
 | Result | Primary match, why-match explanation, Strong/Moderate/Exploratory evidence basis, material differences, role preview, feedback and save/delete controls |
-| Role detail | Life Profile, Life Story, personas, life cards, evidence and media credits |
+| Role detail | Life Profile, Life Story, personas, life cards with truth labels, evidence, updated date and media credits |
 | Postcard | Template, field toggles, preview, SVG download, link copy, confirmation before public sharing |
 | Shared card | Public route with only approved card fields; no raw answers or editing controls |
 | Content studio | Source registry, evidence, state machine, versioning, dependency checks, feedback queue, cost records; not in public navigation |
@@ -100,7 +100,8 @@ evidence/     verification logs and matrices
 | WP-5 Postcard sharing test | Pending; experiment template only |
 | WP-6 Cost, privacy and compliance | Pending; register templates only |
 | WP-7 Go / Revise / Stop | Not decided |
-| Core experience alignment (v0.2 Phase A/C) | Engineering contract implemented; real role library and user testing pending |
+| Core experience alignment (v0.2 Phase A/C) | Engineering contract implemented; user testing pending |
+| Pilot role library (v0.2 Phase B) | Three illustrative roles implemented; real research and image rights pending |
 
 See [`validation/phase-0-5/`](validation/phase-0-5/) for the work-package status and templates.
 The core experience audit, mapping result contract and role template are in [`core-experience-contract.md`](validation/phase-0-5/core-experience-contract.md).

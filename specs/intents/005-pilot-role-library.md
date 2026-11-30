@@ -5,7 +5,7 @@
 
 ## 状态
 
-进行中
+部分完成
 
 ## 意图
 
@@ -23,13 +23,13 @@
 
 ## 交付项
 
-- [ ] 新增 County Service Worker 完整角色样板
-- [ ] 新增 Rural Commuting Household 完整角色样板
-- [ ] 3 个角色均发布到 Atlas，并链接映射候选
-- [ ] Life Card 和 Evidence Item 带三类编辑标签
-- [ ] Archetype 记录最后编辑日期
-- [ ] 角色页显示真实性标签和示意图片
-- [ ] content-model 规约、测试、README 和证据更新
+- [x] 新增 County Service Worker 完整角色样板
+- [x] 新增 Rural Commuting Household 完整角色样板
+- [x] 3 个角色均发布到 Atlas，并链接映射候选
+- [x] Life Card 和 Evidence Item 带三类编辑标签
+- [x] Archetype 记录最后编辑日期
+- [x] 角色页显示真实性标签和示意图片
+- [x] content-model 规约、测试、README 和证据更新
 - [ ] 真实角色研究、授权和用户测试仍待执行
 
 ## 任务
@@ -67,3 +67,13 @@
 - 合成角色必须标记为 illustrative/synthetic，不得冒充真实研究。
 - 图片必须标记为 prototype-only；授权核验仍未完成。
 - 未执行的真实研究和用户测试保持未完成。
+
+## 执行结果
+
+- 角色库实现与测试执行于 `dfe80a9929d8dd8ebdb67f73d04bb46303b5605f`。
+- `npm run typecheck`、`npm run lint`、`npm run test`、`npm run build`、`npm run test:e2e`、`npm run test:a11y`、`npm run test:responsive`、`npm run test:research` 和 `npx @sublang/spex lint` 均退出 0。
+- Vitest：16 个测试文件、75 个测试通过。
+- Playwright：16 个端到端测试通过；3 个 axe 测试通过，0 个 WCAG A/AA 违规；7 个响应式测试通过；2 个研究导出测试通过。
+- Atlas 显示 3 个发布角色；服务角色展示 Supported fact、Reasoned synthesis 和 Illustrative detail 三类标签；三个角色均有最后编辑日期。
+- 截图见 `evidence/IR-005/atlas-three-roles.png`、`role-service-1440.png` 和 `role-rural-1440.png`。
+- 角色内容为合成样板，不是真实研究成果；图片为 prototype-only 占位素材。

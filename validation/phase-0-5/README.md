@@ -14,7 +14,7 @@ Templates and blank matrices are not evidence that research, licensing, content 
 | WP-1 User value and concept research | Pending | [`research-protocol.md`](research-protocol.md) |
 | WP-2 Quick / Deeper usability | Pending; anonymous instrumentation available | [`research-protocol.md`](research-protocol.md), [`IR-003`](../../specs/intents/003-research-instrumentation.md) |
 | WP-3 Data rights and mapping spike | Pending | [`data-rights-register.md`](data-rights-register.md), [`variable-crosswalk.md`](variable-crosswalk.md) |
-| WP-4 Archetype content sample | Pending | [`content-sample.md`](content-sample.md) |
+| WP-4 Archetype content sample | Three illustrative pilot roles implemented; real research pending | [`content-sample.md`](content-sample.md), [`core-experience-contract.md`](core-experience-contract.md) |
 | WP-5 Postcard and sharing test | Pending; share channels are instrumented | [`share-experiment.md`](share-experiment.md), [`IR-003`](../../specs/intents/003-research-instrumentation.md) |
 | WP-6 Cost, privacy and compliance | Pending | [`cost-and-compliance.md`](cost-and-compliance.md), [`media-rights-register.md`](media-rights-register.md) |
 | WP-7 Go / Revise / Stop | Not started | [`decision-record.md`](decision-record.md) |

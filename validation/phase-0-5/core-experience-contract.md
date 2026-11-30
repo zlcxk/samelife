@@ -75,7 +75,7 @@ Target role fields from the PRD:
 | mapping_features | `CandidateGroup` dimensions |
 | evidence_notes | `evidence` + source records |
 | confidence | candidate data/content confidence |
-| updated_at | Not yet a separate field |
+| updated_at | `Archetype.updatedAt` |
 
 Editorial labels:
 
@@ -83,10 +83,22 @@ Editorial labels:
 - **Reasoned synthesis**: cautious interpretation across evidence.
 - **Illustrative detail**: fictional or composite material used to make the story tangible.
 
+### Pilot roles
+
+Three illustrative pilot roles are published:
+
+| Role | Domain | Content status |
+| --- | --- | --- |
+| Factory Shift Worker Household | Industrial & Skilled Labor | Synthetic; 2 personas, 6 life cards, 4 images |
+| County Service Worker | Service & Care Work | Synthetic; 2 personas, 6 life cards, 4 images |
+| Rural Commuting Household | Rural & Agricultural Life | Synthetic; 2 personas, 6 life cards, 4 images |
+
+Each life card and evidence item carries `Supported fact`, `Reasoned synthesis` or `Illustrative detail`.
+Each role has a last-edited date.
+
 ### Known gaps
 
-- Only one synthetic archetype is published; the PRD asks for 3 pilot roles.
-- The role record lacks a first-class `updated_at` and editorial-label field.
+- The three pilot roles are illustrative/synthetic, not researched roles; the PRD's real research and source-note packs are pending.
 - The current images are prototype-only Unsplash placeholders with unverified production rights.
 - No real role research, source-note pack or user story test has been completed.
 
@@ -95,7 +107,7 @@ Editorial labels:
 | Phase | Status |
 | --- | --- |
 | A — Core model alignment | Engineering contract implemented; research review pending |
-| B — Pilot China role library | Pending; no real pilot roles produced |
+| B — Pilot China role library | Three illustrative pilot roles implemented; real research and source packs pending |
 | C — Basic assessment and mapping refinement | Implemented for fixture mapping; user testing pending |
 | D — Detailed assessment | Conditional branches exist; value testing pending |
 | E — End-to-end validation | Pending |
