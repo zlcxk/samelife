@@ -37,6 +37,10 @@ describe('Atlas and archetype pages', () => {
     expect(screen.getByTestId('archetype-page')).toBeInTheDocument();
     expect(screen.getByTestId('life-profile')).toHaveTextContent('Definition');
     expect(screen.getByTestId('life-story')).toHaveTextContent('Where Home Is');
+    expect(screen.getByTestId('life-story')).toHaveTextContent('Home & Family');
+    expect(screen.getByTestId('life-story')).toHaveTextContent('Work & Money');
+    expect(screen.getByTestId('life-story')).toHaveTextContent('Everyday Life');
+    expect(screen.getByTestId('life-story')).toHaveTextContent('Hopes & Choices');
     expect(screen.getByTestId('persona-persona-mei')).toHaveTextContent('Composite Persona');
     expect(screen.getByTestId('persona-persona-jun')).toHaveTextContent('Illustrative Profile');
     expect(screen.getByTestId('life-card-lc-1')).toHaveTextContent('Research finding');
