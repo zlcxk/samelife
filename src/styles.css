@@ -2002,9 +2002,20 @@ main {
 
   .landing-trust {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 12px;
     margin: 4px 0 48px;
     padding: 18px;
+  }
+
+  .landing-trust > div + div {
+    padding: 12px 0 0;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .method-points > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
   }
 
   .landing-domain-grid {
