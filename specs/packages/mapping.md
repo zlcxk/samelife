@@ -79,6 +79,10 @@
 
 当映射返回试点 fixture 结果，结果应统一标记为 `Exploratory match`，用简短理由说明实际参与当前距离计算的维度，列出关键差异和不可比维度，并提供已发布角色的视觉预览，不显示 `Strong basis`、`Moderate basis`、`High confidence` 或相似度百分比。
 
+### mapping-24
+
+当映射计算距离、覆盖度、Why this match 和 material differences，映射应只使用 `mapping_input` 与候选数据；profile-only 字段缺失不得进入 whyMatch、materialDifferences 或候选排序。
+
 ## 验证
 
 ### mapping-17
@@ -104,3 +108,7 @@
 ### mapping-23
 
 给定一次试点 fixture 主匹配结果，当验证检查结果解释和状态表达，映射验证应断言结果标记为 Exploratory match，whyMatch 只包含实际参与距离计算的维度，关键差异、不可比维度和已发布角色视觉预览可见，且不包含 Strong/Moderate basis、High confidence、相似度百分比或个人等价宣称 [[mapping-4](#mapping-4)] [[mapping-5](#mapping-5)] [[mapping-22](#mapping-22)]。
+
+### mapping-25
+
+给定访客只缺少 profile-only 字段或缺少一个 mapping input，当验证比较候选距离、排序、whyMatch 和 materialDifferences，映射验证应断言 profile-only 缺失不改变任何映射输出，mapping input 缺失只影响对应映射维度 [[mapping-24](#mapping-24)]。

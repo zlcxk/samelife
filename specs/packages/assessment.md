@@ -69,6 +69,18 @@
 
 当基础问卷采集家庭信息，测评应新增且仅新增一个家庭结构问题并保留家庭人数问题；家庭结构选项应覆盖独居、与伴侣同住、与伴侣及孩子同住、单亲家庭、多代同堂、合住、其他和 Prefer not to say，且不得根据家庭人数推断家庭结构。
 
+### assessment-19
+
+当测评计算覆盖度并提交映射，测评应按字段用途区分 `mapping_input`、`profile_only` 和 `conditional_context`，并分别记录 `missingMappingDimensions` 与 `missingProfileFields`；只有 `mapping_input` 缺失应影响 mapping coverage、距离、候选排序或匹配原因。
+
+### assessment-20
+
+当测评采集收入，Basic 和 Deeper 的收入题应以年度、税前 USD 区间表述，并移除独立的 `tax_basis` 和 `income_period` 追问。
+
+### assessment-21
+
+当测评提供跳过和不披露，测评应区分 Skip this question 与 Prefer not to say；前者不记录回答值，后者记录独立 declined 状态，两者分别产生 `question_skipped` 与 `question_declined` 事件。
+
 ## 验证
 
 ### assessment-12
@@ -89,4 +101,16 @@
 
 ### assessment-17
 
-给定访客完成 Quick Profile，当验证检查题目、题目分组和标准化画像，测评验证应断言 Quick Profile 为 10–12 题并包含年龄带、宽泛地区、城乡、家庭规模、家庭结构、教育、就业、收入、稳定性和住房，生命周期、收入者数量和社会保障出现在 Deeper Profile，年龄带、地区或家庭结构缺失时计入缺失维度，且不以平均值填补 [[assessment-1](#assessment-1)] [[assessment-7](#assessment-7)] [[assessment-16](#assessment-16)] [[assessment-18](#assessment-18)]。
+给定访客完成 Quick Profile，当验证检查题目、题目分组和标准化画像，测评验证应断言 Quick Profile 为 10–12 题并包含年龄带、宽泛地区、城乡、家庭规模、家庭结构、教育、就业、收入、稳定性和住房，生命周期、收入者数量和社会保障出现在 Deeper Profile，年龄带、地区或家庭结构缺失时计入画像缺失字段，且不以平均值填补 [[assessment-1](#assessment-1)] [[assessment-7](#assessment-7)] [[assessment-16](#assessment-16)] [[assessment-18](#assessment-18)]。
+
+### assessment-22
+
+给定访客只跳过年龄、地区、职业或家庭结构等 profile-only 字段，当验证比较该结果与全部填写的结果，测评验证应断言 mapping coverage、映射距离、候选排序和 Why this match 不因这些字段缺失而改变 [[assessment-19](#assessment-19)]。
+
+### assessment-23
+
+给定访客查看收入和收入补充问题，当验证检查题干、选项和 Deeper 流程，测评验证应断言收入为年度税前 USD 区间，且不再出现 tax_basis 或 income_period 问题 [[assessment-20](#assessment-20)]。
+
+### assessment-24
+
+给定访客分别跳过和拒绝披露同一问题，当验证检查回答状态、mapping coverage 和分析事件，测评验证应断言 Skip 不记录回答值、Prefer not to say 记录独立 declined 状态、两者都不参与距离计算，并分别产生 question_skipped 与 question_declined 事件 [[assessment-21](#assessment-21)]。

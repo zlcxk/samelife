@@ -41,6 +41,7 @@ meta.md       规约的规约
 | [DR-012](decisions/012-next-iteration-core-content.md) | 012-next-iteration-core-content.md | v0.3 首页收敛、探索性结果、地理/公共支持与家庭结构 |
 | [DR-013](decisions/013-home-editorial-refinement.md) | 013-home-editorial-refinement.md | 首页大标题、无配图与顶部入口收敛 |
 | [DR-014](decisions/014-centered-hero-layout.md) | 014-centered-hero-layout.md | 首页居中大标题、注释与入口布局 |
+| [DR-015](decisions/015-v0-4-core-logic-and-postcard.md) | 015-v0-4-core-logic-and-postcard.md | v0.4 映射语义、真实性边界与明信片成品化 |
 
 ## 规约包
 

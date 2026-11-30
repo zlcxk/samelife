@@ -68,6 +68,10 @@
 
 当角色页展示地理画像和公共支持，页面应显示居住地、工作地、通勤关系以及公共支持项目的状态、资格条件和限制；字段缺失时使用安全降级，不生成虚假地址或政策资格。
 
+### atlas-17
+
+当角色页展示 Life Story，页面应将故事字段归并为 Home & Family、Work & Money、Where They Live & Work、Everyday Life 和 Hopes & Choices，并减少与 Life details 的重复；Group profile 应作为折叠补充资料。
+
 ## 验证
 
 ### atlas-11
@@ -89,3 +93,7 @@
 ### atlas-16
 
 给定角色页包含地理画像和公共支持，当验证检查这些区块，Atlas 验证应断言居住地、工作地、通勤关系和公共支持状态可见，公共支持带有资格/限制说明，字段缺失时页面不渲染虚假地址、企业或资格结论 [[atlas-15](#atlas-15)]。
+
+### atlas-18
+
+给定角色页展示 Life Story，当验证检查叙事分组、重复内容和折叠资料，Atlas 验证应断言五个叙事章节可见，Life details 不与主故事重复同一信息，Group profile 作为折叠补充出现 [[atlas-17](#atlas-17)]。

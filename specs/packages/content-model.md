@@ -97,6 +97,14 @@
 
 当角色展示公共支持，每个项目应标记 `system_available`、`potentially_applicable` 或 `illustrative_scenario`，并说明资格因素、适用范围和限制；不得把可能适用写成实际享有。
 
+### content-model-23
+
+当内容引用来源，由 synthetic `SourceRecord` 或 `EvidenceItem` 支撑的内容应只标记为 `illustrative_detail`；`supported_fact` 和 `reasoned_synthesis` 应只引用可追溯的非合成来源。
+
+### content-model-25
+
+当角色展示公共支持，`system_available` 或 `potentially_applicable` 项目应引用已存在的非合成 evidence；合成来源或缺少真实来源的项目应标记为 `illustrative_scenario`，且每个 `evidenceId` 都应能解析。
+
 ## 验证
 
 ### content-model-13
@@ -126,3 +134,11 @@
 ### content-model-22
 
 给定一个角色包含公共支持项目，当验证检查状态和文案，内容模型验证应断言每个项目使用 system available、potentially applicable 或 illustrative scenario 之一，并带有资格因素、适用范围或限制，且没有把可能适用写成实际享有 [[content-model-21](#content-model-21)]。
+
+### content-model-24
+
+给定角色内容引用合成来源，当验证检查 Evidence Item 和 Life Card 的编辑标签，内容模型验证应断言它们只使用 Illustrative Detail，且不存在由合成来源支撑的 Supported Fact 或 Reasoned Synthesis [[content-model-23](#content-model-23)]。
+
+### content-model-26
+
+给定角色展示公共支持项目，当验证检查状态、evidence 引用和来源类型，内容模型验证应断言每个 evidenceId 可解析，system available 或 potentially applicable 项目引用非合成来源，合成或无来源项目标记为 Illustrative Scenario，且没有把可能适用写成实际享有 [[content-model-25](#content-model-25)]。
