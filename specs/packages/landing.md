@@ -13,7 +13,7 @@
 
 ### landing-1
 
-当访客加载首页，首页应展示价值主张、样板结果或故事、隐私承诺、方法入口和 1 个主 CTA。
+当访客加载首页，首页应展示大标题 `Your life, seen from another side.`、一句价值表达、隐私承诺、方法入口和 1 个主 CTA。
 
 ### landing-2
 
@@ -41,13 +41,13 @@
 
 ### landing-11
 
-当访客加载首页，首页应只保留 SAME LIFE 标题、一句价值表达、主入口、Atlas 次入口、主视觉和必要的隐私/原型说明，不得包含 How it works、重复 CTA 或重复领域卡片。
+当访客加载首页，首页应只保留大标题 `Your life, seen from another side.`、一句价值表达、主入口、Atlas 次入口和必要的隐私/原型说明，不得包含主视觉配图、How it works、重复 CTA、重复领域卡片或顶部重复入口。
 
 ## 验证
 
 ### landing-8
 
-给定首次访客加载首页，当验证检查首屏内容和样板结果，首页验证应断言价值主张、样板结果或故事、隐私承诺、方法入口和 1 个主 CTA 可见，样板结果标记为例示且说明当前结果为原型演示数据，不呈现为访客结果，边界说明区分人口层面比较与移居预测，且没有中国生活更便宜或更好的宣称 [[landing-1](#landing-1)] [[landing-4](#landing-4)] [[landing-5](#landing-5)]。
+给定首次访客加载首页，当验证检查首屏内容，首页验证应断言大标题、价值表达、隐私承诺、方法入口和 1 个主 CTA 可见，首页不展示主视觉配图或样板结果，边界说明区分人口层面比较与移居预测，且没有中国生活更便宜或更好的宣称 [[landing-1](#landing-1)] [[landing-4](#landing-4)] [[landing-5](#landing-5)] [[landing-11](#landing-11)]。
 
 ### landing-9
 
@@ -59,4 +59,4 @@
 
 ### landing-12
 
-给定首次访客加载首页和顶部导航，当验证检查首屏内容，首页验证应断言页面只保留标题、价值表达、主入口、Atlas 次入口、主视觉和必要说明，不存在 How it works、重复 CTA 或重复领域卡片，Atlas 仍可从首页进入 [[landing-3](#landing-3)] [[landing-7](#landing-7)] [[landing-11](#landing-11)]。
+给定首次访客加载首页和顶部导航，当验证检查首屏内容，首页验证应断言页面只保留大标题、价值表达、主入口、Atlas 次入口和必要说明，不存在主视觉配图、How it works、重复 CTA、重复领域卡片或顶部重复入口，Atlas 仍可从首页进入 [[landing-3](#landing-3)] [[landing-7](#landing-7)] [[landing-11](#landing-11)]。

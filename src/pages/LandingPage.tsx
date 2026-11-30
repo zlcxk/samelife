@@ -5,9 +5,6 @@ import { analytics } from '../app/services';
 import { Button } from '../ui/interaction';
 import { useDocumentMeta } from '../ui/meta';
 
-const HERO_IMAGE =
-  'https://images.unsplash.com/photo-1697859654964-3efe30b6f1ec?auto=format&fit=crop&w=1600&q=85';
-
 export default function LandingPage() {
   const { startAssessment } = useApp();
 
@@ -25,9 +22,9 @@ export default function LandingPage() {
     <div className="landing landing--redesign" data-testid="landing">
       <section className="landing-hero" aria-labelledby="landing-title">
         <div className="landing-hero__copy">
-          <h1 id="landing-title">SAME LIFE</h1>
+          <h1 id="landing-title">Your life, seen from another side.</h1>
           <p className="landing-hero__lede">
-            Understand your social position and explore a comparable life in China.
+            Discover a life in China shaped by circumstances similar to yours.
           </p>
           <div className="hero__actions">
             <Button onClick={startAssessment} data-testid="start-assessment">
@@ -40,17 +37,6 @@ export default function LandingPage() {
             >
               Explore all lives
             </Button>
-          </div>
-        </div>
-
-        <div className="landing-hero__visual">
-          <div className="hero-photo-wrap">
-            <img
-              className="hero-photo"
-              src={HERO_IMAGE}
-              alt="A busy commercial street in Shanghai at night"
-              fetchPriority="high"
-            />
           </div>
         </div>
       </section>
@@ -70,7 +56,6 @@ export default function LandingPage() {
           Privacy & methodology <span aria-hidden="true">↗</span>
         </a>
       </section>
-      <p className="image-note">Photography is illustrative.</p>
     </div>
   );
 }

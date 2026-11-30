@@ -9,6 +9,8 @@
 
 本 DR 对齐 [SAME LIFE 下一阶段 PRD v0.3](../../SAME_LIFE_Next_Iteration_PRD_v0.3.md)；PRD 为 P0 本阶段范围。
 
+首页标题、配图和顶部导航部分由 [DR-013](013-home-editorial-refinement.md) 部分修订；其余决策保持有效。
+
 ## 背景
 
 - 首页仍包含 How it works、领域卡片和重复 CTA，稀释了开始画像和 Atlas 两个入口。

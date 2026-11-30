@@ -8,12 +8,16 @@ describe('landing page', () => {
     window.location.hash = '#/';
   });
 
-  it('shows value, sample, boundary, privacy and one primary action', () => {
+  it('shows the editorial title, boundary, privacy and one primary action', () => {
     render(<App />);
 
     expect(screen.getByTestId('landing')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'SAME LIFE' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'Your life, seen from another side.' }),
+    ).toBeInTheDocument();
     expect(screen.queryByTestId('sample-card')).not.toBeInTheDocument();
+    expect(screen.queryByRole('img')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /find my match/i })).not.toBeInTheDocument();
     expect(screen.queryByText(/how it works/i)).not.toBeInTheDocument();
     expect(screen.getByTestId('boundary-notice')).toHaveTextContent(/not a personal prediction/i);
     expect(screen.getByTestId('privacy-notice')).toHaveTextContent(/no account is required/i);

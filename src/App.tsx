@@ -1,4 +1,4 @@
-import { AppStateProvider, useApp } from './app/AppState';
+import { AppStateProvider } from './app/AppState';
 import { useRoute } from './app/router';
 import ArchetypePage from './pages/ArchetypePage';
 import AssessmentPage from './pages/AssessmentPage';
@@ -40,8 +40,6 @@ function RouterView() {
 }
 
 function AppShell() {
-  const { startAssessment } = useApp();
-
   return (
     <>
       <a
@@ -60,12 +58,6 @@ function AppShell() {
             <span className="brand__mark" aria-hidden="true">SL</span>
             <span className="brand__wordmark">SAME LIFE</span>
           </a>
-          <nav className="site-nav" aria-label="Primary">
-            <a href="#/atlas">Explore lives</a>
-            <button type="button" className="nav-cta" onClick={startAssessment}>
-              Find my match <span aria-hidden="true">↗</span>
-            </button>
-          </nav>
         </div>
       </header>
       <main id="main" tabIndex={-1}>
