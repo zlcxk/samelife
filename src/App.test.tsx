@@ -5,6 +5,6 @@ import App from './App';
 describe('App shell', () => {
   it('renders the product name', () => {
     render(<App />);
-    expect(screen.getByRole('heading', { name: /same life/i })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /same life home/i })).toBeInTheDocument();
   });
 });
