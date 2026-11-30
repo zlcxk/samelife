@@ -75,6 +75,10 @@
 
 当映射呈现结果，结果页应使用户无需阅读方法说明即可理解主匹配、相似/差异/不可比分组和下一步 [[interaction-2](interaction.md#interaction-2)]，并以即时反馈和可展开证据组织信息 [[interaction-3](interaction.md#interaction-3)]，在加载、空或错误状态提供下一步动作 [[interaction-4](interaction.md#interaction-4)]，并支持键盘操作和非文本内容的文本替代 [[interaction-5](interaction.md#interaction-5)]。
 
+### mapping-22
+
+当映射返回主匹配，结果应用简短理由说明选择该角色的最强可比维度，列出关键差异和不可比维度，用 `Strong basis`、`Moderate basis` 或 `Exploratory` 表达证据充分度，并提供已发布角色的视觉预览，不显示相似度百分比。
+
 ## 验证
 
 ### mapping-17
@@ -96,3 +100,7 @@
 ### mapping-21
 
 给定结果页展示主匹配并接受用户反馈，当验证检查反馈入口、角色链接、结果保存分享和页面交互，映射验证应断言反馈入口位于结论附近且覆盖四类反馈，角色链接指向已发布档案页，保存和分享遵循隐私要求，页面无需方法说明即可理解并可展开证据，且支持键盘操作和非文本内容的文本替代 [[mapping-12](#mapping-12)] [[mapping-13](#mapping-13)] [[mapping-15](#mapping-15)] [[mapping-16](#mapping-16)]。
+
+### mapping-23
+
+给定一次主匹配结果，当验证检查结果解释和置信度表达，映射验证应断言结果包含 whyMatch 理由、关键差异、不可比维度、纯语言 confidenceBasis 和已发布角色视觉预览，且不包含相似度百分比或个人等价宣称 [[mapping-4](#mapping-4)] [[mapping-5](#mapping-5)] [[mapping-22](#mapping-22)]。

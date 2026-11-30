@@ -36,6 +36,7 @@ meta.md       规约的规约
 | [DR-007](decisions/007-content-production-and-review.md) | 007-content-production-and-review.md | AI 辅助、人工审核与轻量内容后台 |
 | [DR-008](decisions/008-privacy-sharing-and-media.md) | 008-privacy-sharing-and-media.md | 隐私、分享、反馈与媒体使用 |
 | [DR-009](decisions/009-phase-0-5-validation-scope.md) | 009-phase-0-5-validation-scope.md | Phase 0.5 验证范围、证据边界与非代码工作包 |
+| [DR-010](decisions/010-core-experience-and-mapping-contract.md) | 010-core-experience-and-mapping-contract.md | 核心体验、基本画像与映射结果契约 |
 
 ## 规约包
 

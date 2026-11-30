@@ -61,6 +61,10 @@
 
 当测评呈现步骤、进度、选择和错误状态 [[interaction-4](interaction.md#interaction-4)]，测评应只突出一个主动作 [[interaction-1](interaction.md#interaction-1)]，使用户无需阅读操作说明即可继续 [[interaction-2](interaction.md#interaction-2)]，以布局、控件和即时反馈表达状态 [[interaction-3](interaction.md#interaction-3)]，并支持键盘操作和非文本内容的文本替代 [[interaction-5](interaction.md#interaction-5)]。
 
+### assessment-16
+
+当访客完成 Quick Profile，测评应采集年龄带、宽泛地区、城乡背景、家庭规模、教育、就业状态与宽泛职业、家庭收入区间、收入稳定性和住房状态与负担；收入者数量、社会保障、资产/债务和照护细节应在 Deeper Profile 采集。
+
 ## 验证
 
 ### assessment-12
@@ -78,3 +82,7 @@
 ### assessment-15
 
 给定访客选择保存结果、请求删除，并在测评中遇到进度、校验和错误状态，当验证检查持久化、删除和交互行为，测评验证应断言保存前单独征求同意并说明保留期限，删除在期限内生效，界面以单一主动作、可见进度和即时状态反馈组织任务，错误状态提供下一步动作，并支持键盘操作和非文本内容的文本替代 [[assessment-10](#assessment-10)] [[assessment-11](#assessment-11)]。
+
+### assessment-17
+
+给定访客完成 Quick Profile，当验证检查题目、题目分组和标准化画像，测评验证应断言 Quick Profile 为 10–12 题并包含年龄带、宽泛地区、城乡、家庭规模、教育、就业、收入、稳定性和住房，收入者数量和社会保障出现在 Deeper Profile，年龄带或地区缺失时计入缺失维度，且不以平均值填补 [[assessment-1](#assessment-1)] [[assessment-7](#assessment-7)] [[assessment-16](#assessment-16)]。
