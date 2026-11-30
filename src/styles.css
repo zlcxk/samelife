@@ -999,6 +999,10 @@ main {
 /* Home */
 .landing--redesign {
   display: grid;
+  /* Override the legacy two-column .landing rule at desktop breakpoints.
+     The redesign contains stacked page sections; only the hero is two-column. */
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
   gap: 0;
 }
 
