@@ -128,37 +128,6 @@ export default function ResultPage() {
         statistical match, and no similarity percentage is claimed.
       </p>
 
-      <section className="dimension-columns" aria-label="Dimension comparison">
-        <div>
-          <h2>Similar dimensions</h2>
-          <ul data-testid="similar-dimensions">
-            {result.similarDimensions.map((dimension) => (
-              <li key={dimension}>{DIMENSION_LABELS[dimension]}</li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h2>Different dimensions</h2>
-          <ul data-testid="different-dimensions">
-            {result.differentDimensions.length > 0 ? (
-              result.differentDimensions.map((dimension) => (
-                <li key={dimension}>{DIMENSION_LABELS[dimension]}</li>
-              ))
-            ) : (
-              <li>No large differences in the compared dimensions.</li>
-            )}
-          </ul>
-        </div>
-        <div>
-          <h2>Not comparable</h2>
-          <ul data-testid="non-comparable-dimensions">
-            {result.nonComparableDimensions.map((dimension) => (
-              <li key={dimension}>{DIMENSION_LABELS[dimension]}</li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       <section className="material-differences" aria-labelledby="material-title">
         <h2 id="material-title">Where life differs</h2>
         <ul data-testid="material-differences">
@@ -190,7 +159,7 @@ export default function ResultPage() {
         <summary>Method and data limits</summary>
         <dl className="method-grid">
           <div>
-            <dt>Profile coverage</dt>
+            <dt>Mapping inputs coverage</dt>
             <dd data-testid="coverage">{result.profileCoverage}</dd>
           </div>
           <div>
@@ -210,6 +179,36 @@ export default function ResultPage() {
           This is a fixture mapping. No calibrated confidence or similarity percentage is
           claimed. <a href="#/model-card">Read the model card</a>.
         </p>
+        <div className="dimension-columns" aria-label="Dimension comparison">
+          <div>
+            <h3>Similar dimensions</h3>
+            <ul data-testid="similar-dimensions">
+              {result.similarDimensions.map((dimension) => (
+                <li key={dimension}>{DIMENSION_LABELS[dimension]}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3>Different dimensions</h3>
+            <ul data-testid="different-dimensions">
+              {result.differentDimensions.length > 0 ? (
+                result.differentDimensions.map((dimension) => (
+                  <li key={dimension}>{DIMENSION_LABELS[dimension]}</li>
+                ))
+              ) : (
+                <li>No large differences in the compared dimensions.</li>
+              )}
+            </ul>
+          </div>
+          <div>
+            <h3>Not comparable</h3>
+            <ul data-testid="non-comparable-dimensions">
+              {result.nonComparableDimensions.map((dimension) => (
+                <li key={dimension}>{DIMENSION_LABELS[dimension]}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
         <ul data-testid="result-versions">
           <li>Assessment: {result.versions.assessment}</li>
           <li>Mapping model: {result.versions.mappingModel}</li>

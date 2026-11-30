@@ -5,12 +5,13 @@ import { analytics } from '../app/services';
 import { ARCHETYPES } from '../data/synthetic';
 import {
   copyPostcardLink,
-  createPostcardFields,
-  downloadPostcard,
-  incomeBandLabel,
+  createPostcardConfig,
+  defaultPostcardModuleIds,
+  downloadPostcardPng,
   sharePostcard,
 } from '../domain/postcard';
-import type { PostcardFields } from '../domain/types';
+import type { PostcardModuleId } from '../domain/types';
+import { PostcardBack, PostcardFront } from '../ui/PostcardPreview';
 import { Button, ConfirmDialog, EmptyState } from '../ui/interaction';
 import { useDocumentMeta } from '../ui/meta';
 
@@ -22,29 +23,32 @@ export default function PostcardPage() {
           item.id === result.primaryMatch.candidate.archetypeId && item.status === 'Published',
       )
     : undefined;
-  const candidate = result?.primaryMatch.candidate;
-  const initialFields = useMemo(
-    () => (archetype ? createPostcardFields(archetype, candidate) : null),
-    [archetype, candidate],
+  const [selected, setSelected] = useState<PostcardModuleId[]>(() =>
+    archetype ? defaultPostcardModuleIds(archetype) : [],
   );
-  const [fields, setFields] = useState<PostcardFields | null>(initialFields);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
   useEffect(() => {
-    if (initialFields) setFields(initialFields);
-  }, [initialFields]);
+    if (archetype) setSelected(defaultPostcardModuleIds(archetype));
+  }, [archetype?.id]);
 
   useEffect(() => {
-    if (fields) analytics.record('postcard_create', { archetypeId: fields.archetypeId });
-  }, [fields?.archetypeId]);
+    if (archetype) analytics.record('postcard_create', { archetypeId: archetype.id });
+  }, [archetype?.id]);
+
+  const config = useMemo(
+    () => (archetype ? createPostcardConfig(archetype, selected) : null),
+    [archetype, selected],
+  );
 
   useDocumentMeta({
-    title: fields ? `${fields.nameEn} postcard — SAME LIFE` : 'Postcard — SAME LIFE',
-    description: 'A privacy-safe SAME LIFE postcard. A population-level comparison, not a personal prediction.',
+    title: config ? `${config.title} postcard — SAME LIFE` : 'Postcard — SAME LIFE',
+    description:
+      'A SAME LIFE postcard. An exploratory, illustrative portrait of life in China.',
   });
 
-  if (!result || !archetype || !fields) {
+  if (!result || !archetype || !config) {
     return (
       <EmptyState
         title="No postcard content yet"
@@ -55,135 +59,70 @@ export default function PostcardPage() {
     );
   }
 
-  const toggle = (key: keyof Pick<PostcardFields, 'showIncome' | 'showAssets' | 'showDebt' | 'showFamily'>) => {
-    setFields({ ...fields, [key]: !fields[key] });
+  const toggleModule = (id: PostcardModuleId) => {
+    setSelected((previous) =>
+      previous.includes(id) ? previous.filter((value) => value !== id) : [...previous, id],
+    );
+  };
+
+  const download = async (side: 'front' | 'back') => {
+    try {
+      await downloadPostcardPng(config, side);
+      setMessage(`Postcard ${side} downloaded as PNG.`);
+    } catch {
+      setMessage(`Could not download the ${side} image. Please try again.`);
+    }
   };
 
   return (
     <section className="page postcard-page" data-testid="postcard" aria-labelledby="postcard-title">
-      <p className="eyebrow">Privacy-safe share</p>
+      <p className="eyebrow">Postcard</p>
       <h1 id="postcard-title">Create a postcard</h1>
       <p>
-        Choose what is visible, preview the final card, then download or share. Raw answers are
-        never included.
+        Choose the life details to include. The preview updates immediately, and the download
+        uses the same card you see.
       </p>
 
-      <div className="postcard-layout">
-        <div className="postcard-preview" data-testid="postcard-preview">
-          <section className="postcard-front" data-testid="postcard-front" aria-label="Postcard front">
-            <p className="eyebrow">SAME LIFE · Your China Life Type</p>
-            <h2>{fields.nameEn}</h2>
-            <p lang="zh-CN">{fields.nameZh}</p>
-            <div className="postcard-image" role="img" aria-label={fields.imageAlt}>
-              <span>Illustrative scene</span>
-            </div>
-            <p>{fields.summary}</p>
-            <p className="hero__boundary">United States → China</p>
-            <p className="notice">A population-level comparison, not a personal prediction.</p>
-          </section>
-
-          <section className="postcard-back" data-testid="postcard-back" aria-label="Postcard back">
-            <h2>On the back</h2>
-            <h3>Three traits</h3>
-            <ul>
-              {fields.traits.map((trait) => (
-                <li key={trait}>{trait}</li>
-              ))}
-            </ul>
-            <h3>One evidence-backed detail</h3>
-            <p>{fields.surprisingFact}</p>
-            <p className="life-card__source">
-              {fields.dataYear} · {fields.sourceLabel}
-            </p>
-            <a className="text-link" href={`#/atlas/${fields.archetypeId}`}>
-              Read the full profile
-            </a>
-          </section>
-
-          {fields.showIncome ? (
-            <p className="notice" data-testid="postcard-income">
-              Income band: {incomeBandLabel(candidate?.incomeRange ?? [0, 0])}
-            </p>
-          ) : null}
-          {fields.showAssets ? (
-            <p className="notice" data-testid="postcard-assets">
-              Financial buffer: limited in this illustrative group.
-            </p>
-          ) : null}
-          {fields.showDebt ? (
-            <p className="notice" data-testid="postcard-debt">
-              Debt pressure: moderate in this illustrative group.
-            </p>
-          ) : null}
-          {fields.showFamily ? (
-            <p className="notice" data-testid="postcard-family">
-              Household: family with children in this illustrative group.
-            </p>
-          ) : null}
+      <div className="postcard-studio">
+        <div className="postcard-previews">
+          <PostcardFront config={config} />
+          <PostcardBack config={config} />
         </div>
 
         <aside className="postcard-controls" aria-labelledby="postcard-controls-title">
-          <h2 id="postcard-controls-title">What is visible?</h2>
+          <h2 id="postcard-controls-title">Include on the back</h2>
+          {config.modules.map((module) => (
+            <label className="toggle-row" key={module.id}>
+              <input
+                type="checkbox"
+                checked={config.selectedModuleIds.includes(module.id)}
+                onChange={() => toggleModule(module.id)}
+                data-testid={`module-${module.id}`}
+              />
+              {module.label}
+            </label>
+          ))}
           <p className="notice">
-            Income, assets, debt, family identity, and raw answers are hidden by default.
+            These details describe the role group, not you. Raw answers and personal financial
+            data are never included.
           </p>
-          <label className="toggle-row">
-            <input
-              type="checkbox"
-              checked={fields.showIncome}
-              onChange={() => toggle('showIncome')}
-              data-testid="toggle-income"
-            />
-            Show a coarse income band
-          </label>
-          <label className="toggle-row">
-            <input
-              type="checkbox"
-              checked={fields.showAssets}
-              onChange={() => toggle('showAssets')}
-              data-testid="toggle-assets"
-            />
-            Show a coarse financial buffer
-          </label>
-          <label className="toggle-row">
-            <input
-              type="checkbox"
-              checked={fields.showDebt}
-              onChange={() => toggle('showDebt')}
-              data-testid="toggle-debt"
-            />
-            Show a coarse debt pressure
-          </label>
-          <label className="toggle-row">
-            <input
-              type="checkbox"
-              checked={fields.showFamily}
-              onChange={() => toggle('showFamily')}
-              data-testid="toggle-family"
-            />
-            Show a coarse household type
-          </label>
 
           <div className="hero__actions">
-            <Button
-              variant="secondary"
-              onClick={() => {
-                downloadPostcard(fields);
-                setMessage('Postcard downloaded as an SVG image.');
-              }}
-              data-testid="download-card"
-            >
-              Download card
+            <Button variant="secondary" onClick={() => void download('front')} data-testid="download-front">
+              Download front PNG
+            </Button>
+            <Button variant="secondary" onClick={() => void download('back')} data-testid="download-back">
+              Download back PNG
             </Button>
             <Button
               variant="secondary"
               onClick={async () => {
-                await copyPostcardLink(fields.archetypeId);
+                await copyPostcardLink(config);
                 analytics.record('share_action', {
                   channel: 'copy',
-                  archetypeId: fields.archetypeId,
+                  archetypeId: config.archetypeId,
                 });
-                setMessage('Share link copied. No raw answers are included.');
+                setMessage('Share link copied. It restores your selected modules.');
               }}
               data-testid="copy-link"
             >
@@ -200,23 +139,31 @@ export default function PostcardPage() {
             </p>
           ) : null}
 
-          <Button variant="quiet" onClick={() => navigate({ name: 'result' })}>
-            Back to result
-          </Button>
+          <div className="hero__actions">
+            <Button
+              variant="quiet"
+              onClick={() => navigate({ name: 'archetype', id: config.archetypeId })}
+            >
+              Read the full story
+            </Button>
+            <Button variant="quiet" onClick={() => navigate({ name: 'result' })}>
+              Back to result
+            </Button>
+          </div>
         </aside>
       </div>
 
       <ConfirmDialog
         open={confirmOpen}
         title="Share this postcard?"
-        description="Anyone with the link will see the final card. Review the visible fields first."
+        description="Anyone with the link will see the card with the modules you selected."
         confirmLabel="Share card"
         onConfirm={async () => {
           try {
-            await sharePostcard(fields);
+            await sharePostcard(config);
             analytics.record('share_action', {
               channel: 'system',
-              archetypeId: fields.archetypeId,
+              archetypeId: config.archetypeId,
             });
             setMessage('Share action completed.');
           } catch {
@@ -228,7 +175,8 @@ export default function PostcardPage() {
         onCancel={() => setConfirmOpen(false)}
       >
         <p data-testid="confirm-share-summary">
-          Final card: {fields.nameEn} · {fields.nameZh} · United States → China
+          Final card: {config.title} · {config.nameZh} · {config.selectedModuleIds.length} selected
+          modules
         </p>
       </ConfirmDialog>
     </section>

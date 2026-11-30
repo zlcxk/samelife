@@ -4,6 +4,7 @@ import type {
   AssessmentTemplate,
   CandidateGroup,
   EvidenceItem,
+  FieldPurpose,
   ModelCard,
   SourceRecord,
 } from '../domain/types';
@@ -44,13 +45,49 @@ export const AGE_BANDS: Record<string, [number, number]> = {
 };
 
 const incomeOptions = [
-  { value: 'under_25k', label: 'Under $25,000' },
-  { value: '25_50k', label: '$25,000–$49,999' },
-  { value: '50_75k', label: '$50,000–$74,999' },
-  { value: '75_100k', label: '$75,000–$99,999' },
-  { value: '100_150k', label: '$100,000–$149,999' },
-  { value: 'over_150k', label: '$150,000 or more' },
+  { value: 'under_25k', label: 'Under $25,000 per year' },
+  { value: '25_50k', label: '$25,000–$49,999 per year' },
+  { value: '50_75k', label: '$50,000–$74,999 per year' },
+  { value: '75_100k', label: '$75,000–$99,999 per year' },
+  { value: '100_150k', label: '$100,000–$149,999 per year' },
+  { value: 'over_150k', label: '$150,000 or more per year' },
 ];
+
+export const FIELD_PURPOSES: Record<string, FieldPurpose> = {
+  household_income: 'mapping_input',
+  household_size: 'mapping_input',
+  housing_burden: 'mapping_input',
+  education: 'mapping_input',
+  income_stability: 'mapping_input',
+  geography: 'profile_only',
+  us_region: 'profile_only',
+  age_band: 'profile_only',
+  household_structure: 'profile_only',
+  lifecycle: 'profile_only',
+  employment_status: 'profile_only',
+  occupation: 'profile_only',
+  individual_income: 'profile_only',
+  employment_relationship: 'profile_only',
+  assets_burden: 'profile_only',
+  debt_burden: 'profile_only',
+  caregiving: 'conditional_context',
+  consumption: 'profile_only',
+  earners: 'profile_only',
+  protection: 'profile_only',
+  gig_volatility: 'conditional_context',
+  gig_dependence: 'conditional_context',
+  business_stability: 'conditional_context',
+  family_business: 'conditional_context',
+  pension_source: 'conditional_context',
+  unemployment_duration: 'conditional_context',
+  household_buffer: 'conditional_context',
+  care_responsibility: 'conditional_context',
+  housing_continuity: 'conditional_context',
+};
+
+export function fieldPurpose(questionId: string): FieldPurpose {
+  return FIELD_PURPOSES[questionId] ?? 'profile_only';
+}
 
 const employmentStatusOptions = [
   { value: 'employed_full_time', label: 'Employed full time' },
@@ -173,7 +210,7 @@ const quickQuestions: AssessmentQuestion[] = [
   {
     id: 'household_income',
     dimension: 'income',
-    prompt: 'What is your household income before taxes?',
+    prompt: "What is your household's annual income before taxes?",
     type: 'single',
     core: true,
     skipAllowed: true,
@@ -249,42 +286,12 @@ const deeperQuestions: AssessmentQuestion[] = [
   {
     id: 'individual_income',
     dimension: 'income',
-    prompt: 'What is your own income before taxes?',
+    prompt: 'What is your own annual income before taxes?',
     type: 'single',
     core: false,
     skipAllowed: true,
     deeper: true,
     options: incomeOptions,
-  },
-  {
-    id: 'tax_basis',
-    dimension: 'income',
-    prompt: 'Is that income before or after taxes?',
-    type: 'single',
-    core: false,
-    skipAllowed: true,
-    deeper: true,
-    dependsOn: { questionId: 'household_income', oneOf: Object.keys(INCOME_RANGES) },
-    options: [
-      { value: 'pre-tax', label: 'Before taxes' },
-      { value: 'post-tax', label: 'After taxes' },
-      { value: 'unknown', label: 'Not sure' },
-    ],
-  },
-  {
-    id: 'income_period',
-    dimension: 'income',
-    prompt: 'Is that income annual or monthly?',
-    type: 'single',
-    core: false,
-    skipAllowed: true,
-    deeper: true,
-    dependsOn: { questionId: 'household_income', oneOf: Object.keys(INCOME_RANGES) },
-    options: [
-      { value: 'annual', label: 'Annual' },
-      { value: 'monthly', label: 'Monthly' },
-      { value: 'unknown', label: 'Not sure' },
-    ],
   },
   {
     id: 'employment_relationship',
@@ -688,10 +695,10 @@ export const SOURCES: SourceRecord[] = [
 
 export const EVIDENCE: EvidenceItem[] = [
   { id: 'ev-1', claim: 'The sample household income band is illustrative.', sourceId: 'source-nbs-2024', referenceYear: 2024, region: 'Pearl River Delta', contentType: 'statistical_fact', editorialLabel: 'illustrative_detail', synthetic: true },
-  { id: 'ev-2', claim: 'Rotating day and night shifts are common in this sample.', sourceId: 'source-field-notes-2025', referenceYear: 2025, region: 'Pearl River Delta', contentType: 'research_finding', editorialLabel: 'reasoned_synthesis', synthetic: true },
+  { id: 'ev-2', claim: 'Rotating day and night shifts are common in this sample.', sourceId: 'source-field-notes-2025', referenceYear: 2025, region: 'Pearl River Delta', contentType: 'research_finding', editorialLabel: 'illustrative_detail', synthetic: true },
   { id: 'ev-3', claim: 'The composite persona describes housing near an industrial park.', sourceId: 'source-cfps-2022', referenceYear: 2022, region: 'Guangdong', contentType: 'composite_scenario', editorialLabel: 'illustrative_detail', synthetic: true },
-  { id: 'ev-4', claim: 'Grandparents and parents often share childcare in this sample.', sourceId: 'source-field-notes-2025', referenceYear: 2025, region: 'Guangdong', contentType: 'research_finding', editorialLabel: 'reasoned_synthesis', synthetic: true },
-  { id: 'ev-5', claim: 'Wages differ between coastal and inland manufacturing areas.', sourceId: 'source-migration-study-2023', referenceYear: 2023, region: 'China', contentType: 'research_finding', editorialLabel: 'reasoned_synthesis', synthetic: true },
+  { id: 'ev-4', claim: 'Grandparents and parents often share childcare in this sample.', sourceId: 'source-field-notes-2025', referenceYear: 2025, region: 'Guangdong', contentType: 'research_finding', editorialLabel: 'illustrative_detail', synthetic: true },
+  { id: 'ev-5', claim: 'Wages differ between coastal and inland manufacturing areas.', sourceId: 'source-migration-study-2023', referenceYear: 2023, region: 'China', contentType: 'research_finding', editorialLabel: 'illustrative_detail', synthetic: true },
   { id: 'ev-6', claim: 'The sample includes dormitory and rented housing.', sourceId: 'source-nbs-2024', referenceYear: 2024, region: 'Pearl River Delta', contentType: 'statistical_fact', editorialLabel: 'illustrative_detail', synthetic: true },
 ];
 
@@ -699,6 +706,9 @@ export const ARCHETYPE: Archetype = {
   id: 'archetype-factory',
   nameEn: 'Factory Shift Worker Household',
   nameZh: '工厂轮班工人家庭',
+  postcardTitle: 'A Life Around the Factory',
+  postcardImageUrl: '/images/role-factory.jpg',
+  postcardImageAlt: 'Illustrative industrial work scene in China',
   domain: 'Industrial & Skilled Labor',
   region: 'Pearl River Delta',
   occupationTags: ['manufacturing', 'shift work'],
@@ -741,7 +751,7 @@ export const ARCHETYPE: Archetype = {
       {
         category: 'Medical',
         programName: 'Basic medical insurance (employee or resident schemes)',
-        status: 'potentially_applicable',
+        status: 'illustrative_scenario',
         description:
           'Coverage depends on employment status and local enrollment rules.',
         eligibilityFactors: ['employment status', 'local enrollment rules', 'contribution record'],
@@ -751,7 +761,7 @@ export const ARCHETYPE: Archetype = {
       {
         category: 'Pension',
         programName: 'Basic pension schemes',
-        status: 'potentially_applicable',
+        status: 'illustrative_scenario',
         description:
           'Pension coverage depends on contributions and local rules.',
         eligibilityFactors: ['contribution years', 'employment status'],
@@ -761,7 +771,7 @@ export const ARCHETYPE: Archetype = {
       {
         category: 'Housing',
         programName: 'Housing provident fund or employer housing',
-        status: 'potentially_applicable',
+        status: 'illustrative_scenario',
         description:
           'Some employers provide dormitories or housing support; access varies.',
         eligibilityFactors: ['employer policy', 'contract type'],
@@ -771,7 +781,7 @@ export const ARCHETYPE: Archetype = {
       {
         category: 'Education',
         programName: 'Compulsory education and local school access',
-        status: 'potentially_applicable',
+        status: 'illustrative_scenario',
         description:
           'School access depends on residence and local enrollment rules.',
         eligibilityFactors: ['residence documents', 'local enrollment rules'],
@@ -853,10 +863,10 @@ export const ARCHETYPE: Archetype = {
     },
   ],
   lifeCards: [
-    { id: 'lc-1', title: 'Rotating shifts', body: 'Day and night shifts rotate on a fixed cycle, with handover times that shape the whole day.', contentType: 'research_finding', editorialLabel: 'reasoned_synthesis', evidenceId: 'ev-2' },
+    { id: 'lc-1', title: 'Rotating shifts', body: 'Day and night shifts rotate on a fixed cycle, with handover times that shape the whole day.', contentType: 'research_finding', editorialLabel: 'illustrative_detail', evidenceId: 'ev-2' },
     { id: 'lc-2', title: 'Housing near the park', body: 'Many workers live in dormitories or rented rooms within a short commute of the factory gate.', contentType: 'composite_scenario', editorialLabel: 'illustrative_detail', evidenceId: 'ev-3' },
-    { id: 'lc-3', title: 'Shared childcare', body: 'Grandparents and parents often split childcare across the hometown and the industrial park.', contentType: 'research_finding', editorialLabel: 'reasoned_synthesis', evidenceId: 'ev-4' },
-    { id: 'lc-4', title: 'Pay bands vary by region', body: 'Coastal parks and inland areas can offer different wage bands for similar work.', contentType: 'research_finding', editorialLabel: 'reasoned_synthesis', evidenceId: 'ev-5' },
+    { id: 'lc-3', title: 'Shared childcare', body: 'Grandparents and parents often split childcare across the hometown and the industrial park.', contentType: 'research_finding', editorialLabel: 'illustrative_detail', evidenceId: 'ev-4' },
+    { id: 'lc-4', title: 'Pay bands vary by region', body: 'Coastal parks and inland areas can offer different wage bands for similar work.', contentType: 'research_finding', editorialLabel: 'illustrative_detail', evidenceId: 'ev-5' },
     { id: 'lc-5', title: 'Dorm or rented room', body: 'The sample includes both employer dormitories and small rented rooms.', contentType: 'statistical_fact', editorialLabel: 'illustrative_detail', evidenceId: 'ev-6' },
     { id: 'lc-6', title: 'Weekend market', body: 'A nearby market is a practical place to buy food, repair clothes, and meet neighbors.', contentType: 'composite_scenario', editorialLabel: 'illustrative_detail', evidenceId: 'ev-3' },
   ],

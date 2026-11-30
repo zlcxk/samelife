@@ -10,11 +10,13 @@ export type Route =
   | { name: 'postcard' }
   | { name: 'model-card' }
   | { name: 'studio' }
-  | { name: 'share'; id: string };
+  | { name: 'share'; id: string; modules?: string[]; version?: string };
 
 export function parseHash(hash: string): Route {
   const path = hash.replace(/^#\/?/, '').replace(/\/$/, '');
-  const parts = path.split('/').filter(Boolean);
+  const [pathPart, queryString = ''] = path.split('?');
+  const params = new URLSearchParams(queryString);
+  const parts = pathPart.split('/').filter(Boolean);
   if (parts.length === 0) return { name: 'landing' };
   switch (parts[0]) {
     case 'assessment':
@@ -32,7 +34,14 @@ export function parseHash(hash: string): Route {
     case 'studio':
       return { name: 'studio' };
     case 'share':
-      return parts[1] ? { name: 'share', id: decodeURIComponent(parts[1]) } : { name: 'landing' };
+      return parts[1]
+        ? {
+            name: 'share',
+            id: decodeURIComponent(parts[1]),
+            modules: params.get('modules')?.split(',').filter(Boolean),
+            version: params.get('v') ?? undefined,
+          }
+        : { name: 'landing' };
     default:
       return { name: 'landing' };
   }
@@ -44,8 +53,13 @@ export function routeToHash(route: Route): string {
       return '#/';
     case 'archetype':
       return `#/atlas/${encodeURIComponent(route.id)}`;
-    case 'share':
-      return `#/share/${encodeURIComponent(route.id)}`;
+    case 'share': {
+      const params = new URLSearchParams();
+      if (route.version) params.set('v', route.version);
+      if (route.modules?.length) params.set('modules', route.modules.join(','));
+      const query = params.toString();
+      return `#/share/${encodeURIComponent(route.id)}${query ? `?${query}` : ''}`;
+    }
     default:
       return `#/${route.name}`;
   }

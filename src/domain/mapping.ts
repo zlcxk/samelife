@@ -238,7 +238,7 @@ export function mapProfile(
 
   const primaryDistance = candidateDistance(profile, primary.candidate);
   const nonComparableDimensions = [
-    ...new Set([...primary.candidate.nonComparableDimensions, ...profile.missingDimensions]),
+    ...new Set([...primary.candidate.nonComparableDimensions, ...profile.missingMappingDimensions]),
   ];
   const exploratory =
     coverage !== 'Complete' ||
@@ -255,23 +255,18 @@ export function mapProfile(
         : 'medium';
 
   const materialDimensions = [
-    ...new Set([...primaryDistance.differentDimensions, ...profile.missingDimensions]),
+    ...new Set([...primaryDistance.differentDimensions, ...profile.missingMappingDimensions]),
   ];
   const confidenceBasis: ConfidenceBasis = 'Exploratory';
 
-  const comparablePart =
+  const whyMatch =
     primaryDistance.similarDimensions.length > 0
       ? `Closest fixture match because ${dimensionList(primaryDistance.similarDimensions).toLowerCase()} are comparable.`
       : 'Closest fixture match, but no dimension is strongly comparable.';
-  const materialPart =
-    materialDimensions.length > 0
-      ? ` Key differences or missing information: ${dimensionList(materialDimensions).toLowerCase()}.`
-      : ' No major material differences were detected in the compared dimensions.';
-  const whyMatch = `${comparablePart}${materialPart}`;
 
   const materialDifferences = materialDimensions.map((dimension) => ({
     dimension,
-    note: profile.missingDimensions.includes(dimension)
+    note: profile.missingMappingDimensions.includes(dimension)
       ? 'Not provided; reduces precision.'
       : `Material difference in ${DIMENSION_LABELS[dimension]}.`,
   }));

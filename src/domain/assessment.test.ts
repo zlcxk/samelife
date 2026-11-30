@@ -25,8 +25,6 @@ const completeAnswers: AssessmentAnswers = {
   lifecycle: 'mid_career',
   protection: 'employer_partial',
   individual_income: '25_50k',
-  tax_basis: 'pre-tax',
-  income_period: 'annual',
   assets_burden: 'prefer_not_to_say',
   debt_burden: 'moderate',
   caregiving: 'children',
@@ -97,19 +95,54 @@ describe('assessment engine', () => {
     const limited: AssessmentAnswers = { ...completeAnswers };
     delete limited.household_income;
     delete limited.household_size;
-    delete limited.earners;
-    delete limited.housing_tenure;
+    delete limited.housing_burden;
+    delete limited.education;
     const result = computeCoverage(limited, ASSESSMENT_TEMPLATE);
     expect(result.coverage).toBe('Limited');
-    expect(result.missingDimensions).toEqual(expect.arrayContaining(['income', 'household', 'housing']));
+    expect(result.missingMappingDimensions).toEqual(
+      expect.arrayContaining(['income', 'household', 'housing', 'education']),
+    );
+  });
+
+  it('does not treat profile-only gaps as mapping coverage gaps', () => {
+    const profileOnly: AssessmentAnswers = { ...completeAnswers };
+    delete profileOnly.age_band;
+    delete profileOnly.us_region;
+    delete profileOnly.occupation;
+    delete profileOnly.household_structure;
+    const result = computeCoverage(profileOnly, ASSESSMENT_TEMPLATE);
+    expect(result.coverage).toBe('Complete');
+    expect(result.missingMappingDimensions).toEqual([]);
+    expect(result.missingProfileFields).toEqual(
+      expect.arrayContaining(['age_band', 'us_region', 'occupation', 'household_structure']),
+    );
+  });
+
+  it('uses annual before-tax income and removes redundant tax questions', () => {
+    const allQuestions = [
+      ...ASSESSMENT_TEMPLATE.quickQuestions,
+      ...ASSESSMENT_TEMPLATE.deeperQuestions,
+    ];
+    const ids = allQuestions.map((question) => question.id);
+    expect(ids).not.toContain('tax_basis');
+    expect(ids).not.toContain('income_period');
+
+    const householdIncome = ASSESSMENT_TEMPLATE.quickQuestions.find(
+      (question) => question.id === 'household_income',
+    );
+    const individualIncome = ASSESSMENT_TEMPLATE.deeperQuestions.find(
+      (question) => question.id === 'individual_income',
+    );
+    expect(householdIncome?.prompt).toMatch(/annual income before taxes/i);
+    expect(individualIncome?.prompt).toMatch(/annual income before taxes/i);
+    expect(householdIncome?.options?.every((option) => /per year/i.test(option.label))).toBe(true);
+    expect(individualIncome?.options?.every((option) => /per year/i.test(option.label))).toBe(true);
   });
 
   it('normalizes income, household and burden answers', () => {
     const profile = normalizeAnswers(completeAnswers, ASSESSMENT_TEMPLATE);
     expect(profile.householdIncomeRange).toEqual([50_000, 75_000]);
     expect(profile.individualIncomeRange).toEqual([25_000, 50_000]);
-    expect(profile.taxBasis).toBe('pre-tax');
-    expect(profile.incomePeriod).toBe('annual');
     expect(profile.earners).toBe(2);
     expect(profile.householdSize).toBe(3);
     expect(profile.householdStructure).toBe('couple_children');
@@ -117,13 +150,13 @@ describe('assessment engine', () => {
     expect(profile.usRegion).toBe('west');
     expect(profile.housingBurden).toBe('heavy');
     expect(profile.assetsBurden).toBe('unknown');
-    expect(profile.missingDimensions).toEqual([]);
+    expect(profile.missingMappingDimensions).toEqual([]);
   });
 
   it('records skipped core dimensions instead of imputing them', () => {
     const skipped: AssessmentAnswers = { ...completeAnswers, household_income: null };
     const profile = normalizeAnswers(skipped, ASSESSMENT_TEMPLATE);
     expect(profile.householdIncomeRange).toBeNull();
-    expect(profile.missingDimensions).toContain('income');
+    expect(profile.missingMappingDimensions).toContain('income');
   });
 });

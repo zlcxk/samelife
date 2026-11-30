@@ -39,45 +39,57 @@ describe('postcard page', () => {
     window.localStorage.clear();
     vi.clearAllMocks();
     Object.defineProperty(navigator, 'clipboard', {
-      value: { writeText: vi.fn().mockResolvedValue(undefined) },
+      value: { writeText: vi.fn().mockResolvedValue(undefined), readText: vi.fn().mockResolvedValue('') },
       configurable: true,
     });
     Object.defineProperty(navigator, 'share', {
       value: vi.fn().mockResolvedValue(undefined),
       configurable: true,
     });
-    Object.defineProperty(URL, 'createObjectURL', {
-      value: vi.fn(() => 'blob:postcard'),
-      configurable: true,
-    });
-    Object.defineProperty(URL, 'revokeObjectURL', {
-      value: vi.fn(),
-      configurable: true,
-    });
-    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
   });
 
-  it('shows a preview with sensitive fields hidden by default', async () => {
+  it('renders the front and back with the role image and default modules', async () => {
     const user = userEvent.setup();
     await completeToPostcard(user);
 
-    expect(screen.getByTestId('postcard')).toBeInTheDocument();
-    expect(screen.getByTestId('postcard-front')).toHaveTextContent('Factory Shift Worker Household');
-    expect(screen.getByTestId('postcard-back')).toHaveTextContent('Three traits');
+    const front = screen.getByTestId('postcard-front');
+    const back = screen.getByTestId('postcard-back');
+    expect(front).toHaveTextContent(/SAME LIFE/);
+    expect(front).toHaveTextContent(/in China/);
+    expect(front).toHaveTextContent(/CHINA/);
+    expect(within(front).getByRole('img').getAttribute('alt')).toMatch(/illustrative industrial/i);
+    expect(back).toHaveTextContent('A Life Around the Factory');
+    expect(back).toHaveTextContent('工厂轮班工人家庭');
+    expect(screen.getByTestId('postcard-module-work')).toBeInTheDocument();
+    expect(screen.getByTestId('postcard-module-home')).toBeInTheDocument();
+    expect(screen.getByTestId('postcard-module-family')).toBeInTheDocument();
+    expect(screen.queryByTestId('postcard-module-publicSupport')).not.toBeInTheDocument();
     expect(screen.queryByTestId('postcard-income')).not.toBeInTheDocument();
-    expect(screen.queryByTestId('postcard-assets')).not.toBeInTheDocument();
-
-    await user.click(screen.getByTestId('toggle-income'));
-    expect(screen.getByTestId('postcard-income')).toBeInTheDocument();
+    expect(screen.queryByTestId('toggle-income')).not.toBeInTheDocument();
   });
 
-  it('copies a share link without raw answers', async () => {
+  it('updates the back preview immediately when modules change', async () => {
     const user = userEvent.setup();
     await completeToPostcard(user);
 
+    await user.click(screen.getByTestId('module-family'));
+    expect(screen.queryByTestId('postcard-module-family')).not.toBeInTheDocument();
+
+    await user.click(screen.getByTestId('module-publicSupport'));
+    expect(screen.getByTestId('postcard-module-publicSupport')).toBeInTheDocument();
+    expect(screen.queryByText(/income band:/i)).not.toBeInTheDocument();
+  });
+
+  it('copies a share link with modules and no raw answers', async () => {
+    const user = userEvent.setup();
+    await completeToPostcard(user);
+
+    await user.click(screen.getByTestId('module-family'));
+    await user.click(screen.getByTestId('module-publicSupport'));
     await user.click(screen.getByTestId('copy-link'));
-    const copied = await navigator.clipboard.readText();
+    const copied = decodeURIComponent(await navigator.clipboard.readText());
     expect(copied).toContain('#/share/archetype-factory');
+    expect(copied).toContain('modules=work,home,publicSupport');
     expect(copied).not.toContain('50_75k');
     expect(copied).not.toContain('manufacturing');
     expect(screen.getByTestId('postcard-message')).toHaveTextContent(/copied/i);
@@ -91,29 +103,30 @@ describe('postcard page', () => {
     const dialog = screen.getByRole('dialog');
     expect(dialog).toHaveAccessibleName('Share this postcard?');
     expect(within(dialog).getByTestId('confirm-share-summary')).toHaveTextContent(
-      'Final card: Factory Shift Worker Household',
+      'A Life Around the Factory',
     );
     await user.click(within(dialog).getByRole('button', { name: 'Share card' }));
     expect(navigator.share).toHaveBeenCalledOnce();
   });
 
-  it('downloads the card', async () => {
-    const user = userEvent.setup();
-    await completeToPostcard(user);
-
-    await user.click(screen.getByTestId('download-card'));
-    expect(URL.createObjectURL).toHaveBeenCalledOnce();
-    expect(HTMLAnchorElement.prototype.click).toHaveBeenCalled();
-    expect(screen.getByTestId('postcard-message')).toHaveTextContent(/downloaded/i);
-  });
-
-  it('renders a shared card without editing controls', () => {
-    window.location.hash = '#/share/archetype-factory';
+  it('restores the selected modules on the shared page', () => {
+    window.location.hash = '#/share/archetype-factory?modules=work,publicSupport';
     render(<App />);
 
     expect(screen.getByTestId('shared-postcard')).toBeInTheDocument();
-    expect(screen.getByText('Factory Shift Worker Household')).toBeInTheDocument();
-    expect(screen.queryByTestId('toggle-income')).not.toBeInTheDocument();
+    expect(screen.getByTestId('postcard-module-work')).toBeInTheDocument();
+    expect(screen.getByTestId('postcard-module-publicSupport')).toBeInTheDocument();
+    expect(screen.queryByTestId('postcard-module-home')).not.toBeInTheDocument();
+    expect(screen.queryByTestId('module-work')).not.toBeInTheDocument();
+  });
+
+  it('ignores unknown module ids in a shared link', () => {
+    window.location.hash = '#/share/archetype-factory?modules=work,unknown';
+    render(<App />);
+
+    expect(screen.getByTestId('shared-postcard')).toBeInTheDocument();
+    expect(screen.getByTestId('postcard-module-work')).toBeInTheDocument();
+    expect(screen.queryByText('unknown')).not.toBeInTheDocument();
   });
 
   it('rejects an unknown shared card', () => {

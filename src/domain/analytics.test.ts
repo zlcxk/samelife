@@ -93,6 +93,17 @@ describe('analytics ledger', () => {
     expect(json).not.toContain('50_75k');
   });
 
+  it('records skipped and declined questions as separate events', () => {
+    const ledger = new AnalyticsLedger();
+    ledger.recordQuestionSkipped('household_income', 100);
+    ledger.recordQuestionDeclined('household_income', 200);
+    expect(ledger.count('question_skipped')).toBe(1);
+    expect(ledger.count('question_declined')).toBe(1);
+    expect(ledger.getEvents().some((event) => event.metadata?.questionId === 'household_income')).toBe(
+      true,
+    );
+  });
+
   it('requires a combination of signals for meaningful reading', () => {
     const ledger = new AnalyticsLedger();
     expect(ledger.meaningfulRead({ scrollDepth: 0.8, sectionsOpened: 2, dwellMs: 1000 })).toBe(false);

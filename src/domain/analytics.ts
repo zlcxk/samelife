@@ -209,6 +209,13 @@ export class AnalyticsLedger {
     });
   }
 
+  recordQuestionDeclined(questionId: string, elapsedMs: number): AnalyticsEvent {
+    return this.record('question_declined', {
+      questionId,
+      elapsedMs: Math.max(0, Math.round(elapsedMs)),
+    });
+  }
+
   recordDeeperDecision(decision: 'opt_in' | 'decline', reason?: string): AnalyticsEvent {
     return this.record(
       decision === 'opt_in' ? 'deeper_opt_in' : 'deeper_declined',

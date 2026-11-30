@@ -32,9 +32,11 @@ interface AppStateValue {
   consent: boolean;
   message: string | null;
   feedback: FeedbackCategory[];
+  declinedQuestions: string[];
   startAssessment: () => void;
   setAnswer: (id: string, value: AnswerValue) => void;
   skipCurrent: () => void;
+  declineCurrent: () => void;
   next: () => void;
   back: () => void;
   enableDeeper: () => void;
@@ -61,6 +63,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   const [consent, setConsent] = useState(() => savedStore.hasConsent());
   const [message, setMessage] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<FeedbackCategory[]>([]);
+  const [declinedQuestions, setDeclinedQuestions] = useState<string[]>([]);
 
   const questions = useMemo(
     () => visibleQuestions(answers, ASSESSMENT_TEMPLATE, deeperEnabled),
@@ -102,6 +105,16 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
 
   const skipCurrent = () => {
     if (!currentQuestion) return;
+    setDeclinedQuestions((previous) => previous.filter((id) => id !== currentQuestion.id));
+    setAnswer(currentQuestion.id, null);
+    next();
+  };
+
+  const declineCurrent = () => {
+    if (!currentQuestion) return;
+    setDeclinedQuestions((previous) =>
+      previous.includes(currentQuestion.id) ? previous : [...previous, currentQuestion.id],
+    );
     setAnswer(currentQuestion.id, null);
     next();
   };
@@ -127,6 +140,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     setProfile(null);
     setResult(null);
     setFeedback([]);
+    setDeclinedQuestions([]);
     setMessage(null);
     navigate({ name: 'assessment' });
   };
@@ -184,6 +198,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     setProfile(null);
     setResult(null);
     setFeedback([]);
+    setDeclinedQuestions([]);
     setMessage(null);
     navigate({ name: 'landing' });
   };
@@ -201,9 +216,11 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     consent,
     message,
     feedback,
+    declinedQuestions,
     startAssessment,
     setAnswer,
     skipCurrent,
+    declineCurrent,
     next,
     back: () => setCurrentIndex(Math.max(0, safeIndex - 1)),
     enableDeeper,

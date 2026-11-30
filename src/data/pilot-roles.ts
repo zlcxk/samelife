@@ -4,6 +4,9 @@ export const SERVICE_ARCHETYPE: Archetype = {
   id: 'archetype-service',
   nameEn: 'County Service Worker',
   nameZh: '县域服务业从业者',
+  postcardTitle: 'A Life in a County Town',
+  postcardImageUrl: '/images/role-service.jpg',
+  postcardImageAlt: 'Illustrative county-town street scene in China',
   domain: 'Service & Care Work',
   region: 'Inland county town',
   occupationTags: ['service', 'care work'],
@@ -44,7 +47,7 @@ export const SERVICE_ARCHETYPE: Archetype = {
       {
         category: 'Medical',
         programName: 'Basic medical insurance (employee or resident schemes)',
-        status: 'potentially_applicable',
+        status: 'illustrative_scenario',
         description:
           'Coverage depends on employment status and local enrollment rules.',
         eligibilityFactors: ['employment status', 'local enrollment rules', 'contribution record'],
@@ -54,7 +57,7 @@ export const SERVICE_ARCHETYPE: Archetype = {
       {
         category: 'Pension',
         programName: 'Basic pension schemes',
-        status: 'potentially_applicable',
+        status: 'illustrative_scenario',
         description:
           'Pension coverage depends on contributions and local rules.',
         eligibilityFactors: ['contribution years', 'employment status'],
@@ -64,7 +67,7 @@ export const SERVICE_ARCHETYPE: Archetype = {
       {
         category: 'Employment',
         programName: 'Public employment services and training',
-        status: 'system_available',
+        status: 'illustrative_scenario',
         description:
           'Public employment services and training programmes exist; access and eligibility vary.',
         localityScope: 'Local service availability varies',
@@ -73,7 +76,7 @@ export const SERVICE_ARCHETYPE: Archetype = {
       {
         category: 'Education',
         programName: 'Compulsory education and local school access',
-        status: 'potentially_applicable',
+        status: 'illustrative_scenario',
         description:
           'School access depends on residence and local enrollment rules.',
         eligibilityFactors: ['residence documents', 'local enrollment rules'],
@@ -173,7 +176,7 @@ export const SERVICE_ARCHETYPE: Archetype = {
       title: 'Split shifts',
       body: 'Shop and care work are often split across the day, leaving little continuous rest.',
       contentType: 'research_finding',
-      editorialLabel: 'reasoned_synthesis',
+      editorialLabel: 'illustrative_detail',
       evidenceId: 'svc-ev-2',
     },
     {
@@ -189,7 +192,7 @@ export const SERVICE_ARCHETYPE: Archetype = {
       title: 'School costs',
       body: 'School fees, tutoring and transport compete with food and care spending.',
       contentType: 'research_finding',
-      editorialLabel: 'reasoned_synthesis',
+      editorialLabel: 'illustrative_detail',
       evidenceId: 'svc-ev-4',
     },
     {
@@ -197,7 +200,7 @@ export const SERVICE_ARCHETYPE: Archetype = {
       title: 'Elder care',
       body: 'Care responsibilities often fall on nearby family members.',
       contentType: 'research_finding',
-      editorialLabel: 'reasoned_synthesis',
+      editorialLabel: 'illustrative_detail',
       evidenceId: 'svc-ev-5',
     },
     {
@@ -213,7 +216,7 @@ export const SERVICE_ARCHETYPE: Archetype = {
       title: 'Commuting',
       body: 'Some workers commute to nearby towns for service jobs.',
       contentType: 'research_finding',
-      editorialLabel: 'reasoned_synthesis',
+      editorialLabel: 'illustrative_detail',
       evidenceId: 'svc-ev-6',
     },
   ],
@@ -235,7 +238,7 @@ export const SERVICE_ARCHETYPE: Archetype = {
       referenceYear: 2025,
       region: 'Inland county',
       contentType: 'research_finding',
-      editorialLabel: 'reasoned_synthesis',
+      editorialLabel: 'illustrative_detail',
       synthetic: true,
     },
     {
@@ -255,7 +258,7 @@ export const SERVICE_ARCHETYPE: Archetype = {
       referenceYear: 2025,
       region: 'Inland county',
       contentType: 'research_finding',
-      editorialLabel: 'reasoned_synthesis',
+      editorialLabel: 'illustrative_detail',
       synthetic: true,
     },
     {
@@ -265,7 +268,7 @@ export const SERVICE_ARCHETYPE: Archetype = {
       referenceYear: 2025,
       region: 'Inland county',
       contentType: 'research_finding',
-      editorialLabel: 'reasoned_synthesis',
+      editorialLabel: 'illustrative_detail',
       synthetic: true,
     },
     {
@@ -275,7 +278,7 @@ export const SERVICE_ARCHETYPE: Archetype = {
       referenceYear: 2023,
       region: 'China',
       contentType: 'research_finding',
-      editorialLabel: 'reasoned_synthesis',
+      editorialLabel: 'illustrative_detail',
       synthetic: true,
     },
   ],
@@ -336,6 +339,9 @@ export const RURAL_ARCHETYPE: Archetype = {
   id: 'archetype-rural',
   nameEn: 'Rural Commuting Household',
   nameZh: '乡村通勤家庭',
+  postcardTitle: 'A Life Across Village and Town',
+  postcardImageUrl: '/images/role-rural.jpg',
+  postcardImageAlt: 'Illustrative rural village scene in China',
   domain: 'Rural & Agricultural Life',
   region: 'Inland agricultural county',
   occupationTags: ['agriculture', 'commuting'],
@@ -379,7 +385,7 @@ export const RURAL_ARCHETYPE: Archetype = {
       {
         category: 'Medical',
         programName: 'Rural resident basic medical insurance',
-        status: 'potentially_applicable',
+        status: 'illustrative_scenario',
         description:
           'Rural residents may enroll in the resident medical insurance scheme; local rules and contribution levels vary.',
         eligibilityFactors: ['local residence', 'enrollment rules', 'contribution record'],
@@ -389,7 +395,7 @@ export const RURAL_ARCHETYPE: Archetype = {
       {
         category: 'Pension',
         programName: 'Rural resident basic pension',
-        status: 'potentially_applicable',
+        status: 'illustrative_scenario',
         description:
           'Pension eligibility depends on enrollment, contributions and local rules.',
         eligibilityFactors: ['age', 'contribution record', 'local rules'],
@@ -399,7 +405,7 @@ export const RURAL_ARCHETYPE: Archetype = {
       {
         category: 'Agriculture',
         programName: 'Agricultural extension and support services',
-        status: 'system_available',
+        status: 'illustrative_scenario',
         description:
           'Public agricultural extension and support services exist; access varies by crop and locality.',
         localityScope: 'County and township services vary',
@@ -408,7 +414,7 @@ export const RURAL_ARCHETYPE: Archetype = {
       {
         category: 'Education',
         programName: 'Compulsory education and local school access',
-        status: 'potentially_applicable',
+        status: 'illustrative_scenario',
         description:
           'School access depends on residence, local enrollment rules and transport.',
         eligibilityFactors: ['residence', 'local enrollment rules', 'school catchment'],
@@ -507,7 +513,7 @@ export const RURAL_ARCHETYPE: Archetype = {
       title: 'Seasonal harvest',
       body: 'Farm income rises and falls with the harvest and local weather.',
       contentType: 'research_finding',
-      editorialLabel: 'reasoned_synthesis',
+      editorialLabel: 'illustrative_detail',
       evidenceId: 'rural-ev-2',
     },
     {
@@ -523,7 +529,7 @@ export const RURAL_ARCHETYPE: Archetype = {
       title: 'Commuting for cash',
       body: 'At least one member often commutes to a township or nearby city for non-farm work.',
       contentType: 'research_finding',
-      editorialLabel: 'reasoned_synthesis',
+      editorialLabel: 'illustrative_detail',
       evidenceId: 'rural-ev-4',
     },
     {
@@ -531,7 +537,7 @@ export const RURAL_ARCHETYPE: Archetype = {
       title: 'Three generations',
       body: 'Grandparents, parents and children often share housing and care.',
       contentType: 'research_finding',
-      editorialLabel: 'reasoned_synthesis',
+      editorialLabel: 'illustrative_detail',
       evidenceId: 'rural-ev-5',
     },
     {
@@ -547,7 +553,7 @@ export const RURAL_ARCHETYPE: Archetype = {
       title: 'School and health costs',
       body: 'School and health costs shape how seasonal cash is planned.',
       contentType: 'research_finding',
-      editorialLabel: 'reasoned_synthesis',
+      editorialLabel: 'illustrative_detail',
       evidenceId: 'rural-ev-6',
     },
   ],
@@ -569,7 +575,7 @@ export const RURAL_ARCHETYPE: Archetype = {
       referenceYear: 2025,
       region: 'Inland agricultural county',
       contentType: 'research_finding',
-      editorialLabel: 'reasoned_synthesis',
+      editorialLabel: 'illustrative_detail',
       synthetic: true,
     },
     {
@@ -589,7 +595,7 @@ export const RURAL_ARCHETYPE: Archetype = {
       referenceYear: 2023,
       region: 'China',
       contentType: 'research_finding',
-      editorialLabel: 'reasoned_synthesis',
+      editorialLabel: 'illustrative_detail',
       synthetic: true,
     },
     {
@@ -599,7 +605,7 @@ export const RURAL_ARCHETYPE: Archetype = {
       referenceYear: 2022,
       region: 'Inland agricultural county',
       contentType: 'research_finding',
-      editorialLabel: 'reasoned_synthesis',
+      editorialLabel: 'illustrative_detail',
       synthetic: true,
     },
     {
@@ -609,7 +615,7 @@ export const RURAL_ARCHETYPE: Archetype = {
       referenceYear: 2025,
       region: 'Inland agricultural county',
       contentType: 'research_finding',
-      editorialLabel: 'reasoned_synthesis',
+      editorialLabel: 'illustrative_detail',
       synthetic: true,
     },
   ],

@@ -1,4 +1,4 @@
-import { INCOME_RANGES } from '../data/synthetic';
+import { fieldPurpose, INCOME_RANGES } from '../data/synthetic';
 import type {
   AnswerValue,
   AssessmentAnswers,
@@ -11,7 +11,9 @@ import type {
 
 export interface CoverageResult {
   coverage: ProfileCoverage;
-  missingDimensions: DimensionKey[];
+  missingMappingDimensions: DimensionKey[];
+  missingProfileFields: string[];
+  profileCompleteness: ProfileCoverage;
 }
 
 export function isAnswered(value: AnswerValue | undefined): boolean {
@@ -52,20 +54,37 @@ export function computeCoverage(
   answers: AssessmentAnswers,
   template: AssessmentTemplate,
 ): CoverageResult {
-  const missingDimensions = [
+  const missingMappingDimensions = [
     ...new Set(
       template.quickQuestions
-        .filter((question) => question.core && !isAnswered(answers[question.id]))
+        .filter(
+          (question) =>
+            fieldPurpose(question.id) === 'mapping_input' && !isAnswered(answers[question.id]),
+        )
         .map((question) => question.dimension),
     ),
   ];
+  const missingProfileFields = template.quickQuestions
+    .filter((question) => !isAnswered(answers[question.id]))
+    .map((question) => question.id);
   const coverage: ProfileCoverage =
-    missingDimensions.length === 0
+    missingMappingDimensions.length === 0
       ? 'Complete'
-      : missingDimensions.length <= 2
+      : missingMappingDimensions.length <= 2
         ? 'Partial'
         : 'Limited';
-  return { coverage, missingDimensions };
+  const profileCompleteness: ProfileCoverage =
+    missingProfileFields.length === 0
+      ? 'Complete'
+      : missingProfileFields.length <= 3
+        ? 'Partial'
+        : 'Limited';
+  return {
+    coverage,
+    missingMappingDimensions,
+    missingProfileFields,
+    profileCompleteness,
+  };
 }
 
 function stringAnswer(answers: AssessmentAnswers, id: string): string | null {
@@ -103,7 +122,10 @@ export function normalizeAnswers(
   answers: AssessmentAnswers,
   template: AssessmentTemplate,
 ): NormalizedProfile {
-  const { missingDimensions } = computeCoverage(answers, template);
+  const { missingMappingDimensions, missingProfileFields, profileCompleteness } = computeCoverage(
+    answers,
+    template,
+  );
   const housingBurdenValue = stringAnswer(answers, 'housing_burden');
   const housingBurden =
     housingBurdenValue === 'light' || housingBurdenValue === 'moderate' || housingBurdenValue === 'heavy'
@@ -116,18 +138,9 @@ export function normalizeAnswers(
     incomeStabilityValue === 'uncertain'
       ? incomeStabilityValue
       : 'unknown';
-  const taxBasisValue = stringAnswer(answers, 'tax_basis');
-  const taxBasis =
-    taxBasisValue === 'pre-tax' || taxBasisValue === 'post-tax' ? taxBasisValue : 'unknown';
-  const incomePeriodValue = stringAnswer(answers, 'income_period');
-  const incomePeriod =
-    incomePeriodValue === 'annual' || incomePeriodValue === 'monthly' ? incomePeriodValue : 'unknown';
-
   return {
     householdIncomeRange: incomeAnswer(answers, 'household_income'),
     individualIncomeRange: incomeAnswer(answers, 'individual_income'),
-    taxBasis,
-    incomePeriod,
     earners: numberAnswer(answers, 'earners'),
     householdSize: numberAnswer(answers, 'household_size'),
     householdStructure: stringAnswer(answers, 'household_structure'),
@@ -147,7 +160,9 @@ export function normalizeAnswers(
     consumption: stringAnswer(answers, 'consumption'),
     assetsBurden: burdenAnswer(answers, 'assets_burden'),
     debtBurden: burdenAnswer(answers, 'debt_burden'),
-    missingDimensions,
+    missingMappingDimensions,
+    missingProfileFields,
+    profileCompleteness,
   };
 }
 

@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { AppStateProvider } from './app/AppState';
 import { useRoute } from './app/router';
 import ArchetypePage from './pages/ArchetypePage';
@@ -13,6 +14,11 @@ import StudioPage from './pages/StudioPage';
 
 function RouterView() {
   const route = useRoute();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [route]);
+
   switch (route.name) {
     case 'landing':
       return <LandingPage />;

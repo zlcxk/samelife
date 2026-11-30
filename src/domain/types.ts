@@ -18,6 +18,7 @@ export type DimensionKey =
 export type ProfileCoverage = 'Complete' | 'Partial' | 'Limited';
 export type ConfidenceLevel = 'high' | 'medium' | 'low';
 export type ConfidenceBasis = 'Strong basis' | 'Moderate basis' | 'Exploratory';
+export type FieldPurpose = 'mapping_input' | 'profile_only' | 'conditional_context';
 export type ContentType =
   | 'statistical_fact'
   | 'research_finding'
@@ -64,6 +65,7 @@ export interface AssessmentQuestion {
   options?: AssessmentOption[];
   core: boolean;
   skipAllowed: boolean;
+  declineAllowed?: boolean;
   deeper?: boolean;
   min?: number;
   max?: number;
@@ -80,8 +82,6 @@ export interface AssessmentTemplate {
 export interface NormalizedProfile {
   householdIncomeRange: [number, number] | null;
   individualIncomeRange: [number, number] | null;
-  taxBasis: 'pre-tax' | 'post-tax' | 'unknown';
-  incomePeriod: 'annual' | 'monthly' | 'unknown';
   earners: number | null;
   householdSize: number | null;
   householdStructure: string | null;
@@ -101,7 +101,9 @@ export interface NormalizedProfile {
   consumption: string | null;
   assetsBurden: 'none' | 'light' | 'moderate' | 'heavy' | 'unknown';
   debtBurden: 'none' | 'light' | 'moderate' | 'heavy' | 'unknown';
-  missingDimensions: DimensionKey[];
+  missingMappingDimensions: DimensionKey[];
+  missingProfileFields: string[];
+  profileCompleteness: ProfileCoverage;
 }
 
 export interface OriginPosition {
@@ -344,6 +346,9 @@ export interface Archetype {
   id: string;
   nameEn: string;
   nameZh: string;
+  postcardTitle?: string;
+  postcardImageUrl?: string;
+  postcardImageAlt?: string;
   domain: string;
   region: string;
   occupationTags: string[];
@@ -364,20 +369,25 @@ export interface Archetype {
   synthetic: true;
 }
 
-export interface PostcardFields {
+export type PostcardModuleId = 'work' | 'home' | 'family' | 'publicSupport';
+
+export interface PostcardModule {
+  id: PostcardModuleId;
+  label: string;
+  detail: string;
+}
+
+export interface PostcardConfig {
   archetypeId: string;
-  nameEn: string;
+  version: string;
+  title: string;
   nameZh: string;
   summary: string;
+  imageUrl?: string;
   imageAlt: string;
-  traits: string[];
-  surprisingFact: string;
-  dataYear: string;
-  sourceLabel: string;
-  showIncome: boolean;
-  showAssets: boolean;
-  showDebt: boolean;
-  showFamily: boolean;
+  modules: PostcardModule[];
+  selectedModuleIds: PostcardModuleId[];
+  exploratoryNote: string;
 }
 
 export type AnalyticsEventName =
@@ -397,6 +407,7 @@ export type AnalyticsEventName =
   | 'question_shown'
   | 'question_answered'
   | 'question_skipped'
+  | 'question_declined'
   | 'deeper_declined'
   | 'profile_edited'
   | 'research_exported';

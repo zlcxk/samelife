@@ -2,8 +2,9 @@ import { useEffect, useMemo } from 'react';
 import { useApp } from '../app/AppState';
 import { useRoute, navigate } from '../app/router';
 import { analytics } from '../app/services';
-import { ARCHETYPES, CANDIDATES } from '../data/synthetic';
-import { createPostcardFields } from '../domain/postcard';
+import { ARCHETYPES } from '../data/synthetic';
+import { createPostcardConfig, parsePostcardModules } from '../domain/postcard';
+import { PostcardBack, PostcardFront } from '../ui/PostcardPreview';
 import { Button, EmptyState } from '../ui/interaction';
 import { useDocumentMeta } from '../ui/meta';
 
@@ -13,23 +14,26 @@ export default function SharedPostcardPage() {
   const archetype = ARCHETYPES.find(
     (item) => item.id === (route.name === 'share' ? route.id : '') && item.status === 'Published',
   );
-  const candidate = CANDIDATES.find((item) => item.archetypeId === archetype?.id);
-  const fields = useMemo(
-    () => (archetype ? createPostcardFields(archetype, candidate) : null),
-    [archetype, candidate],
-  );
+  const config = useMemo(() => {
+    if (!archetype) return null;
+    const modules =
+      route.name === 'share' && route.modules !== undefined
+        ? parsePostcardModules(route.modules.join(','))
+        : undefined;
+    return createPostcardConfig(archetype, modules);
+  }, [archetype, route]);
 
   useDocumentMeta({
-    title: fields ? `${fields.nameEn} — shared SAME LIFE card` : 'Shared card — SAME LIFE',
+    title: config ? `${config.title} — shared SAME LIFE card` : 'Shared card — SAME LIFE',
     description:
-      'A shared SAME LIFE postcard. A population-level comparison, not a personal prediction.',
+      'A shared SAME LIFE postcard. An exploratory, illustrative portrait of life in China.',
   });
 
   useEffect(() => {
     analytics.record('referral_visit', { archetypeId: archetype?.id ?? 'unknown' });
   }, [archetype?.id]);
 
-  if (!archetype || !fields) {
+  if (!archetype || !config) {
     return (
       <EmptyState
         title="This shared card is not available"
@@ -43,35 +47,13 @@ export default function SharedPostcardPage() {
   return (
     <article className="page shared-postcard" data-testid="shared-postcard" aria-labelledby="shared-title">
       <p className="eyebrow">Shared card</p>
-      <h1 id="shared-title">{fields.nameEn}</h1>
-      <p lang="zh-CN">{fields.nameZh}</p>
-      <p className="hero__lede">{fields.summary}</p>
-      <p className="hero__boundary">A population-level comparison, not a personal prediction.</p>
+      <h1 id="shared-title">{config.title}</h1>
+      <p lang="zh-CN">{config.nameZh}</p>
+      <p className="hero__lede">{config.summary}</p>
 
-      <div className="postcard-layout">
-        <section className="postcard-front" aria-label="Postcard front">
-          <p className="eyebrow">SAME LIFE · Your China Life Type</p>
-          <div className="postcard-image" role="img" aria-label={fields.imageAlt}>
-            <span>Illustrative scene</span>
-          </div>
-          <p>{fields.summary}</p>
-          <p className="hero__boundary">United States → China</p>
-        </section>
-        <section className="postcard-back" aria-label="Postcard back">
-          <h2>On the back</h2>
-          <ul>
-            {fields.traits.map((trait) => (
-              <li key={trait}>{trait}</li>
-            ))}
-          </ul>
-          <p>{fields.surprisingFact}</p>
-          <p className="life-card__source">
-            {fields.dataYear} · {fields.sourceLabel}
-          </p>
-          <a className="text-link" href={`#/atlas/${fields.archetypeId}`}>
-            Read the full profile
-          </a>
-        </section>
+      <div className="postcard-previews">
+        <PostcardFront config={config} />
+        <PostcardBack config={config} />
       </div>
 
       <div className="hero__actions">
@@ -83,6 +65,12 @@ export default function SharedPostcardPage() {
           data-testid="referral-start"
         >
           See my own type
+        </Button>
+        <Button
+          variant="secondary"
+          onClick={() => navigate({ name: 'archetype', id: config.archetypeId })}
+        >
+          Read the full story
         </Button>
       </div>
     </article>

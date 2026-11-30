@@ -1,5 +1,8 @@
+import { mkdirSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import { completeToResult } from './helpers';
+
+mkdirSync('evidence/IR-007', { recursive: true });
 
 test('completes the privacy-safe core loop', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
@@ -28,14 +31,29 @@ test('completes the privacy-safe core loop', async ({ page, context }) => {
 
   await page.getByTestId('create-postcard').click();
   await expect(page.getByTestId('postcard')).toBeVisible();
-  await expect(page.getByTestId('postcard-income')).toHaveCount(0);
-  await page.getByTestId('toggle-income').check();
-  await expect(page.getByTestId('postcard-income')).toBeVisible();
+  await expect(page.getByTestId('postcard-front')).toBeVisible();
+  await expect(page.getByTestId('postcard-front').getByRole('img')).toHaveAttribute(
+    'alt',
+    /illustrative industrial/i,
+  );
+  await expect(page.getByTestId('postcard-back')).toContainText('A Life Around the Factory');
+  await expect(page.getByTestId('postcard-module-work')).toBeVisible();
+  await expect(page.getByTestId('postcard-module-home')).toBeVisible();
+  await expect(page.getByTestId('postcard-module-family')).toBeVisible();
+  await expect(page.getByTestId('postcard-module-publicSupport')).toHaveCount(0);
+
+  await page.getByTestId('module-family').uncheck();
+  await expect(page.getByTestId('postcard-module-family')).toHaveCount(0);
+  await page.getByTestId('module-publicSupport').check();
+  await expect(page.getByTestId('postcard-module-publicSupport')).toBeVisible();
 
   await page.getByTestId('copy-link').click();
   await expect(page.getByTestId('postcard-message')).toContainText(/copied/i);
-  const clipboard = await page.evaluate(() => navigator.clipboard.readText());
+  const clipboard = decodeURIComponent(
+    await page.evaluate(() => navigator.clipboard.readText()),
+  );
   expect(clipboard).toContain('#/share/archetype-factory');
+  expect(clipboard).toContain('modules=work,home,publicSupport');
   expect(clipboard).not.toContain('50_75k');
   expect(clipboard).not.toContain('manufacturing');
   expect(page.url()).not.toContain('50_75k');
@@ -53,15 +71,29 @@ test('completes the privacy-safe core loop', async ({ page, context }) => {
     /share action completed|share was cancelled/i,
   );
 
-  const downloadPromise = page.waitForEvent('download');
-  await page.getByTestId('download-card').click();
-  const download = await downloadPromise;
-  expect(download.suggestedFilename()).toContain('same-life-archetype-factory.svg');
+  const frontDownloadPromise = page.waitForEvent('download');
+  await page.getByTestId('download-front').click();
+  const frontDownload = await frontDownloadPromise;
+  expect(frontDownload.suggestedFilename()).toContain('same-life-archetype-factory-front.png');
+  await frontDownload.saveAs('evidence/IR-007/postcard-front.png');
 
-  await page.goto('/#/share/archetype-factory');
+  const backDownloadPromise = page.waitForEvent('download');
+  await page.getByTestId('download-back').click();
+  const backDownload = await backDownloadPromise;
+  expect(backDownload.suggestedFilename()).toContain('same-life-archetype-factory-back.png');
+  await backDownload.saveAs('evidence/IR-007/postcard-back.png');
+
+  await page.goto(clipboard);
   await expect(page.getByTestId('shared-postcard')).toBeVisible();
-  await expect(page.getByTestId('toggle-income')).toHaveCount(0);
+  await expect(page.getByTestId('postcard-module-work')).toBeVisible();
+  await expect(page.getByTestId('postcard-module-publicSupport')).toBeVisible();
+  await expect(page.getByTestId('postcard-module-family')).toHaveCount(0);
+  await expect(page.getByTestId('module-work')).toHaveCount(0);
   await expect(page.locator('body')).not.toContainText('50_75k');
+  await page.screenshot({
+    path: 'evidence/IR-007/shared-postcard-1440.png',
+    fullPage: true,
+  });
 
   await page.getByTestId('referral-start').click();
   await expect(page.getByTestId('assessment')).toBeVisible();

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { ASSESSMENT_TEMPLATE, CANDIDATES, US_REFERENCE_SAMPLE } from '../data/synthetic';
 import type { AssessmentAnswers, CandidateGroup } from './types';
-import { normalizeAnswers } from './assessment';
+import { computeCoverage, normalizeAnswers } from './assessment';
 import {
   candidateDistance,
   computeOriginPosition,
@@ -27,8 +27,6 @@ const answers: AssessmentAnswers = {
   lifecycle: 'mid_career',
   protection: 'employer_partial',
   individual_income: '25_50k',
-  tax_basis: 'pre-tax',
-  income_period: 'annual',
   assets_burden: 'light',
   debt_burden: 'moderate',
   caregiving: 'children',
@@ -86,12 +84,32 @@ describe('mapping pipeline', () => {
     expect(result.primaryMatch.candidate.archetypeId).toBe('archetype-service');
   });
 
+  it('keeps mapping output unchanged when profile-only fields are missing', () => {
+    const fullProfile = normalizeAnswers(answers, ASSESSMENT_TEMPLATE);
+    const sparseAnswers = {
+      ...answers,
+      age_band: null,
+      us_region: null,
+      occupation: null,
+      household_structure: null,
+    };
+    const coverage = computeCoverage(sparseAnswers, ASSESSMENT_TEMPLATE).coverage;
+    const sparseProfile = normalizeAnswers(sparseAnswers, ASSESSMENT_TEMPLATE);
+    const fullResult = mapProfile(fullProfile, 'Complete');
+    const sparseResult = mapProfile(sparseProfile, coverage);
+
+    expect(sparseResult.primaryMatch.candidate.id).toBe(fullResult.primaryMatch.candidate.id);
+    expect(sparseResult.primaryMatch.distance).toBe(fullResult.primaryMatch.distance);
+    expect(sparseResult.whyMatch).toBe(fullResult.whyMatch);
+    expect(sparseResult.materialDifferences).toEqual(fullResult.materialDifferences);
+  });
+
   it('downgrades missing core dimensions to exploration', () => {
     const incomplete = normalizeAnswers(
       {
         ...answers,
         household_income: null,
-        housing_tenure: null,
+        housing_burden: null,
         education: null,
       },
       ASSESSMENT_TEMPLATE,

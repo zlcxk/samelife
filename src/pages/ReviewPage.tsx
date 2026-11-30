@@ -2,6 +2,7 @@ import { useApp } from '../app/AppState';
 import { navigate } from '../app/router';
 import { analytics } from '../app/services';
 import { ASSESSMENT_TEMPLATE } from '../data/synthetic';
+import { computeCoverage } from '../domain/assessment';
 import { PRIVACY_NOTICE } from '../domain/privacy';
 import { Button, ErrorState, Field } from '../ui/interaction';
 
@@ -40,9 +41,10 @@ export default function ReviewPage() {
   const questions = ASSESSMENT_TEMPLATE.quickQuestions.filter((question) =>
     EDITABLE_IDS.includes(question.id),
   );
+  const { profileCompleteness } = computeCoverage(answers, ASSESSMENT_TEMPLATE);
   const missing = new Set(
     ASSESSMENT_TEMPLATE.quickQuestions
-      .filter((question) => question.core && (answers[question.id] === null || answers[question.id] === undefined))
+      .filter((question) => answers[question.id] === null || answers[question.id] === undefined)
       .map((question) => question.dimension),
   );
 
@@ -51,7 +53,11 @@ export default function ReviewPage() {
       <p className="eyebrow">Profile check</p>
       <h1 id="review-title">Review your profile</h1>
       <p>
-        Profile Coverage: <strong data-testid="review-coverage">{coverage}</strong>
+        Mapping inputs coverage: <strong data-testid="review-coverage">{coverage}</strong>
+      </p>
+      <p>
+        Profile completeness:{' '}
+        <strong data-testid="profile-completeness">{profileCompleteness}</strong>
       </p>
       <p className="notice">
         {missing.size === 0

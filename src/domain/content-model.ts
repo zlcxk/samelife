@@ -117,6 +117,8 @@ export function validateArchetype(
 ): ContentIssue[] {
   const issues: ContentIssue[] = [];
   const sourceIds = new Set(sources.map((source) => source.id));
+  const sourceById = new Map(sources.map((source) => [source.id, source]));
+  const evidenceById = new Map(archetype.evidence.map((evidence) => [evidence.id, evidence]));
   const evidenceIds = new Set(archetype.evidence.map((evidence) => evidence.id));
 
   if (!isNonEmpty(archetype.nameEn) || !isNonEmpty(archetype.nameZh)) {
@@ -171,6 +173,33 @@ export function validateArchetype(
           path: `publicSupport.items[${index}].limitations`,
           message: 'Illustrative scenario needs a limitation note.',
         });
+      }
+      const linkedEvidence = item.evidenceIds ?? [];
+      for (const evidenceId of linkedEvidence) {
+        if (!evidenceById.has(evidenceId)) {
+          issues.push({
+            path: `publicSupport.items[${index}].evidenceIds`,
+            message: `Unknown evidence item ${evidenceId}.`,
+          });
+        }
+      }
+      if (item.status !== 'illustrative_scenario') {
+        if (linkedEvidence.length === 0) {
+          issues.push({
+            path: `publicSupport.items[${index}].evidenceIds`,
+            message: 'Non-illustrative public support needs evidence.',
+          });
+        }
+        for (const evidenceId of linkedEvidence) {
+          const evidence = evidenceById.get(evidenceId);
+          const source = evidence ? sourceById.get(evidence.sourceId) : undefined;
+          if (!source || source.synthetic) {
+            issues.push({
+              path: `publicSupport.items[${index}].evidenceIds`,
+              message: 'Non-illustrative public support needs a non-synthetic source.',
+            });
+          }
+        }
       }
     });
   }
@@ -251,6 +280,13 @@ export function validateArchetype(
       issues.push({
         path: `evidence[${index}].editorialLabel`,
         message: 'Evidence item needs an editorial truth label.',
+      });
+    }
+    const source = sourceById.get(evidence.sourceId);
+    if (source?.synthetic && evidence.editorialLabel !== 'illustrative_detail') {
+      issues.push({
+        path: `evidence[${index}].editorialLabel`,
+        message: 'Synthetic sources may only support Illustrative Detail.',
       });
     }
   });

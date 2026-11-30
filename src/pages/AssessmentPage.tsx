@@ -4,6 +4,20 @@ import { analytics } from '../app/services';
 import { isAnswered } from '../domain/assessment';
 import { Button, ErrorState, ProgressBar, StepShell } from '../ui/interaction';
 
+const DECLINE_ALLOWED = new Set([
+  'household_size',
+  'household_structure',
+  'household_income',
+  'individual_income',
+  'income_stability',
+  'employment_status',
+  'housing_tenure',
+  'housing_burden',
+  'assets_burden',
+  'debt_burden',
+  'protection',
+]);
+
 export default function AssessmentPage() {
   const {
     answers,
@@ -15,6 +29,7 @@ export default function AssessmentPage() {
     coverage,
     setAnswer,
     skipCurrent,
+    declineCurrent,
     next,
     back,
     enableDeeper,
@@ -49,6 +64,12 @@ export default function AssessmentPage() {
     skipCurrent();
   };
 
+  const declineQuestion = () => {
+    if (!currentQuestion) return;
+    analytics.recordQuestionDeclined(currentQuestion.id, elapsedForCurrent());
+    declineCurrent();
+  };
+
   if (showDeeperPrompt) {
     return (
       <section className="page" data-testid="deeper-prompt" aria-labelledby="deeper-title">
@@ -56,7 +77,7 @@ export default function AssessmentPage() {
         <h1 id="deeper-title">Add a Deeper Profile?</h1>
         <p>
           Eight to sixteen optional questions can improve household economy, work, housing, and
-          protection detail. Your current coverage is <strong>{coverage}</strong>.
+          protection detail. Your current mapping-input coverage is <strong>{coverage}</strong>.
         </p>
         <div className="hero__actions">
           <Button onClick={enableDeeper} data-testid="enable-deeper">
@@ -100,7 +121,12 @@ export default function AssessmentPage() {
             ) : null}
             {currentQuestion.skipAllowed ? (
               <Button variant="quiet" onClick={skipQuestion} data-testid="skip">
-                Skip / Prefer not to say
+                Skip this question
+              </Button>
+            ) : null}
+            {DECLINE_ALLOWED.has(currentQuestion.id) ? (
+              <Button variant="quiet" onClick={declineQuestion} data-testid="decline">
+                Prefer not to say
               </Button>
             ) : null}
             <Button onClick={continueQuestion} disabled={!answered} data-testid="continue">

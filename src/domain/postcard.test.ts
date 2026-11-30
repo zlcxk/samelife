@@ -1,41 +1,44 @@
 import { describe, expect, it } from 'vitest';
-import { ARCHETYPE, CANDIDATES } from '../data/synthetic';
+import { ARCHETYPE } from '../data/synthetic';
 import { urlContainsAnswers } from './privacy';
 import {
-  buildPostcardSvg,
-  createPostcardFields,
-  incomeBandLabel,
+  availablePostcardModules,
+  createPostcardConfig,
+  defaultPostcardModuleIds,
+  parsePostcardModules,
   postcardShareUrl,
 } from './postcard';
 
-const fields = createPostcardFields(ARCHETYPE, CANDIDATES[0]);
-
 describe('postcard model', () => {
-  it('hides sensitive fields by default', () => {
-    expect(fields.showIncome).toBe(false);
-    expect(fields.showAssets).toBe(false);
-    expect(fields.showDebt).toBe(false);
-    expect(fields.showFamily).toBe(false);
-    expect(fields.traits).toHaveLength(3);
-    expect(fields.surprisingFact).toMatch(/illustrative/i);
+  it('defaults to work, home and family but not public support', () => {
+    const config = createPostcardConfig(ARCHETYPE);
+    expect(config.title).toBe('A Life Around the Factory');
+    expect(config.selectedModuleIds).toEqual(['work', 'home', 'family']);
+    expect(config.modules.map((module) => module.id)).toContain('publicSupport');
   });
 
-  it('builds an SVG without raw answers', () => {
-    const svg = buildPostcardSvg(fields);
-    expect(svg).toContain('Factory Shift Worker Household');
-    expect(svg).toContain('A population-level comparison, not a personal prediction.');
-    expect(svg).not.toContain('50_75k');
+  it('builds module details from role fields rather than hardcoded personal data', () => {
+    const modules = availablePostcardModules(ARCHETYPE);
+    const work = modules.find((module) => module.id === 'work');
+    const home = modules.find((module) => module.id === 'home');
+    const support = modules.find((module) => module.id === 'publicSupport');
+    expect(work?.detail).toContain('Rotating day and night shifts');
+    expect(home?.detail).toContain('Rented room');
+    expect(support?.detail).toContain('Illustrative');
   });
 
-  it('creates a share link with only the archetype id', () => {
-    const url = postcardShareUrl(fields.archetypeId);
+  it('preserves an explicit empty selection and ignores unknown modules', () => {
+    expect(createPostcardConfig(ARCHETYPE, []).selectedModuleIds).toEqual([]);
+    expect(parsePostcardModules('work,unknown,publicSupport')).toEqual(['work', 'publicSupport']);
+    expect(defaultPostcardModuleIds(ARCHETYPE)).toEqual(['work', 'home', 'family']);
+  });
+
+  it('creates a share URL with role version and modules but no answers', () => {
+    const config = createPostcardConfig(ARCHETYPE, ['work', 'publicSupport']);
+    const url = postcardShareUrl(config);
     expect(url).toContain('#/share/archetype-factory');
+    expect(url).toContain('modules=work%2CpublicSupport');
+    expect(url).toContain('v=sample-archetype-1');
     expect(urlContainsAnswers(url, { household_income: '50_75k' })).toBe(false);
-  });
-
-  it('labels income bands coarsely', () => {
-    expect(incomeBandLabel([20_000, 28_000])).toBe('lower income band');
-    expect(incomeBandLabel([45_000, 80_000])).toBe('middle income band');
-    expect(incomeBandLabel([120_000, 180_000])).toBe('higher income band');
   });
 });

@@ -87,6 +87,15 @@ test('desktop result and postcard fit', async ({ page }) => {
   await page.screenshot({ path: `${SCREENSHOTS}/postcard-1440.png`, fullPage: true });
 });
 
+test('mobile postcard preview and controls fit', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await completeToPostcard(page);
+  await expect(page.getByTestId('postcard-front')).toBeVisible();
+  await expect(page.getByTestId('postcard-back')).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+  await page.screenshot({ path: `${SCREENSHOTS}/postcard-390.png`, fullPage: true });
+});
+
 test('Atlas search and filters remain usable', async ({ page }) => {
   await page.goto('/#/atlas');
   await expect(page.getByTestId('atlas-search')).toBeVisible();

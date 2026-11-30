@@ -7,7 +7,35 @@ import {
   EDITORIAL_LABEL_LABELS,
   LIFE_STORY_SECTIONS,
 } from '../domain/content-model';
-import type { CompositePersona, LifeProfile, PublicSupportStatus } from '../domain/types';
+import type {
+  CompositePersona,
+  LifeProfile,
+  LifeStorySectionId,
+  PublicSupportStatus,
+} from '../domain/types';
+
+const STORY_GROUPS: { title: string; sections: LifeStorySectionId[] }[] = [
+  {
+    title: 'Home & Family',
+    sections: ['where_home_is', 'family_and_relationships'],
+  },
+  {
+    title: 'Work & Money',
+    sections: ['work_and_survival', 'money_and_reality'],
+  },
+  {
+    title: 'Everyday Life',
+    sections: ['a_day_in_their_life', 'mind_culture_free_time', 'unexpected_details'],
+  },
+  {
+    title: 'Hopes & Choices',
+    sections: ['hopes_choices_challenges', 'regional_variations'],
+  },
+];
+
+const SECTION_LABELS = Object.fromEntries(
+  LIFE_STORY_SECTIONS.map((section) => [section.id, section.label]),
+) as Record<LifeStorySectionId, string>;
 import { EmptyState } from '../ui/interaction';
 import { useDocumentMeta } from '../ui/meta';
 
@@ -176,11 +204,17 @@ export default function ArchetypePage() {
 
       <section aria-labelledby="life-story-title" data-testid="life-story">
         <h2 id="life-story-title">Life Story</h2>
-        {LIFE_STORY_SECTIONS.map((section) => (
-          <div key={section.id} className="story-section">
-            <h3>{section.label}</h3>
-            <p>{archetype.lifeStory.sections[section.id]}</p>
-          </div>
+        <p className="story-intro">{archetype.lifeStory.sections.at_a_glance}</p>
+        {STORY_GROUPS.map((group) => (
+          <section className="story-group" key={group.title}>
+            <h3>{group.title}</h3>
+            {group.sections.map((sectionId) => (
+              <div className="story-subsection" key={sectionId}>
+                <h4>{SECTION_LABELS[sectionId]}</h4>
+                <p>{archetype.lifeStory.sections[sectionId]}</p>
+              </div>
+            ))}
+          </section>
         ))}
       </section>
 
@@ -267,8 +301,8 @@ export default function ArchetypePage() {
       <details className="evidence-register" aria-labelledby="evidence-title">
         <summary id="evidence-title">Evidence register</summary>
         <p className="notice">
-          Current prototype source records are synthetic fixtures; no Supported Fact claims are
-          published.
+          Current prototype source records are synthetic fixtures; no Supported Fact or Reasoned
+          Synthesis claims are published.
         </p>
         <ul>
           {archetype.evidence.map((evidence) => {

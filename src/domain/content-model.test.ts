@@ -40,7 +40,24 @@ describe('content model validation', () => {
     expect(issues.some((issue) => issue.path.includes('publicSupport.items[0]'))).toBe(true);
   });
 
-  it('requires evidence for personas and life cards', () => {
+  it('does not let synthetic sources support supported or reasoned claims', () => {
+    const broken = structuredClone(ARCHETYPE);
+    broken.evidence[0].editorialLabel = 'reasoned_synthesis';
+    const issues = validateArchetype(broken, SOURCES);
+    expect(issues.some((issue) => issue.message.includes('Synthetic sources'))).toBe(true);
+  });
+
+it('requires resolvable evidence for non-illustrative public support', () => {
+    const broken = structuredClone(ARCHETYPE);
+    broken.publicSupport!.items[0].status = 'potentially_applicable';
+    broken.publicSupport!.items[0].evidenceIds = ['missing-evidence'];
+    const issues = validateArchetype(broken, SOURCES);
+    expect(issues.some((issue) => issue.path.includes('publicSupport.items[0].evidenceIds'))).toBe(
+      true,
+    );
+  });
+
+it('requires evidence for personas and life cards', () => {
     const broken = structuredClone(ARCHETYPE);
     broken.personas[0].evidenceIds = [];
     broken.lifeCards[0].evidenceId = 'missing-evidence';

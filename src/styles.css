@@ -2218,3 +2218,240 @@ main {
 .landing-hero__title-line {
   display: block;
 }
+
+/* Productized postcard */
+.postcard-studio {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(18rem, 0.7fr);
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 1.5rem;
+}
+
+.postcard-previews {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.postcard-card {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #f7f5ef;
+  box-shadow: 0 14px 34px rgba(20, 32, 28, 0.14);
+  color: #17201c;
+}
+
+.postcard-card--front {
+  display: flex;
+  flex-direction: column;
+  padding: 4% 4.5%;
+  background: linear-gradient(180deg, #eef4f0 0%, #f7f1e4 100%);
+}
+
+.postcard-front__top {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  position: relative;
+  z-index: 2;
+}
+
+.postcard-brand,
+.postcard-country {
+  font-size: clamp(0.55rem, 1.2vw, 0.95rem);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: #1f6f5c;
+}
+
+.postcard-country {
+  color: #5c665f;
+  font-weight: 600;
+}
+
+.postcard-rule {
+  flex: 1;
+  height: 1px;
+  background: #8ea59b;
+}
+
+.postcard-front__copy {
+  position: relative;
+  z-index: 2;
+  max-width: 72%;
+}
+
+.postcard-front__copy h2 {
+  margin: 4% 0 0;
+  font-size: clamp(1.5rem, 3.4vw, 3.2rem);
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+}
+
+.postcard-front__copy h2 span {
+  display: block;
+  font-weight: 400;
+}
+
+.postcard-front__copy p {
+  margin: 2% 0 0;
+  color: #4e5b56;
+  font-family: Georgia, serif;
+  font-size: clamp(0.55rem, 1.1vw, 0.9rem);
+  font-style: italic;
+}
+
+.postcard-front__image {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 46%;
+  object-fit: cover;
+}
+
+.postcard-front__image--fallback {
+  display: block;
+  background: linear-gradient(135deg, #b9d6c7, #e9dfc8);
+}
+
+.postcard-card--back {
+  display: flex;
+  flex-direction: column;
+  padding: 4% 4.5%;
+  background: #fbfaf6;
+}
+
+.postcard-back__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.postcard-back__top h2 {
+  margin: 0;
+  max-width: 75%;
+  font-size: clamp(1rem, 2.2vw, 1.7rem);
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+
+.postcard-back__zh {
+  margin: 0.35rem 0 0;
+  color: #6b746e;
+  font-size: clamp(0.6rem, 1.2vw, 0.9rem);
+}
+
+.postcard-stamp {
+  display: grid;
+  place-items: center;
+  min-width: 4.2rem;
+  min-height: 3.2rem;
+  padding: 0.35rem;
+  border: 2px dashed #9aaea5;
+  color: #1f6f5c;
+  text-align: center;
+  font-size: clamp(0.45rem, 0.9vw, 0.7rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.postcard-stamp small {
+  color: #6b746e;
+  font-size: 0.8em;
+}
+
+.postcard-back__summary {
+  margin: 3% 0;
+  max-width: 86%;
+  color: #3e4a45;
+  font-size: clamp(0.52rem, 0.95vw, 0.74rem);
+  line-height: 1.3;
+}
+
+.postcard-modules {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.postcard-modules li {
+  display: grid;
+  grid-template-columns: auto minmax(5rem, auto) minmax(0, 1fr);
+  gap: 0.55rem;
+  align-items: center;
+  padding: 0.28rem 0.55rem;
+  border-radius: 999px;
+  background: #e8f0ec;
+  font-size: clamp(0.46rem, 0.85vw, 0.68rem);
+  line-height: 1.2;
+}
+
+.postcard-modules li strong {
+  white-space: nowrap;
+}
+
+.postcard-modules li span:last-child {
+  color: #4e5b56;
+}
+
+.postcard-module__dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: #1f6f5c;
+}
+
+.postcard-back__footer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 1.5%;
+  border-top: 1px solid #d8d3c7;
+  color: #5c665f;
+  font-size: clamp(0.42rem, 0.8vw, 0.62rem);
+}
+
+.postcard-back__footer p {
+  margin: 0;
+  max-width: 75%;
+}
+
+.postcard-back__brand {
+  color: #1f6f5c;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.shared-postcard .postcard-previews {
+  max-width: 70rem;
+  margin: 1.5rem 0;
+}
+
+@media (max-width: 900px) {
+  .postcard-studio {
+    grid-template-columns: 1fr;
+  }
+}
+
+.story-group {
+  margin: 1.5rem 0;
+}
+
+.story-subsection h4 {
+  margin: 0.8rem 0 0.25rem;
+  color: var(--accent-dark);
+  font-size: 0.95rem;
+}
+
+.story-intro {
+  max-width: 56rem;
+  font-size: 1.05rem;
+}

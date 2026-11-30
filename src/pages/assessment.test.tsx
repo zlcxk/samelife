@@ -58,6 +58,18 @@ describe('assessment UI', () => {
     expect(screen.getByText('Step 2 of 12')).toBeInTheDocument();
   });
 
+  it('distinguishes Skip from Prefer not to say', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getByTestId('skip'));
+    await user.click(screen.getByTestId('skip'));
+    await user.click(screen.getByTestId('skip'));
+    expect(screen.getByTestId('decline')).toBeInTheDocument();
+    await user.click(screen.getByTestId('decline'));
+    expect(screen.getByText('Step 5 of 12')).toBeInTheDocument();
+  });
+
   it('recomputes coverage when an answer is edited in review', async () => {
     const user = userEvent.setup();
     render(<App />);
