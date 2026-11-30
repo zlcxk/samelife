@@ -1,0 +1,14 @@
+
+> same-life@0.1.0 build
+> tsc --noEmit && vite build
+
+[36mvite v8.4.0 [32mbuilding client environment for production...[36m[39m
+transforming...
+✓ 41 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.50 kB │ gzip:  0.32 kB
+dist/assets/index-B0WonMkl.css    8.81 kB │ gzip:  2.50 kB
+dist/assets/index-CXreBkDl.js   302.01 kB │ gzip: 90.37 kB
+
+[32m✓ built in 217ms[39m

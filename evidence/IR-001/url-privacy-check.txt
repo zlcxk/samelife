@@ -1,0 +1,16 @@
+IR-001 share-link and URL privacy check
+Final run: 2026-11-30
+
+Automated checks (all passed in e2e/full-loop.spec.ts, "completes the privacy-safe core loop"):
+- The copied share link contains "#/share/archetype-factory".
+- The copied share link does not contain the raw answer "50_75k".
+- The copied share link does not contain the raw answer "manufacturing".
+- The current page URL after creating the postcard does not contain "50_75k".
+- The public shared-card route exposes no field toggles and no raw answers.
+- The share action is gated by a confirmation dialog before publishing.
+
+Manual inspection:
+- Share URL format: <origin>/<path>#/share/<archetype-id>.
+- The URL contains only the archetype identifier; no answers, income values, occupation values, family data, or personal identifiers.
+
+Result: PASS.

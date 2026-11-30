@@ -7,3 +7,4 @@ evidence/IR-001/playwright-report/
 evidence/IR-001/test-results/
 .DS_Store
 *.log
+!evidence/IR-001/*.log

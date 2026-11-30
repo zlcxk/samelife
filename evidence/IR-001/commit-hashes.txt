@@ -1,0 +1,19 @@
+IR-001 commit history
+Generated: 2026-11-30
+
+8a3ab6f test(landing): cover entry and boundary
+04e84a6 test(e2e): add loop privacy and a11y checks
+7b36ed3 feat(analytics): add funnel and quality ledger
+a6e4a04 feat(postcard): add preview and share flow
+aee28b0 feat(atlas): add directory and archetype pages
+fa0efd6 feat(result): add result page and feedback
+7dccfec feat(assessment): add assessment UI and review
+c4b92eb feat(landing): add home page and entry actions
+db5f7a8 feat(mapping): add fixture-backed pipeline
+02ce980 feat(assessment): add quick and deeper engine
+7a3612a feat(content): add model and studio workflow
+64090f4 feat(interaction): add accessible UI primitives
+4d1bb7b feat(privacy): add session storage and consent
+4c56063 feat(data): add types and synthetic fixtures
+18f87a6 chore: scaffold app and test stack
+ec25051 chore(specs): add product specs and decisions

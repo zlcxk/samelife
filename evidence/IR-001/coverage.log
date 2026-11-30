@@ -1,0 +1,108 @@
+
+> same-life@0.1.0 test:coverage
+> vitest run --coverage
+
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90md:/CODE/samelife[39m
+      [2mCoverage enabled with [22m[33mv8[39m
+
+ [32m✓[39m src/data/synthetic.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/domain/privacy.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 8[2mms[22m[39m
+ [32m✓[39m src/domain/analytics.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 6[2mms[22m[39m
+ [32m✓[39m src/domain/assessment.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 9[2mms[22m[39m
+ [32m✓[39m src/domain/content-model.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/domain/mapping.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 11[2mms[22m[39m
+ [32m✓[39m src/domain/content-studio.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 12[2mms[22m[39m
+ [32m✓[39m src/ui/interaction.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 414[2mms[22m[39m
+ [32m✓[39m src/App.test.tsx [2m([22m[2m1 test[22m[2m)[22m[32m 127[2mms[22m[39m
+ [32m✓[39m src/pages/studio.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[32m 246[2mms[22m[39m
+ [32m✓[39m src/pages/landing.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[32m 290[2mms[22m[39m
+ [32m✓[39m src/pages/atlas.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 368[2mms[22m[39m
+ [32m✓[39m src/domain/postcard.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/pages/assessment.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 2854[2mms[22m[39m
+   [33m[2m✓[22m[39m assessment UI[2m > [22mmoves through Quick Profile and reaches review [33m 1436[2mms[22m[39m
+   [33m[2m✓[22m[39m assessment UI[2m > [22mrecomputes coverage when an answer is edited in review [33m 1384[2mms[22m[39m
+ [32m✓[39m src/pages/result.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 4548[2mms[22m[39m
+   [33m[2m✓[22m[39m result page[2m > [22mshows the primary match with separated confidence fields [33m 1541[2mms[22m[39m
+   [33m[2m✓[22m[39m result page[2m > [22mqueues lightweight feedback [33m 1378[2mms[22m[39m
+   [33m[2m✓[22m[39m result page[2m > [22mrequires consent before saving and supports deletion [33m 1603[2mms[22m[39m
+ [32m✓[39m src/pages/postcard.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 6340[2mms[22m[39m
+   [33m[2m✓[22m[39m postcard page[2m > [22mshows a preview with sensitive fields hidden by default [33m 1562[2mms[22m[39m
+   [33m[2m✓[22m[39m postcard page[2m > [22mcopies a share link without raw answers [33m 1419[2mms[22m[39m
+   [33m[2m✓[22m[39m postcard page[2m > [22mconfirms before a public share action [33m 1631[2mms[22m[39m
+   [33m[2m✓[22m[39m postcard page[2m > [22mdownloads the card [33m 1669[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m16 passed[39m[22m[90m (16)[39m
+[2m      Tests [22m [1m[32m69 passed[39m[22m[90m (69)[39m
+[2m   Start at [22m 10:52:49
+[2m   Duration [22m 11.40s[2m (transform 1.89s, setup 5.47s, collect 11.06s, tests 15.25s, environment 26.56s, prepare 3.11s)[22m
+
+[34m % [39m[2mCoverage report from [22m[33mv8[39m
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   40.52 |    72.29 |   66.47 |   40.52 |                   
+ samelife          |       0 |        0 |       0 |       0 |                   
+  ...ght.config.ts |       0 |        0 |       0 |       0 | 1-23              
+ samelife/e2e      |       0 |        0 |       0 |       0 |                   
+  helpers.ts       |       0 |        0 |       0 |       0 | 1-41              
+ samelife/src      |   39.86 |    78.57 |      25 |   39.86 |                   
+  App.tsx          |   89.06 |    91.66 |      50 |   89.06 | 39-43,50-52       
+  App.tsx          |       0 |        0 |       0 |       0 | 1-69              
+  main.tsx         |       0 |        0 |       0 |       0 | 1-10              
+ samelife/src/app  |      35 |    71.15 |   55.17 |      35 |                   
+  AppState.tsx     |   85.62 |       75 |   73.33 |   85.62 | ...79-189,206-207 
+  AppState.tsx     |       0 |        0 |       0 |       0 | 1-223             
+  router.ts        |   88.67 |    78.26 |     100 |   88.67 | 38-41,47,49-50    
+  router.ts        |       0 |        0 |       0 |       0 | 1-71              
+  services.ts      |   52.94 |       50 |   14.28 |   52.94 | 9-24              
+  services.ts      |       0 |        0 |       0 |       0 | 1-36              
+ samelife/src/data |   48.62 |       60 |   33.33 |   48.62 |                   
+  studio.ts        |     100 |      100 |     100 |     100 |                   
+  studio.ts        |       0 |        0 |       0 |       0 | 1-57              
+  synthetic.ts     |     100 |      100 |     100 |     100 |                   
+  synthetic.ts     |       0 |        0 |       0 |       0 | 1-767             
+ ...ife/src/domain |   34.25 |    72.75 |   81.05 |   34.25 |                   
+  analytics.ts     |   98.01 |      100 |    92.3 |   98.01 | 79-80             
+  analytics.ts     |       0 |        0 |       0 |       0 | 1-145             
+  assessment.ts    |   86.02 |    85.71 |    90.9 |   86.02 | ...16,118,152-162 
+  assessment.ts    |       0 |        0 |       0 |       0 | 1-162             
+  content-model.ts |   77.58 |    56.41 |     100 |   77.58 | ...73,175,177-181 
+  content-model.ts |       0 |        0 |       0 |       0 | 1-200             
+  ...ent-studio.ts |    93.8 |    81.81 |    87.5 |    93.8 | ...20-221,308-313 
+  ...ent-studio.ts |       0 |        0 |       0 |       0 | 1-314             
+  mapping.ts       |   95.27 |    66.23 |     100 |   95.27 | ...34,159,176,253 
+  mapping.ts       |       0 |        0 |       0 |       0 | 1-277             
+  postcard.ts      |   86.95 |    66.66 |     100 |   86.95 | 71-80,102-103     
+  postcard.ts      |       0 |        0 |       0 |       0 | 1-115             
+  privacy.ts       |    83.9 |       76 |   73.68 |    83.9 | ...,82-83,101-102 
+  privacy.ts       |       0 |        0 |       0 |       0 | 1-115             
+  types.ts         |     100 |      100 |     100 |     100 |                   
+  types.ts         |       0 |        0 |       0 |       0 | 1-343             
+ ...life/src/pages |   44.18 |    69.71 |   43.75 |   44.18 |                   
+  ...etypePage.tsx |     100 |    76.47 |     100 |     100 | 45,118-141        
+  ...etypePage.tsx |       0 |        0 |       0 |       0 | 1-192             
+  ...smentPage.tsx |   94.65 |    79.16 |   66.66 |   94.65 | 47-53,127         
+  ...smentPage.tsx |       0 |        0 |       0 |       0 | 1-153             
+  AtlasPage.tsx    |   99.02 |     87.5 |      50 |   99.02 | 32                
+  AtlasPage.tsx    |       0 |        0 |       0 |       0 | 1-124             
+  LandingPage.tsx  |     100 |      100 |     100 |     100 |                   
+  LandingPage.tsx  |       0 |        0 |       0 |       0 | 1-86              
+  ...lCardPage.tsx |     100 |      100 |     100 |     100 |                   
+  ...lCardPage.tsx |       0 |        0 |       0 |       0 | 1-92              
+  PostcardPage.tsx |   91.83 |       60 |      80 |   91.83 | ...16-118,226-227 
+  PostcardPage.tsx |       0 |        0 |       0 |       0 | 1-236             
+  ResultPage.tsx   |   90.54 |       50 |   66.66 |   90.54 | ...10,150,168-176 
+  ResultPage.tsx   |       0 |        0 |       0 |       0 | 1-240             
+  ReviewPage.tsx   |   90.29 |       75 |      50 |   90.29 | ...4,94,96-97,112 
+  ReviewPage.tsx   |       0 |        0 |       0 |       0 | 1-123             
+  ...tcardPage.tsx |    96.2 |    93.33 |       0 |    96.2 | 82-84             
+  ...tcardPage.tsx |       0 |        0 |       0 |       0 | 1-90              
+  StudioPage.tsx   |     100 |       80 |     100 |     100 | 93                
+  StudioPage.tsx   |       0 |        0 |       0 |       0 | 1-139             
+ samelife/src/ui   |   40.15 |     86.2 |   72.72 |   40.15 |                   
+  interaction.tsx  |    98.5 |       92 |    87.5 |    98.5 | 27-35             
+  interaction.tsx  |       0 |        0 |       0 |       0 | 1-202             
+  meta.ts          |     100 |      100 |     100 |     100 |                   
+  meta.ts          |       0 |        0 |       0 |       0 | 1-30              
+-------------------|---------|----------|---------|---------|-------------------

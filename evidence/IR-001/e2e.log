@@ -1,0 +1,15 @@
+
+> same-life@0.1.0 test:e2e
+> playwright test
+
+
+Running 6 tests using 6 workers
+
+  ok 2 [chromium] › e2e\a11y.spec.ts:40:1 › keyboard users can start the assessment (1.2s)
+  ok 1 [chromium] › e2e\full-loop.spec.ts:102:1 › supports the Deeper Profile branch (2.0s)
+  ok 5 [chromium] › e2e\full-loop.spec.ts:81:1 › keeps an exploratory result when core dimensions are skipped (2.0s)
+  ok 4 [chromium] › e2e\full-loop.spec.ts:4:1 › completes the privacy-safe core loop (3.7s)
+  ok 6 [chromium] › e2e\a11y.spec.ts:12:1 › landing, atlas, profile and model card have no WCAG A/AA violations (4.1s)
+  ok 3 [chromium] › e2e\a11y.spec.ts:29:1 › assessment, result and postcard have no WCAG A/AA violations (7.5s)
+
+  6 passed (12.3s)

@@ -17,6 +17,7 @@ test('completes the privacy-safe core loop', async ({ page, context }) => {
   await expect(page.getByTestId('confidence-mapping')).toContainText('high');
   await expect(page.getByTestId('coverage')).toContainText('Complete');
   await expect(page.locator('body')).not.toContainText(/\d+%/);
+  await page.screenshot({ path: 'evidence/IR-001/full-loop.png', fullPage: true });
 
   await page.getByTestId('feedback-accurate').click();
   await expect(page.getByRole('status')).toContainText(/feedback is queued/i);
