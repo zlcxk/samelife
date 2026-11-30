@@ -5,9 +5,9 @@ export default defineConfig({
   fullyParallel: true,
   reporter: [
     ['list'],
-    ['html', { outputFolder: 'evidence/IR-001/playwright-report', open: 'never' }],
+    ['html', { outputFolder: 'evidence/IR-002/playwright-report', open: 'never' }],
   ],
-  outputDir: 'evidence/IR-001/test-results',
+  outputDir: 'evidence/IR-002/test-results',
   use: {
     baseURL: 'http://127.0.0.1:4173',
     trace: 'retain-on-failure',

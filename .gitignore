@@ -8,3 +8,6 @@ evidence/IR-001/test-results/
 .DS_Store
 *.log
 !evidence/IR-001/*.log
+evidence/IR-002/playwright-report/
+evidence/IR-002/test-results/
+!evidence/IR-002/*.log
