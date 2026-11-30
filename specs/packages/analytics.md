@@ -55,6 +55,14 @@
 
 当原型记录分析事件，分析应将事件标记为 prototype，并与真实线上用户事件分开。
 
+### analytics-14
+
+当研究会话开始，分析应分配匿名会话 ID，并在不记录答案值的情况下记录每题展示、作答、跳过和用时 [[assessment-1](assessment.md#assessment-1)] [[assessment-2](assessment.md#assessment-2)]。
+
+### analytics-15
+
+当研究人员导出研究记录，分析应只导出匿名会话 ID、事件、题目用时、跳过计数、Deeper 选择和分享动作，并包含环境和构建版本，不得包含答案值。
+
 ## 验证
 
 ### analytics-8
@@ -76,3 +84,11 @@
 ### analytics-13
 
 给定原型记录漏斗事件，当验证检查事件载荷，分析验证应断言每个事件带有 prototype 环境标记，且不包含原始答案 [[analytics-1](#analytics-1)] [[analytics-12](#analytics-12)]。
+
+### analytics-16
+
+给定用户在测评中展示、作答和跳过题目，当验证检查研究事件和导出，分析验证应断言每题产生展示、作答或跳过事件，题目用时被记录，匿名会话 ID 稳定，且事件和导出不包含答案值 [[analytics-14](#analytics-14)]。
+
+### analytics-17
+
+给定研究人员导出研究记录，当验证检查导出内容，分析验证应断言导出包含匿名会话 ID、环境、构建版本、事件、题目用时、跳过计数、Deeper 选择和分享动作，且不含答案值或可识别个人标识 [[analytics-15](#analytics-15)]。
