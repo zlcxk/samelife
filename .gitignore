@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+evidence/IR-001/playwright-report/
+evidence/IR-001/test-results/
+.DS_Store
+*.log
