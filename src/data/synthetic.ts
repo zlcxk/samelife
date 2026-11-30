@@ -716,7 +716,7 @@ export const ARCHETYPE: Archetype = {
   economyBand: 'moderate income',
   summary: 'A household organized around rotating factory shifts, shared care, and housing near an industrial park.',
   status: 'Published',
-  contentVersion: 'sample-archetype-1',
+  contentVersion: 'sample-archetype-2',
   updatedAt: '2026-11-30',
   geographicContext: {
     region: {
@@ -809,25 +809,25 @@ export const ARCHETYPE: Archetype = {
   lifeStory: {
     sections: {
       at_a_glance:
-        'A household organized around rotating factory shifts, shared care and housing near an industrial park. Work, sleep and family time move with the shift calendar.',
+        'A household organized around rotating factory shifts, shared care and housing near an industrial park. Work, sleep and family time move with the shift calendar, and small routines hold the week together. This portrait is an illustrative composite, not a single interviewed family.',
       where_home_is:
-        'Home is a rented room or an employer dormitory within a short commute of the factory gate. Shops, a market and transport links sit nearby, while space is limited and often shared.',
+        'Home is a rented room or an employer dormitory within a short commute of the factory gate. Space is limited and often shared, so belongings stay few and routines are negotiated. Shops, a market and bus links sit nearby, while children may sleep at a grandparent’s place in the same block or back in the hometown.',
       work_and_survival:
-        'Work runs on rotating day and night shifts, with overtime when orders are strong. Handover times shape meals and sleep, and a missed shift can affect the whole household.',
+        'Work runs on rotating day and night shifts, with overtime when orders are strong. A handover at the line can stretch the day, and a missed shift affects pay and the household schedule. Supervisors set the rota, so workers trade preferred hours against rest, childcare and the chance to earn more.',
       money_and_reality:
-        'Monthly income moves with overtime, while rent, food, travel and family obligations stay fixed. Savings are limited, so an unexpected health or travel cost can reset the household budget.',
+        'Monthly income moves with overtime, while rent, food, travel and family obligations stay fixed. Savings are thin, so a health bill, a ticket home or a repair can reset the budget. Families often separate routine spending from money sent to grandparents, and decide together which costs can wait.',
       a_day_in_their_life:
-        'A shift starts before dawn or ends after dark. The day is fitted around handover, canteen meals, a short commute and phone calls home; rest is planned around the next shift.',
+        'A shift starts before dawn or ends after dark. The day is fitted around handover, canteen meals, a short commute and phone calls home; rest is planned around the next shift. On a day off, laundry, shopping and a longer call to children fill the hours before sleep returns.',
       family_and_relationships:
-        'Grandparents and parents often share childcare across the park and the hometown. Decisions about who stays, who moves and who cares for children are Practical rather than dramatic.',
+        'Grandparents and parents often share childcare across the park and the hometown. Decisions about who stays, who moves and who cares for children are practical rather than dramatic. A parent may keep a rented room for school terms and return to the village for holidays, adjusting the arrangement as work and school schedules change.',
       mind_culture_free_time:
-        'Free time is scarce. Rest, short videos, phone calls and nearby markets matter more than long trips or expensive leisure.',
+        'Free time is scarce. Rest, short videos, phone calls and nearby markets matter more than long trips or expensive leisure. Weekends are less a break than a different set of tasks, and a quiet meal with friends can be the main social event of the week.',
       hopes_choices_challenges:
-        'The hope is steadier hours, predictable pay and more time with children. The constraint is that overtime and shift schedules are set by the employer and order cycle.',
+        'The hope is steadier hours, predictable pay and more time with children. The constraint is that overtime and shift schedules are set by the employer and order cycle, leaving little room to plan. Some households save for a child’s education; others focus on paying down a housing or medical cost first.',
       unexpected_details:
-        'The same household may combine dormitory housing with a rented room for children, or split its week between the park and the hometown.',
+        'The same household may combine dormitory housing with a rented room for children, or split its week between the park and the hometown. A worker can change factories without changing neighborhoods, and a promotion into a supervisory role may mean a fixed night shift rather than fewer hours.',
       regional_variations:
-        'Coastal parks offer more overtime; inland areas often pay less and rely more on local networks and shorter commutes.',
+        'Coastal parks offer more overtime; inland areas often pay less and rely more on local networks and shorter commutes. The difference shows up in how far families travel for work, how often they return home and how much they depend on a single employer.',
     },
   },
   personas: [

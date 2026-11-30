@@ -42,6 +42,25 @@ describe('synthetic fixtures', () => {
     }
   });
 
+  it('keeps each role narrative within the editorial depth target', () => {
+    for (const archetype of ARCHETYPES) {
+      const sections = Object.values(archetype.lifeStory.sections);
+      const wordCount = sections.reduce(
+        (total, section) => total + section.split(/\s+/).filter(Boolean).length,
+        0,
+      );
+      expect(wordCount).toBeGreaterThanOrEqual(450);
+      expect(wordCount).toBeLessThanOrEqual(650);
+      expect(
+        sections.every((section) => section.split(/\s+/).filter(Boolean).length >= 30),
+      ).toBe(true);
+      const [first, second] = archetype.personas;
+      expect(first.work).not.toBe(second.work);
+      expect(first.family).not.toBe(second.family);
+      expect(first.challenges).not.toBe(second.challenges);
+    }
+  });
+
   it('links every evidence item and media asset to a recorded source', () => {
     const sourceIds = new Set(SOURCES.map((source) => source.id));
     expect(EVIDENCE.every((evidence) => sourceIds.has(evidence.sourceId))).toBe(true);

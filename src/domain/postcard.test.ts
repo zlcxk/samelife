@@ -38,7 +38,7 @@ describe('postcard model', () => {
     const url = postcardShareUrl(config);
     expect(url).toContain('#/share/archetype-factory');
     expect(url).toContain('modules=work%2CpublicSupport');
-    expect(url).toContain('v=sample-archetype-1');
+    expect(url).toContain('v=sample-archetype-2');
     expect(urlContainsAnswers(url, { household_income: '50_75k' })).toBe(false);
   });
 });

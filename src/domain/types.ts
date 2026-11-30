@@ -2,7 +2,7 @@ export const APP_VERSION = '0.1.0';
 export const ASSESSMENT_VERSION = 'phase0.5-assessment-1';
 export const MAPPING_MODEL_VERSION = 'fixture-gower-0.1';
 export const DATA_SNAPSHOT_VERSION = 'synthetic-2026-11-30';
-export const CONTENT_VERSION = 'sample-archetype-1';
+export const CONTENT_VERSION = 'sample-archetype-2';
 
 export type DimensionKey =
   | 'income'

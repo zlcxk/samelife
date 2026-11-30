@@ -11,7 +11,12 @@ import type {
   OriginPosition,
   ProfileCoverage,
 } from './types';
-import { ASSESSMENT_VERSION, DATA_SNAPSHOT_VERSION, MAPPING_MODEL_VERSION } from './types';
+import {
+  ASSESSMENT_VERSION,
+  CONTENT_VERSION,
+  DATA_SNAPSHOT_VERSION,
+  MAPPING_MODEL_VERSION,
+} from './types';
 import { DIMENSION_LABELS, dimensionList } from './dimensions';
 
 const EDUCATION_ORDER: Record<string, number> = {
@@ -291,7 +296,7 @@ export function mapProfile(
       assessment: ASSESSMENT_VERSION,
       mappingModel: MAPPING_MODEL_VERSION,
       dataSnapshot: DATA_SNAPSHOT_VERSION,
-      content: 'sample-archetype-1',
+      content: CONTENT_VERSION,
     },
     modelCardId: (options.modelCard ?? MODEL_CARD).id,
     synthetic: true,
