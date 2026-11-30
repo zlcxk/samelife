@@ -1,6 +1,5 @@
 import { useEffect } from 'react';
 import { ARCHETYPE } from '../data/synthetic';
-import { PRIVACY_NOTICE } from '../domain/privacy';
 import { useApp } from '../app/AppState';
 import { navigate } from '../app/router';
 import { analytics } from '../app/services';
@@ -15,9 +14,9 @@ const IMAGE = {
 };
 
 const domains = [
-  { title: 'Work & industry', detail: 'Factory floors, skilled trades and local services', image: IMAGE.factory, alt: 'Illustrative industrial work scene' },
-  { title: 'Rural & county life', detail: 'Daily life in villages and county towns', image: IMAGE.rural, alt: 'Rural village homes and road in China' },
-  { title: 'Everyday city life', detail: 'Markets, commutes and neighborhood streets', image: IMAGE.market, alt: 'People shopping at a neighborhood market in Beijing' },
+  { title: 'Work & industry', image: IMAGE.factory, alt: 'Illustrative industrial work scene' },
+  { title: 'Rural & county life', image: IMAGE.rural, alt: 'Rural village homes and road in China' },
+  { title: 'Everyday city life', image: IMAGE.market, alt: 'People shopping at a neighborhood market in Beijing' },
 ];
 
 export default function LandingPage() {
@@ -57,11 +56,6 @@ export default function LandingPage() {
               Explore all lives
             </Button>
           </div>
-          <div className="landing-proof" aria-label="Quick profile details">
-            <span>12 questions</span>
-            <span>No exact salary</span>
-            <span>No account needed</span>
-          </div>
         </div>
 
         <div className="landing-hero__visual">
@@ -75,10 +69,7 @@ export default function LandingPage() {
           </div>
           <aside className="hero-feature-card" data-testid="sample-card" aria-labelledby="sample-title">
             <h2 id="sample-title">{ARCHETYPE.nameEn}</h2>
-            <p className="hero-feature-card__summary">
-              A household shaped by rotating factory shifts, shared care and a home near work.
-            </p>
-            <p className="notice notice--compact">Illustrative example, not real population data.</p>
+            <p className="sample-data-note">Illustrative example — not real population data.</p>
             <a className="text-link" href={`#/atlas/${ARCHETYPE.id}`}>
               View example <span aria-hidden="true">↗</span>
             </a>
@@ -86,18 +77,9 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section className="landing-trust" aria-label="What matters">
-        <div><strong>More than income</strong></div>
-        <div><strong>Beyond job titles</strong></div>
-        <div><strong>Private by default</strong></div>
-      </section>
-
       <section className="landing-section" aria-labelledby="explore-title">
         <div className="section-heading">
-          <div>
-            <h2 id="explore-title">A closer look at everyday life.</h2>
-            <p>Explore the work, places and routines behind the headlines.</p>
-          </div>
+          <h2 id="explore-title">A closer look at everyday life.</h2>
           <a className="section-link" href="#/atlas">Browse all lives <span aria-hidden="true">→</span></a>
         </div>
         <div className="landing-domain-grid">
@@ -107,10 +89,7 @@ export default function LandingPage() {
                 <img src={domain.image} alt={domain.alt} loading="lazy" />
               </div>
               <div className="landing-domain-card__body">
-                <div>
-                  <h3>{domain.title}</h3>
-                  <p>{domain.detail}</p>
-                </div>
+                <h3>{domain.title}</h3>
                 <span className="card-arrow" aria-hidden="true">↗</span>
               </div>
             </a>
@@ -120,21 +99,19 @@ export default function LandingPage() {
 
       <section className="landing-method" aria-labelledby="method-title">
         <div className="landing-method__intro">
-          <h2 id="method-title">Life is shaped by more than income.</h2>
-          <p>Work, family, housing and where you live all shape everyday choices.</p>
-          <a className="section-link" href="#/model-card">How it works <span aria-hidden="true">→</span></a>
+          <h2 id="method-title">How it works</h2>
+          <a className="section-link" href="#/model-card">About the comparison <span aria-hidden="true">→</span></a>
         </div>
         <div className="method-points">
-          <div><h3>Start with your household</h3><p>Consider work, income, family and housing together.</p></div>
-          <div><h3>Find a similar place</h3><p>Compare circumstances, not job titles.</p></div>
-          <div><h3>See everyday life</h3><p>Stories bring the details behind the numbers to life.</p></div>
+          <div><h3>Build your profile</h3></div>
+          <div><h3>Find a comparable group</h3></div>
+          <div><h3>Explore everyday lives</h3></div>
         </div>
       </section>
 
       <section className="landing-cta" aria-labelledby="cta-title">
         <div>
-          <h2 id="cta-title">Curious what a similar life in China looks like?</h2>
-          <p>Start with a short profile, or explore the Atlas on your own.</p>
+          <h2 id="cta-title">See your place in a different context.</h2>
         </div>
         <div className="landing-cta__actions">
           <Button onClick={startAssessment}>Find my China life <span aria-hidden="true">↗</span></Button>
@@ -144,12 +121,12 @@ export default function LandingPage() {
 
       <section className="privacy-panel landing-privacy" aria-labelledby="privacy-title">
         <div>
-          <h2 id="privacy-title">Your answers stay private.</h2>
-          <p data-testid="privacy-notice">{PRIVACY_NOTICE}</p>
+          <h2 id="privacy-title">Private by default.</h2>
+          <p data-testid="privacy-notice">No account needed. Your answers stay in this session by default.</p>
         </div>
         <a className="text-link" href="#/model-card" data-testid="method-link">Privacy & methodology <span aria-hidden="true">↗</span></a>
       </section>
-      <p className="image-note">Images are illustrative in this prototype.</p>
+      <p className="image-note">Photography is illustrative.</p>
     </div>
   );
 }
