@@ -122,9 +122,9 @@ export default function AtlasPage() {
             placeholder="Search people, work, households or places…"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
+            aria-label="Search people, work, households or places in China"
             data-testid="atlas-search"
           />
-          <kbd>⌘ K</kbd>
         </label>
         <div className="atlas-search-help">Explore by topic or use the filters below.</div>
       </div>
