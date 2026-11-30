@@ -1,6 +1,8 @@
 IR-001 commit history
 Generated: 2026-11-30
+Tasks 1-15 are listed below; the final evidence bookkeeping commit follows task 15.
 
+18f068e docs: add runbook evidence and IR status
 8a3ab6f test(landing): cover entry and boundary
 04e84a6 test(e2e): add loop privacy and a11y checks
 7b36ed3 feat(analytics): add funnel and quality ledger
