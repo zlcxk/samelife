@@ -1,0 +1,117 @@
+import { describe, expect, it } from 'vitest';
+import { ASSESSMENT_TEMPLATE, CANDIDATES, US_REFERENCE_SAMPLE } from '../data/synthetic';
+import type { AssessmentAnswers, CandidateGroup } from './types';
+import { normalizeAnswers } from './assessment';
+import {
+  candidateDistance,
+  computeOriginPosition,
+  isCandidateUsable,
+  mapProfile,
+  percentileRank,
+} from './mapping';
+
+const answers: AssessmentAnswers = {
+  geography: 'urban',
+  household_size: 3,
+  earners: 2,
+  household_income: '50_75k',
+  income_stability: 'variable',
+  employment_status: 'employed_full_time',
+  occupation: 'manufacturing',
+  housing_tenure: 'rent',
+  housing_burden: 'heavy',
+  education: 'high_school',
+  lifecycle: 'mid_career',
+  protection: 'employer_partial',
+  individual_income: '25_50k',
+  tax_basis: 'pre-tax',
+  income_period: 'annual',
+  assets_burden: 'light',
+  debt_burden: 'moderate',
+  caregiving: 'children',
+  consumption: 'frugal',
+};
+
+const profile = normalizeAnswers(answers, ASSESSMENT_TEMPLATE);
+
+describe('mapping pipeline', () => {
+  it('computes percentile ranks and origin positions', () => {
+    expect(percentileRank([10, 20, 30], 20)).toBeGreaterThan(0);
+    expect(percentileRank([10, 20, 30], 20)).toBeLessThan(100);
+    const origin = computeOriginPosition(profile, US_REFERENCE_SAMPLE);
+    for (const value of Object.values(origin)) {
+      if (value !== null) {
+        expect(value).toBeGreaterThanOrEqual(0);
+        expect(value).toBeLessThanOrEqual(100);
+      }
+    }
+  });
+
+  it('matches the fixture profile to the factory candidate', () => {
+    const result = mapProfile(profile, 'Complete');
+    expect(result.primaryMatch.candidate.id).toBe('candidate-factory');
+    expect(result.profileCoverage).toBe('Complete');
+    expect(result.mappingConfidence).toBe('high');
+    expect(result.exploratory).toBe(false);
+    expect(result.nonComparableDimensions).toEqual(
+      expect.arrayContaining(['geography', 'lifeCircumstances']),
+    );
+    expect(result.versions.mappingModel).toBeTruthy();
+    expect(result.synthetic).toBe(true);
+    expect(result).not.toHaveProperty('similarity');
+  });
+
+  it('downgrades missing core dimensions to exploration', () => {
+    const incomplete = normalizeAnswers(
+      {
+        ...answers,
+        household_income: null,
+        housing_tenure: null,
+        education: null,
+      },
+      ASSESSMENT_TEMPLATE,
+    );
+    const result = mapProfile(incomplete, 'Limited');
+    expect(result.mappingConfidence).toBe('low');
+    expect(result.exploratory).toBe(true);
+    expect(result.nonComparableDimensions).toEqual(
+      expect.arrayContaining(['income', 'housing', 'education']),
+    );
+  });
+
+  it('is reproducible for identical inputs', () => {
+    const first = mapProfile(profile, 'Complete');
+    const second = mapProfile(profile, 'Complete');
+    expect(second.primaryMatch.candidate.id).toBe(first.primaryMatch.candidate.id);
+    expect(second.primaryMatch.distance).toBe(first.primaryMatch.distance);
+    expect(second.versions).toEqual(first.versions);
+  });
+
+  it('shows multiple candidates when top candidates are close', () => {
+    const first = structuredClone(CANDIDATES[0]) as CandidateGroup;
+    const second = structuredClone(CANDIDATES[0]) as CandidateGroup;
+    second.id = 'candidate-close';
+    second.archetypeId = 'archetype-close';
+    second.nameEn = 'Close Candidate';
+    const result = mapProfile(profile, 'Complete', { candidates: [first, second] });
+    expect(result.alternativeMatch).not.toBeNull();
+    expect(result.exploratory).toBe(true);
+  });
+
+  it('rejects candidates without a usable license', () => {
+    const unusable = structuredClone(CANDIDATES[0]) as CandidateGroup;
+    unusable.id = 'candidate-unlicensed';
+    unusable.license = 'Unknown license';
+    expect(isCandidateUsable(unusable)).toBe(false);
+    expect(() => mapProfile(profile, 'Complete', { candidates: [unusable] })).toThrow(/licensed/i);
+  });
+
+  it('reports similar and different dimensions', () => {
+    const result = candidateDistance(profile, CANDIDATES[0]);
+    expect(result.similarDimensions).toEqual(
+      expect.arrayContaining(['income', 'household', 'housing']),
+    );
+    expect(result.distance).toBeGreaterThanOrEqual(0);
+    expect(result.distance).toBeLessThanOrEqual(1);
+  });
+});
