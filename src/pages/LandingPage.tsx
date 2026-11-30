@@ -76,7 +76,7 @@ export default function LandingPage() {
 
       <section className="privacy-panel" aria-labelledby="privacy-title">
         <h2 id="privacy-title">Private by default</h2>
-        <p>{PRIVACY_NOTICE}</p>
+        <p data-testid="privacy-notice">{PRIVACY_NOTICE}</p>
         <a className="text-link" href="#/model-card" data-testid="method-link">
           How the comparison works
         </a>
