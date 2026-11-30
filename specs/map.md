@@ -35,6 +35,7 @@ meta.md       规约的规约
 | [DR-006](decisions/006-atlas-and-content-model.md) | 006-atlas-and-content-model.md | Atlas 结构、角色内容与综合人物 |
 | [DR-007](decisions/007-content-production-and-review.md) | 007-content-production-and-review.md | AI 辅助、人工审核与轻量内容后台 |
 | [DR-008](decisions/008-privacy-sharing-and-media.md) | 008-privacy-sharing-and-media.md | 隐私、分享、反馈与媒体使用 |
+| [DR-009](decisions/009-phase-0-5-validation-scope.md) | 009-phase-0-5-validation-scope.md | Phase 0.5 验证范围、证据边界与非代码工作包 |
 
 ## 规约包
 
