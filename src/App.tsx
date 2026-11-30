@@ -1,7 +1,9 @@
 import { AppStateProvider } from './app/AppState';
 import { useRoute } from './app/router';
+import AssessmentPage from './pages/AssessmentPage';
 import LandingPage from './pages/LandingPage';
 import PlaceholderPage from './pages/PlaceholderPage';
+import ReviewPage from './pages/ReviewPage';
 
 function RouterView() {
   const route = useRoute();
@@ -9,19 +11,9 @@ function RouterView() {
     case 'landing':
       return <LandingPage />;
     case 'assessment':
-      return (
-        <PlaceholderPage
-          title="Assessment"
-          description="The Quick and Deeper profile screens will appear here."
-        />
-      );
+      return <AssessmentPage />;
     case 'review':
-      return (
-        <PlaceholderPage
-          title="Review your profile"
-          description="The profile review screen will appear here."
-        />
-      );
+      return <ReviewPage />;
     case 'result':
       return (
         <PlaceholderPage

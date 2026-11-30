@@ -380,6 +380,38 @@ main {
   }
 }
 
+.option-list {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.option {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: white;
+  cursor: pointer;
+}
+
+.option--selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.option input {
+  margin-top: 0.2rem;
+  accent-color: var(--accent);
+}
+
+.review-form {
+  display: grid;
+  gap: 0.25rem;
+  margin-top: 1rem;
+}
+
 @media (max-width: 759px) {
   .value-grid {
     grid-template-columns: 1fr;
