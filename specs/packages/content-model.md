@@ -85,6 +85,10 @@
 
 当内容使用 AI 生成图或人物照片，内容应将 AI 生成图标记为示意图，并且不将未授权人物照片与虚拟 Persona 绑定。
 
+### content-model-17
+
+给定一个角色，角色记录应包含最后编辑日期，并且每个 Life Card 和 Evidence Item 应标记为 `supported_fact`、`reasoned_synthesis` 或 `illustrative_detail`。
+
 ## 验证
 
 ### content-model-13
@@ -102,3 +106,7 @@
 ### content-model-16
 
 给定角色内容包含图片、AI 生成图或人物照片，当验证检查媒体记录和标记，内容模型验证应断言媒体来源、作者、许可、使用范围和到期时间已记录，AI 生成图标记为示意图，且未授权人物照片未与虚拟 Persona 绑定 [[content-model-11](#content-model-11)] [[content-model-12](#content-model-12)]。
+
+### content-model-18
+
+给定一个已发布角色，当验证检查角色记录、Life Cards 和 Evidence Items，内容模型验证应断言最后编辑日期非空，且每个 Life Card 和 Evidence Item 带有 supported fact、reasoned synthesis 或 illustrative detail 三类编辑标签之一 [[content-model-17](#content-model-17)]。

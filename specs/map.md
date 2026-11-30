@@ -37,6 +37,7 @@ meta.md       规约的规约
 | [DR-008](decisions/008-privacy-sharing-and-media.md) | 008-privacy-sharing-and-media.md | 隐私、分享、反馈与媒体使用 |
 | [DR-009](decisions/009-phase-0-5-validation-scope.md) | 009-phase-0-5-validation-scope.md | Phase 0.5 验证范围、证据边界与非代码工作包 |
 | [DR-010](decisions/010-core-experience-and-mapping-contract.md) | 010-core-experience-and-mapping-contract.md | 核心体验、基本画像与映射结果契约 |
+| [DR-011](decisions/011-pilot-role-library-and-editorial-labels.md) | 011-pilot-role-library-and-editorial-labels.md | 三个合成试点角色、编辑真实性标签与图片占位边界 |
 
 ## 规约包
 
