@@ -41,6 +41,8 @@ export interface QualityReport extends QualityBaseline {
   shareRegretCount: number;
 }
 
+export type AnalyticsEnvironment = 'prototype' | 'production';
+
 const DEFAULT_QUALITY_BASELINE: QualityBaseline = {
   resultUnderstandingRate: 0,
   explanationComprehensionRate: 0,
@@ -57,7 +59,10 @@ export class AnalyticsLedger {
   private shareRegrets = 0;
   private sequence = 0;
 
-  constructor(private readonly baseline: QualityBaseline = DEFAULT_QUALITY_BASELINE) {}
+  constructor(
+    private readonly baseline: QualityBaseline = DEFAULT_QUALITY_BASELINE,
+    private readonly environment: AnalyticsEnvironment = 'prototype',
+  ) {}
 
   private nextId(prefix: string): string {
     this.sequence += 1;
@@ -69,7 +74,7 @@ export class AnalyticsLedger {
       id: this.nextId('event'),
       name,
       timestamp: new Date().toISOString(),
-      metadata,
+      metadata: { ...metadata, environment: this.environment },
     };
     this.events.push(event);
     return event;

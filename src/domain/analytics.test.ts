@@ -2,6 +2,24 @@ import { describe, expect, it } from 'vitest';
 import { AnalyticsLedger } from './analytics';
 
 describe('analytics ledger', () => {
+  it('labels local prototype events and can separate production events', () => {
+    const prototype = new AnalyticsLedger();
+    expect(prototype.record('landing_view').metadata?.environment).toBe('prototype');
+
+    const production = new AnalyticsLedger(
+      {
+        resultUnderstandingRate: 0,
+        explanationComprehensionRate: 0,
+        sourceTrustScore: 0,
+        staleContentCount: 0,
+        dualReviewCoverage: 1,
+        modelErrorVariation: 'Not measured.',
+      },
+      'production',
+    );
+    expect(production.record('landing_view').metadata?.environment).toBe('production');
+  });
+
   it('records funnel events in order', () => {
     const ledger = new AnalyticsLedger({
       resultUnderstandingRate: 80,
