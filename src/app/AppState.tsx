@@ -107,10 +107,15 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   };
 
   const enableDeeper = () => {
-    analytics.record('deeper_opt_in');
+    analytics.recordDeeperDecision('opt_in');
     setDeeperEnabled(true);
     setShowDeeperPrompt(false);
     setCurrentIndex(ASSESSMENT_TEMPLATE.quickQuestions.length);
+  };
+
+  const declineDeeper = () => {
+    analytics.recordDeeperDecision('decline');
+    reviewProfile();
   };
 
   const startAssessment = () => {
@@ -202,7 +207,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     next,
     back: () => setCurrentIndex(Math.max(0, safeIndex - 1)),
     enableDeeper,
-    declineDeeper: reviewProfile,
+    declineDeeper,
     reviewProfile,
     submitProfile,
     grantConsent,

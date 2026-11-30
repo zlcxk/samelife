@@ -1,4 +1,6 @@
+import { useEffect, useRef } from 'react';
 import { useApp } from '../app/AppState';
+import { analytics } from '../app/services';
 import { isAnswered } from '../domain/assessment';
 import { Button, ErrorState, ProgressBar, StepShell } from '../ui/interaction';
 
@@ -19,6 +21,33 @@ export default function AssessmentPage() {
     declineDeeper,
     reset,
   } = useApp();
+
+  const shownRef = useRef<string | null>(null);
+  const shownAtRef = useRef<{ id: string; at: number } | null>(null);
+
+  useEffect(() => {
+    if (!currentQuestion || shownRef.current === currentQuestion.id) return;
+    shownRef.current = currentQuestion.id;
+    shownAtRef.current = { id: currentQuestion.id, at: Date.now() };
+    analytics.recordQuestionShown(currentQuestion.id);
+  }, [currentQuestion?.id]);
+
+  const elapsedForCurrent = () => {
+    const shownAt = shownAtRef.current;
+    return shownAt && shownAt.id === currentQuestion?.id ? Date.now() - shownAt.at : 0;
+  };
+
+  const continueQuestion = () => {
+    if (!currentQuestion) return;
+    analytics.recordQuestionAnswered(currentQuestion.id, elapsedForCurrent());
+    next();
+  };
+
+  const skipQuestion = () => {
+    if (!currentQuestion) return;
+    analytics.recordQuestionSkipped(currentQuestion.id, elapsedForCurrent());
+    skipCurrent();
+  };
 
   if (showDeeperPrompt) {
     return (
@@ -70,11 +99,11 @@ export default function AssessmentPage() {
               </Button>
             ) : null}
             {currentQuestion.skipAllowed ? (
-              <Button variant="quiet" onClick={skipCurrent} data-testid="skip">
+              <Button variant="quiet" onClick={skipQuestion} data-testid="skip">
                 Skip / Prefer not to say
               </Button>
             ) : null}
-            <Button onClick={next} disabled={!answered} data-testid="continue">
+            <Button onClick={continueQuestion} disabled={!answered} data-testid="continue">
               Continue
             </Button>
           </>

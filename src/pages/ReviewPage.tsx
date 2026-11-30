@@ -1,5 +1,6 @@
 import { useApp } from '../app/AppState';
 import { navigate } from '../app/router';
+import { analytics } from '../app/services';
 import { ASSESSMENT_TEMPLATE } from '../data/synthetic';
 import { PRIVACY_NOTICE } from '../domain/privacy';
 import { Button, ErrorState, Field } from '../ui/interaction';
@@ -69,9 +70,10 @@ export default function ReviewPage() {
                 <select
                   id={inputId}
                   value={typeof answers[question.id] === 'string' ? String(answers[question.id]) : ''}
-                  onChange={(event) =>
-                    setAnswer(question.id, event.target.value === '' ? null : event.target.value)
-                  }
+                  onChange={(event) => {
+                    analytics.recordProfileEdit(question.dimension);
+                    setAnswer(question.id, event.target.value === '' ? null : event.target.value);
+                  }}
                   data-testid={`review-${question.id}`}
                 >
                   <option value="">Prefer not to say</option>
@@ -90,12 +92,13 @@ export default function ReviewPage() {
                   value={
                     typeof answers[question.id] === 'number' ? String(answers[question.id]) : ''
                   }
-                  onChange={(event) =>
+                  onChange={(event) => {
+                    analytics.recordProfileEdit(question.dimension);
                     setAnswer(
                       question.id,
                       event.target.value === '' ? null : Number(event.target.value),
-                    )
-                  }
+                    );
+                  }}
                   data-testid={`review-${question.id}`}
                 />
               )
