@@ -6,7 +6,7 @@ test('completes the privacy-safe core loop', async ({ page, context }) => {
   await page.goto('/');
 
   await expect(
-    page.getByRole('heading', { name: 'Your life, seen from another side.' }),
+    page.getByRole('heading', { name: /your life,\s*seen from another side/i }),
   ).toBeVisible();
   await expect(page.getByTestId('boundary-notice')).toContainText(
     /not a personal prediction/i,

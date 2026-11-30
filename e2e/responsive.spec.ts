@@ -31,6 +31,16 @@ for (const viewport of viewports) {
       await page.goto('/');
       await expect(page.getByTestId('start-assessment')).toBeVisible();
       await expect(page.getByTestId('boundary-notice')).toBeVisible();
+      const alignment = await page.evaluate(() => {
+        const title = document.querySelector('#landing-title');
+        const actions = document.querySelector('.landing-hero .hero__actions');
+        return {
+          title: title ? getComputedStyle(title).textAlign : '',
+          actions: actions ? getComputedStyle(actions).justifyContent : '',
+        };
+      });
+      expect(alignment.title).toBe('center');
+      expect(alignment.actions).toBe('center');
       await expectNoStudioNav(page);
       await expectNoHorizontalOverflow(page);
       await page.screenshot({

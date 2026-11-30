@@ -41,7 +41,7 @@
 
 ### landing-11
 
-当访客加载首页，首页应只保留大标题 `Your life, seen from another side.`、一句价值表达、主入口、Atlas 次入口和必要的隐私/原型说明，不得包含主视觉配图、How it works、重复 CTA、重复领域卡片或顶部重复入口。
+当访客加载首页，首页首屏应以居中的大标题 `Your life, seen from another side.`、一句价值表达和入口组织，只保留主入口、Atlas 次入口和必要的隐私/原型说明，不得包含主视觉配图、How it works、重复 CTA、重复领域卡片或顶部重复入口。
 
 ## 验证
 
@@ -59,4 +59,4 @@
 
 ### landing-12
 
-给定首次访客加载首页和顶部导航，当验证检查首屏内容，首页验证应断言页面只保留大标题、价值表达、主入口、Atlas 次入口和必要说明，不存在主视觉配图、How it works、重复 CTA、重复领域卡片或顶部重复入口，Atlas 仍可从首页进入 [[landing-3](#landing-3)] [[landing-7](#landing-7)] [[landing-11](#landing-11)]。
+给定首次访客加载首页和顶部导航，当验证检查首屏内容，首页验证应断言大标题、价值表达和入口居中排列，页面只保留主入口、Atlas 次入口和必要说明，不存在主视觉配图、How it works、重复 CTA、重复领域卡片或顶部重复入口，Atlas 仍可从首页进入 [[landing-3](#landing-3)] [[landing-7](#landing-7)] [[landing-11](#landing-11)]。

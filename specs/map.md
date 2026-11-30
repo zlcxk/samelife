@@ -40,6 +40,7 @@ meta.md       规约的规约
 | [DR-011](decisions/011-pilot-role-library-and-editorial-labels.md) | 011-pilot-role-library-and-editorial-labels.md | 三个合成试点角色、编辑真实性标签与图片占位边界 |
 | [DR-012](decisions/012-next-iteration-core-content.md) | 012-next-iteration-core-content.md | v0.3 首页收敛、探索性结果、地理/公共支持与家庭结构 |
 | [DR-013](decisions/013-home-editorial-refinement.md) | 013-home-editorial-refinement.md | 首页大标题、无配图与顶部入口收敛 |
+| [DR-014](decisions/014-centered-hero-layout.md) | 014-centered-hero-layout.md | 首页居中大标题、注释与入口布局 |
 
 ## 规约包
 

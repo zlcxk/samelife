@@ -63,7 +63,7 @@ The export contains a random session ID, `prototype` environment, build version,
 
 | Area | Behavior |
 | --- | --- |
-| Home | Editorial large title "Your life, seen from another side.", one value line, primary and Atlas CTAs, brand-only header, no hero image, privacy/prototype note |
+| Home | Centered editorial title "Your life, seen from another side.", one value line, centered primary and Atlas CTAs, brand-only header, no hero image, low-weight privacy/prototype note |
 | Atlas | Published-only discovery directory with three illustrative pilot roles, keyword search, domain/region/life-stage filters, no social ranking |
 | Assessment | 12-question Basic Profile with age band, broad US region, settlement, household size and structure, education, work, income and housing; optional Detailed branch with lifecycle, earners, protection and conditional follow-ups |
 | Mapping | Normalization, origin percentiles, weighted fixture matching, stop rules, model card, versioned results and a single Exploratory fixture status |

@@ -1008,52 +1008,77 @@ main {
 .landing-hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-items: start;
+  align-items: center;
   gap: 0;
-  padding: clamp(3.5rem, 8vw, 7rem) 0 clamp(2.5rem, 6vw, 5rem);
+  min-height: min(760px, calc(100vh - 90px));
+  padding: clamp(3rem, 6vw, 5rem) 0;
+  text-align: center;
 }
 
 .landing-hero__copy {
-  max-width: 980px;
+  max-width: 1100px;
+  margin: 0 auto;
   padding: 0;
+  text-align: center;
 }
 
 .landing-hero__copy h1 {
-  max-width: 1000px;
-  margin: 0 0 24px;
-  font-size: clamp(3.4rem, 7.4vw, 6.6rem);
-  letter-spacing: -0.07em;
-  line-height: 0.98;
+  max-width: 1100px;
+  margin: 0 auto 22px;
+  font-size: clamp(3.6rem, 8.2vw, 7.2rem);
+  letter-spacing: -0.075em;
+  line-height: 0.94;
 }
 
 .landing-hero__lede {
-  max-width: 620px;
-  margin-bottom: 28px;
-  color: #515c66;
-  font-size: clamp(18px, 2vw, 22px);
-  line-height: 1.55;
-}
-
-.landing-hero__copy .hero__boundary {
-  display: block;
-  width: fit-content;
-  margin: 0 0 22px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  color: #56636d;
-  font-size: 12px;
-  font-weight: 550;
+  max-width: 680px;
+  margin: 0 auto 32px;
+  color: #5c665f;
+  font-size: clamp(18px, 2.2vw, 26px);
+  line-height: 1.45;
 }
 
 .landing-hero__copy .hero__actions {
-  gap: 10px;
+  justify-content: center;
+  gap: 12px;
 }
 
 .landing-hero__copy .button {
-  min-height: 50px;
-  padding: 0.85rem 1.18rem;
+  min-height: 52px;
+  padding: 0.9rem 1.35rem;
+}
+
+.landing-hero .button--primary {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.landing-hero .button--primary:hover {
+  background: #000;
+}
+
+.landing-hero .button--secondary {
+  background: #f0efed;
+  border-color: transparent;
+  color: var(--ink);
+}
+
+.landing-hero__note {
+  max-width: 650px;
+  margin: 30px auto 0;
+  color: #5c665f;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.landing-hero__note p {
+  margin: 0 0 0.35rem;
+}
+
+.landing-hero__note .text-link {
+  display: inline-block;
+  margin-top: 0.35rem;
 }
 
 .landing-hero__visual {
@@ -1870,6 +1895,7 @@ main {
   .landing-hero {
     grid-template-columns: 1fr;
     gap: 28px;
+    min-height: auto;
     padding: 28px 0 36px;
   }
 
@@ -2187,4 +2213,8 @@ main {
   padding: 1rem;
   border: 1px solid var(--line);
   border-radius: 0.8rem;
+}
+
+.landing-hero__title-line {
+  display: block;
 }

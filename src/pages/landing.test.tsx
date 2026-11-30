@@ -13,7 +13,7 @@ describe('landing page', () => {
 
     expect(screen.getByTestId('landing')).toBeInTheDocument();
     expect(
-      screen.getByRole('heading', { name: 'Your life, seen from another side.' }),
+      screen.getByRole('heading', { name: /your life,\s*seen from another side/i }),
     ).toBeInTheDocument();
     expect(screen.queryByTestId('sample-card')).not.toBeInTheDocument();
     expect(screen.queryByRole('img')).not.toBeInTheDocument();

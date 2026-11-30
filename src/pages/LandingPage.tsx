@@ -19,10 +19,13 @@ export default function LandingPage() {
   });
 
   return (
-    <div className="landing landing--redesign" data-testid="landing">
+    <div className="landing landing--redesign landing--centered" data-testid="landing">
       <section className="landing-hero" aria-labelledby="landing-title">
         <div className="landing-hero__copy">
-          <h1 id="landing-title">Your life, seen from another side.</h1>
+          <h1 id="landing-title">
+            <span className="landing-hero__title-line">Your life, </span>
+            <span className="landing-hero__title-line">seen from another side.</span>
+          </h1>
           <p className="landing-hero__lede">
             Discover a life in China shaped by circumstances similar to yours.
           </p>
@@ -38,23 +41,19 @@ export default function LandingPage() {
               Explore all lives
             </Button>
           </div>
+          <div className="landing-hero__note">
+            <p data-testid="privacy-notice">
+              No account is required. Your answers stay in this session by default.
+            </p>
+            <p data-testid="boundary-notice">
+              Prototype with illustrative data — a population-level comparison, not a personal
+              prediction.
+            </p>
+            <a className="text-link" href="#/model-card" data-testid="method-link">
+              Privacy & methodology <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
-      </section>
-
-      <section className="privacy-panel landing-privacy" aria-labelledby="privacy-title">
-        <div>
-          <h2 id="privacy-title">Private by default.</h2>
-          <p data-testid="privacy-notice">
-            No account is required. Your answers stay in this session by default.
-          </p>
-          <p className="prototype-note" data-testid="boundary-notice">
-            Prototype with illustrative data — a population-level comparison, not a personal
-            prediction.
-          </p>
-        </div>
-        <a className="text-link" href="#/model-card" data-testid="method-link">
-          Privacy & methodology <span aria-hidden="true">↗</span>
-        </a>
       </section>
     </div>
   );
