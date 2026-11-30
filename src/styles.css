@@ -1035,7 +1035,16 @@ main {
 }
 
 .landing-hero__copy .hero__boundary {
-  margin-bottom: 22px;
+  display: block;
+  width: fit-content;
+  margin: 0 0 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #56636d;
+  font-size: 12px;
+  font-weight: 550;
 }
 
 .landing-hero__copy .hero__actions {
