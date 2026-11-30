@@ -2009,6 +2009,10 @@ main {
     gap: 14px;
   }
 
+  .site-nav a[href="#/model-card"] {
+    display: none;
+  }
+
   .site-nav a {
     font-size: 12px;
   }
