@@ -146,6 +146,7 @@ export default function AtlasPage() {
                 key={item}
                 className={`atlas-domain-chip${domain === item ? ' is-active' : ''}`}
                 aria-pressed={domain === item}
+                aria-label={item}
                 onClick={() => setDomain(item)}
                 data-testid={`domain-${item}`}
               >
