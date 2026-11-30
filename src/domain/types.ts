@@ -321,7 +321,13 @@ export type AnalyticsEventName =
   | 'referral_quiz_start'
   | 'referral_quiz_complete'
   | 'feedback_submitted'
-  | 'model_card_open';
+  | 'model_card_open'
+  | 'question_shown'
+  | 'question_answered'
+  | 'question_skipped'
+  | 'deeper_declined'
+  | 'profile_edited'
+  | 'research_exported';
 
 export interface AnalyticsEvent {
   id: string;
