@@ -2,7 +2,9 @@ import { AppStateProvider } from './app/AppState';
 import { useRoute } from './app/router';
 import AssessmentPage from './pages/AssessmentPage';
 import LandingPage from './pages/LandingPage';
+import ModelCardPage from './pages/ModelCardPage';
 import PlaceholderPage from './pages/PlaceholderPage';
+import ResultPage from './pages/ResultPage';
 import ReviewPage from './pages/ReviewPage';
 
 function RouterView() {
@@ -15,12 +17,7 @@ function RouterView() {
     case 'review':
       return <ReviewPage />;
     case 'result':
-      return (
-        <PlaceholderPage
-          title="Your result"
-          description="The mapped result screen will appear here."
-        />
-      );
+      return <ResultPage />;
     case 'atlas':
       return (
         <PlaceholderPage
@@ -43,12 +40,7 @@ function RouterView() {
         />
       );
     case 'model-card':
-      return (
-        <PlaceholderPage
-          title="Model card"
-          description="The model card and data limitations will appear here."
-        />
-      );
+      return <ModelCardPage />;
     case 'studio':
       return (
         <PlaceholderPage
