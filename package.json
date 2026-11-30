@@ -14,7 +14,8 @@
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
     "test:a11y": "playwright test e2e/a11y.spec.ts",
-    "test:responsive": "playwright test e2e/responsive.spec.ts"
+    "test:responsive": "playwright test e2e/responsive.spec.ts",
+    "test:research": "playwright test e2e/research.spec.ts"
   },
   "dependencies": {
     "react": "^19.3.1",
