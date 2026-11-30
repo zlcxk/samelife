@@ -36,13 +36,9 @@ export default function LandingPage() {
     <div className="landing landing--redesign" data-testid="landing">
       <section className="landing-hero" aria-labelledby="landing-title">
         <div className="landing-hero__copy">
-          <p className="eyebrow">UNITED STATES <span aria-hidden="true">→</span> CHINA</p>
           <h1 id="landing-title">Your life, seen from another side.</h1>
           <p className="landing-hero__lede">
             Discover a life in China shaped by circumstances similar to yours — from work and family to housing and place.
-          </p>
-          <p className="hero__boundary" data-testid="boundary-notice">
-            A group comparison, not a personal prediction.
           </p>
           <div className="hero__actions">
             <Button onClick={startAssessment} data-testid="start-assessment">
@@ -69,7 +65,6 @@ export default function LandingPage() {
           </div>
           <aside className="hero-feature-card" data-testid="sample-card" aria-labelledby="sample-title">
             <h2 id="sample-title">{ARCHETYPE.nameEn}</h2>
-            <p className="sample-data-note">Illustrative example — not real population data.</p>
             <a className="text-link" href={`#/atlas/${ARCHETYPE.id}`}>
               View example <span aria-hidden="true">↗</span>
             </a>
