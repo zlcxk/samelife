@@ -6,7 +6,7 @@ A runnable, privacy-safe research prototype of the SAME LIFE journey:
 
 > **Synthetic data only.** This prototype uses illustrative fixtures. It does not contain real US or China microdata, does not validate a real cross-country mapping, and does not predict what would happen to a person who moves to China. Results are population-level illustrations, not personal predictions.
 
-This repository is in the **Phase 0.5 validation** stage defined by [`SAME_LIFE_Phase_0.5_Validation_PRD_v0.1.md`](SAME_LIFE_Phase_0.5_Validation_PRD_v0.1.md). It is not a Phase 1 MVP and does not claim a real mapping.
+This repository is in the **Phase 0.5 validation** stage defined by [`SAME_LIFE_Phase_0.5_Validation_PRD_v0.1.md`](SAME_LIFE_Phase_0.5_Validation_PRD_v0.1.md) and the v0.3 core-content iteration in [`SAME_LIFE_Next_Iteration_PRD_v0.3.md`](SAME_LIFE_Next_Iteration_PRD_v0.3.md). It is not a Phase 1 MVP and does not claim a real mapping.
 
 ## Quick start
 
@@ -33,7 +33,9 @@ npm run test:research
 npx @sublang/spex lint
 ```
 
-Current WP-0 evidence is in [`evidence/IR-002/`](evidence/IR-002/):
+Current v0.3 evidence is in [`evidence/IR-006/`](evidence/IR-006/), including the field audit, home/result/role screenshots, test logs and verification matrix.
+
+Earlier WP-0 evidence remains in [`evidence/IR-002/`](evidence/IR-002/):
 
 - `unit.log` — Vitest results
 - `e2e.log` — Playwright end-to-end results
@@ -61,12 +63,12 @@ The export contains a random session ID, `prototype` environment, build version,
 
 | Area | Behavior |
 | --- | --- |
-| Home | Mobbin-inspired discovery layout, illustrative example, prototype/synthetic notice, privacy entry, one primary CTA |
+| Home | Entry-only layout: SAME LIFE title, one value line, primary and Atlas CTAs, hero image, privacy/prototype note |
 | Atlas | Published-only discovery directory with three illustrative pilot roles, keyword search, domain/region/life-stage filters, no social ranking |
-| Assessment | 12-question Basic Profile with age band, broad US region, settlement, household, education, work, income and housing; optional Detailed branch with earners, protection and conditional follow-ups |
-| Mapping | Normalization, origin percentiles, weighted fixture matching, four separate confidence fields, stop rules, model card, versioned results |
-| Result | Primary match, why-match explanation, Strong/Moderate/Exploratory evidence basis, material differences, role preview, feedback and save/delete controls |
-| Role detail | Life Profile, Life Story, personas, life cards with truth labels, evidence, updated date and media credits |
+| Assessment | 12-question Basic Profile with age band, broad US region, settlement, household size and structure, education, work, income and housing; optional Detailed branch with lifecycle, earners, protection and conditional follow-ups |
+| Mapping | Normalization, origin percentiles, weighted fixture matching, stop rules, model card, versioned results and a single Exploratory fixture status |
+| Result | Primary match, why-match explanation, where life differs, role preview, collapsed method/data limits, feedback and save/delete controls |
+| Role detail | Life story, geographic context, public support with eligibility limits, personas, life cards with truth labels, evidence, updated date and media credits |
 | Postcard | Template, field toggles, preview, SVG download, link copy, confirmation before public sharing |
 | Shared card | Public route with only approved card fields; no raw answers or editing controls |
 | Content studio | Source registry, evidence, state machine, versioning, dependency checks, feedback queue, cost records; not in public navigation |
@@ -102,6 +104,7 @@ evidence/     verification logs and matrices
 | WP-7 Go / Revise / Stop | Not decided |
 | Core experience alignment (v0.2 Phase A/C) | Engineering contract implemented; user testing pending |
 | Pilot role library (v0.2 Phase B) | Three illustrative roles implemented; real research and image rights pending |
+| v0.3 core-content iteration | Entry-only home, Exploratory result, truth-label correction, geographic/public support, household structure implemented; user testing pending |
 
 See [`validation/phase-0-5/`](validation/phase-0-5/) for the work-package status and templates.
 The core experience audit, mapping result contract and role template are in [`core-experience-contract.md`](validation/phase-0-5/core-experience-contract.md).
@@ -112,6 +115,8 @@ In scope: the Phase 0.5 research prototype with synthetic fixtures, in-browser s
 
 Not in scope: real data licensing, real archetype content production, real mapping validation, production deployment, legal review, Privacy Impact Assessment, multi-country support, accounts, communities, friend comparison, and a full multi-user CMS.
 
-The home and Atlas currently use remote Unsplash images as **prototype-only illustrative placeholders**. Their authors and production-use rights are not verified; see [`media-rights-register.md`](validation/phase-0-5/media-rights-register.md). Do not treat them as production media.
+The home, Atlas and role pages currently use remote Unsplash images as **prototype-only illustrative placeholders**. Their authors and production-use rights are not verified; see [`media-rights-register.md`](validation/phase-0-5/media-rights-register.md). Do not treat them as production media.
 
-Behavior is defined by the spec packages in [`specs/packages/`](specs/packages/). The validation scope is recorded in [DR-009](specs/decisions/009-phase-0-5-validation-scope.md), and the current execution status is in [IR-002](specs/intents/002-phase-0-5-validation.md).
+Current prototype source records are synthetic fixtures. No `Supported Fact` claims are published; group-level content uses `Reasoned Synthesis`, and persona or scene details use `Illustrative Detail`.
+
+Behavior is defined by the spec packages in [`specs/packages/`](specs/packages/). The v0.3 scope is recorded in [DR-012](specs/decisions/012-next-iteration-core-content.md), and the current execution status is in [IR-006](specs/intents/006-next-iteration-core-content.md).

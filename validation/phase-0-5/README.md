@@ -19,6 +19,12 @@ Templates and blank matrices are not evidence that research, licensing, content 
 | WP-6 Cost, privacy and compliance | Pending | [`cost-and-compliance.md`](cost-and-compliance.md), [`media-rights-register.md`](media-rights-register.md) |
 | WP-7 Go / Revise / Stop | Not started | [`decision-record.md`](decision-record.md) |
 
+## v0.3 core content iteration
+
+- Entry-only home, Exploratory result, truth-label correction, geographic/public support and household structure are implemented.
+- Detailed field audit: [`evidence/IR-006/field-audit.md`](../../evidence/IR-006/field-audit.md).
+- Status: engineering complete; real user testing, verified geography/policy sources and image rights remain pending.
+
 ## Rules
 
 - Do not record real participant identifiers, raw answers, precise income, addresses or other sensitive data in this repository.

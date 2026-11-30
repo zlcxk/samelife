@@ -1,0 +1,25 @@
+
+> same-life@0.1.0 test:e2e
+> playwright test
+
+
+Running 16 tests using 8 workers
+
+  ok  3 [chromium] › e2e\a11y.spec.ts:40:1 › keyboard users can start the assessment (1.1s)
+  ok  9 [chromium] › e2e\responsive.spec.ts:30:5 › desktop › home and Atlas fit at 1440px (1.4s)
+  ok  4 [chromium] › e2e\full-loop.spec.ts:106:1 › supports the Deeper Profile branch (2.6s)
+  ok  6 [chromium] › e2e\research.spec.ts:49:1 › records a skipped question without recording its answer (2.7s)
+  ok  5 [chromium] › e2e\full-loop.spec.ts:85:1 › keeps an exploratory result when core dimensions are skipped (2.8s)
+  ok 10 [chromium] › e2e\responsive.spec.ts:30:5 › tablet › home and Atlas fit at 1024px (2.8s)
+  ok 11 [chromium] › e2e\responsive.spec.ts:30:5 › mobile › home and Atlas fit at 390px (3.0s)
+  ok 12 [chromium] › e2e\responsive.spec.ts:55:1 › mobile assessment and role detail fit (3.8s)
+  ok 14 [chromium] › e2e\responsive.spec.ts:80:1 › Atlas search and filters remain usable (2.5s)
+  ok  2 [chromium] › e2e\full-loop.spec.ts:4:1 › completes the privacy-safe core loop (8.4s)
+  ok 15 [chromium] › e2e\responsive.spec.ts:92:1 › public pages expose alt text for images (3.4s)
+  ok  7 [chromium] › e2e\research.spec.ts:18:1 › exports an anonymized research session without answer values (9.3s)
+  ok 16 [chromium] › e2e\role-library.spec.ts:6:1 › shows three published pilot roles with truth labels (5.0s)
+  ok  8 [chromium] › e2e\a11y.spec.ts:12:1 › landing, atlas, profile and model card have no WCAG A/AA violations (11.8s)
+  ok 13 [chromium] › e2e\responsive.spec.ts:68:1 › desktop result and postcard fit (10.7s)
+  ok  1 [chromium] › e2e\a11y.spec.ts:29:1 › assessment, result and postcard have no WCAG A/AA violations (14.0s)
+
+  16 passed (15.8s)

@@ -5,7 +5,7 @@
 
 ## 状态
 
-进行中
+部分完成
 
 ## 意图
 
@@ -22,15 +22,15 @@
 
 ## 交付项
 
-- [ ] 首页只保留标题、价值表达、主入口、Atlas 次入口、主视觉和必要说明
-- [ ] 导航和结果页移除 How it works 主入口
-- [ ] 结果页统一展示 Exploratory match，隐藏 Strong/Moderate basis 和百分比，方法信息折叠
-- [ ] Why this match 只描述实际参与 fixture 距离的维度
-- [ ] 真实性标签规则修正，无法支持的声明降级
-- [ ] 三个角色补充完整生活故事、地理画像、公共支持和差异化图片
-- [ ] 基础问卷新增家庭结构，保持 12 题，lifecycle 移入 Detailed
-- [ ] 详细问卷字段用途审计记录
-- [ ] 规约、测试、README 和证据更新
+- [x] 首页只保留标题、价值表达、主入口、Atlas 次入口、主视觉和必要说明
+- [x] 导航和结果页移除 How it works 主入口
+- [x] 结果页统一展示 Exploratory match，隐藏 Strong/Moderate basis 和百分比，方法信息折叠
+- [x] Why this match 只描述实际参与 fixture 距离的维度
+- [x] 真实性标签规则修正，无法支持的声明降级
+- [x] 三个角色补充完整生活故事、地理画像、公共支持和差异化图片
+- [x] 基础问卷新增家庭结构，保持 12 题，lifecycle 移入 Detailed
+- [x] 详细问卷字段用途审计记录
+- [x] 规约、测试、README 和证据更新
 - [ ] 真实用户测试和角色研究仍待执行
 
 ## 任务
@@ -70,3 +70,16 @@
 - 地理信息缺失时不得生成虚假地址、企业或通勤数据。
 - 公共支持状态与文案一致，不把可能适用写成实际享有。
 - 未执行的真实用户测试和角色研究保持未完成。
+
+## 执行结果
+
+- v0.3 代码执行于 `fb71735bbb464dc0d3e07d51c7ce829a6a15b472`。
+- `npm run typecheck`、`npm run lint`、`npm run test`、`npm run build`、`npm run test:e2e`、`npm run test:a11y`、`npm run test:responsive`、`npm run test:research` 和 `npx @sublang/spex lint` 均退出 0。
+- Vitest：16 个测试文件、76 个测试通过。
+- Playwright：16 个端到端测试通过；3 个 axe 测试通过，0 个 WCAG A/AA 违规；7 个响应式测试通过；2 个研究导出测试通过。
+- 首页、结果页、Atlas、角色页和移动端截图见 `evidence/IR-006/`。
+- 当前合成内容中 `supported_fact` 数量为 0；无真实来源支持的声明已降级为 reasoned synthesis 或 illustrative detail。
+- 三个角色均包含地理画像、公共支持、完整故事、2 个 Persona、6 张 Life Card 和 4 张图片。
+- Basic Assessment 保持 12 题，新增家庭结构；`lifecycle` 移入 Detailed。
+- 详细问卷字段审计见 `evidence/IR-006/field-audit.md`。
+- 真实用户测试、真实政策/地理来源、图片授权和 Go / Revise / Stop 仍未完成。
