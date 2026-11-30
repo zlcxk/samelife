@@ -1,5 +1,7 @@
+import { useEffect } from 'react';
 import { ARCHETYPES, SOURCES, SYNTHETIC_NOTICE } from '../data/synthetic';
 import { useRoute, navigate } from '../app/router';
+import { analytics } from '../app/services';
 import { CONTENT_TYPE_LABELS, LIFE_STORY_SECTIONS } from '../domain/content-model';
 import type { CompositePersona, LifeProfile } from '../domain/types';
 import { EmptyState } from '../ui/interaction';
@@ -45,6 +47,10 @@ export default function ArchetypePage() {
     description: archetype?.summary ?? 'This profile is not published.',
     type: 'article',
   });
+
+  useEffect(() => {
+    if (archetype) analytics.record('story_open', { archetypeId: archetype.id });
+  }, [archetype?.id]);
 
   if (!archetype) {
     return (

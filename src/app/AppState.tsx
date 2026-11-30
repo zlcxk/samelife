@@ -17,7 +17,7 @@ import type {
   ProfileCoverage,
 } from '../domain/types';
 import { navigate } from './router';
-import { savedStore } from './services';
+import { analytics, savedStore } from './services';
 
 interface AppStateValue {
   answers: AssessmentAnswers;
@@ -79,6 +79,8 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
 
   const reviewProfile = () => {
     const normalized = normalizeAnswers(answers, ASSESSMENT_TEMPLATE);
+    analytics.record('quiz_complete');
+    analytics.completeReferral();
     setProfile(normalized);
     setResult(null);
     setShowDeeperPrompt(false);
@@ -105,12 +107,14 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   };
 
   const enableDeeper = () => {
+    analytics.record('deeper_opt_in');
     setDeeperEnabled(true);
     setShowDeeperPrompt(false);
     setCurrentIndex(ASSESSMENT_TEMPLATE.quickQuestions.length);
   };
 
   const startAssessment = () => {
+    analytics.record('quiz_start');
     setAnswers({});
     setCurrentIndex(0);
     setDeeperEnabled(false);
@@ -126,6 +130,9 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
     const coverageResult = computeCoverage(answers, ASSESSMENT_TEMPLATE);
     const normalized = normalizeAnswers(answers, ASSESSMENT_TEMPLATE);
     const mapping = mapProfile(normalized, coverageResult.coverage);
+    analytics.record('result_view', {
+      archetypeId: mapping.primaryMatch.candidate.archetypeId,
+    });
     setProfile(normalized);
     setResult(mapping);
     navigate({ name: 'result' });
@@ -159,6 +166,7 @@ export function AppStateProvider({ children }: { children: ReactNode }) {
   };
 
   const submitFeedback = (category: FeedbackCategory) => {
+    analytics.recordFeedback(category, result?.versions.assessment ?? 'unknown');
     setFeedback((previous) => [...previous, category]);
     setMessage('Thank you. Your feedback is queued for review.');
   };

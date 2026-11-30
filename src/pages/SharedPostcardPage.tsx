@@ -1,12 +1,15 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
+import { useApp } from '../app/AppState';
 import { useRoute, navigate } from '../app/router';
+import { analytics } from '../app/services';
 import { ARCHETYPES, CANDIDATES } from '../data/synthetic';
 import { createPostcardFields } from '../domain/postcard';
-import { EmptyState } from '../ui/interaction';
+import { Button, EmptyState } from '../ui/interaction';
 import { useDocumentMeta } from '../ui/meta';
 
 export default function SharedPostcardPage() {
   const route = useRoute();
+  const { startAssessment } = useApp();
   const archetype = ARCHETYPES.find(
     (item) => item.id === (route.name === 'share' ? route.id : '') && item.status === 'Published',
   );
@@ -21,6 +24,10 @@ export default function SharedPostcardPage() {
     description:
       'A shared SAME LIFE postcard. A population-level comparison, not a personal prediction.',
   });
+
+  useEffect(() => {
+    analytics.record('referral_visit', { archetypeId: archetype?.id ?? 'unknown' });
+  }, [archetype?.id]);
 
   if (!archetype || !fields) {
     return (
@@ -65,6 +72,18 @@ export default function SharedPostcardPage() {
             Read the full profile
           </a>
         </section>
+      </div>
+
+      <div className="hero__actions">
+        <Button
+          onClick={() => {
+            analytics.recordReferralStart();
+            startAssessment();
+          }}
+          data-testid="referral-start"
+        >
+          See my own type
+        </Button>
       </div>
     </article>
   );

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useApp } from '../app/AppState';
 import { navigate } from '../app/router';
+import { analytics } from '../app/services';
 import { ARCHETYPES } from '../data/synthetic';
 import {
   copyPostcardLink,
@@ -33,6 +34,10 @@ export default function PostcardPage() {
   useEffect(() => {
     if (initialFields) setFields(initialFields);
   }, [initialFields]);
+
+  useEffect(() => {
+    if (fields) analytics.record('postcard_create', { archetypeId: fields.archetypeId });
+  }, [fields?.archetypeId]);
 
   useDocumentMeta({
     title: fields ? `${fields.nameEn} postcard — SAME LIFE` : 'Postcard — SAME LIFE',
@@ -174,6 +179,10 @@ export default function PostcardPage() {
               variant="secondary"
               onClick={async () => {
                 await copyPostcardLink(fields.archetypeId);
+                analytics.record('share_action', {
+                  channel: 'copy',
+                  archetypeId: fields.archetypeId,
+                });
                 setMessage('Share link copied. No raw answers are included.');
               }}
               data-testid="copy-link"
@@ -205,6 +214,10 @@ export default function PostcardPage() {
         onConfirm={async () => {
           try {
             await sharePostcard(fields);
+            analytics.record('share_action', {
+              channel: 'system',
+              archetypeId: fields.archetypeId,
+            });
             setMessage('Share action completed.');
           } catch {
             setMessage('Share was cancelled.');

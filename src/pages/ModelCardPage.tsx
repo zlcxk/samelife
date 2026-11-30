@@ -1,7 +1,13 @@
+import { useEffect } from 'react';
 import { MODEL_CARD, SYNTHETIC_NOTICE } from '../data/synthetic';
+import { analytics } from '../app/services';
 import { useDocumentMeta } from '../ui/meta';
 
 export default function ModelCardPage() {
+  useEffect(() => {
+    analytics.record('model_card_open');
+  }, []);
+
   useDocumentMeta({
     title: 'Model card — SAME LIFE',
     description: 'Purpose, data, variables, weights, limits and versions for the prototype mapping.',

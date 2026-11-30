@@ -1,12 +1,18 @@
+import { useEffect } from 'react';
 import { ARCHETYPE, SYNTHETIC_NOTICE } from '../data/synthetic';
 import { PRIVACY_NOTICE } from '../domain/privacy';
 import { useApp } from '../app/AppState';
 import { navigate } from '../app/router';
+import { analytics } from '../app/services';
 import { Button } from '../ui/interaction';
 import { useDocumentMeta } from '../ui/meta';
 
 export default function LandingPage() {
   const { startAssessment } = useApp();
+
+  useEffect(() => {
+    analytics.record('landing_view');
+  }, []);
 
   useDocumentMeta({
     title: 'SAME LIFE — A population-level comparison',

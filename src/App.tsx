@@ -5,11 +5,11 @@ import AssessmentPage from './pages/AssessmentPage';
 import AtlasPage from './pages/AtlasPage';
 import LandingPage from './pages/LandingPage';
 import ModelCardPage from './pages/ModelCardPage';
-import PlaceholderPage from './pages/PlaceholderPage';
 import PostcardPage from './pages/PostcardPage';
 import ResultPage from './pages/ResultPage';
 import ReviewPage from './pages/ReviewPage';
 import SharedPostcardPage from './pages/SharedPostcardPage';
+import StudioPage from './pages/StudioPage';
 
 function RouterView() {
   const route = useRoute();
@@ -31,12 +31,7 @@ function RouterView() {
     case 'model-card':
       return <ModelCardPage />;
     case 'studio':
-      return (
-        <PlaceholderPage
-          title="Content studio"
-          description="The evidence and review workflow will appear here."
-        />
-      );
+      return <StudioPage />;
     case 'share':
       return <SharedPostcardPage />;
     default:

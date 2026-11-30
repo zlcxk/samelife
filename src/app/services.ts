@@ -1,4 +1,5 @@
 import { createSeededStudio } from '../data/studio';
+import { AnalyticsLedger } from '../domain/analytics';
 import { SavedResultStore, SessionStore } from '../domain/privacy';
 
 function createStorage(): Storage {
@@ -25,3 +26,11 @@ function createStorage(): Storage {
 export const sessionStore = new SessionStore();
 export const savedStore = new SavedResultStore(createStorage(), sessionStore);
 export const studio = createSeededStudio();
+export const analytics = new AnalyticsLedger({
+  resultUnderstandingRate: 0,
+  explanationComprehensionRate: 0,
+  sourceTrustScore: 0,
+  staleContentCount: 0,
+  dualReviewCoverage: 1,
+  modelErrorVariation: 'Not measured in the synthetic fixture.',
+});
