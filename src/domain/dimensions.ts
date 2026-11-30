@@ -2,10 +2,10 @@ import type { DimensionKey } from './types';
 
 export const DIMENSION_LABELS: Record<DimensionKey, string> = {
   income: 'Income and household economy',
-  employment: 'Work and employment',
+  employment: 'Employment stability',
   education: 'Education and skills',
   household: 'Household size',
-  housing: 'Housing and living costs',
+  housing: 'Housing burden',
   geography: 'Geography and mobility',
   protection: 'Social protection',
   consumption: 'Consumption',
