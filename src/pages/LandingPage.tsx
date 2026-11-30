@@ -29,7 +29,7 @@ export default function LandingPage() {
   useDocumentMeta({
     title: 'SAME LIFE — Explore everyday life in China',
     description:
-      'Discover how people in China live across different social positions, regions, jobs and households. A group comparison, not a personal prediction.',
+      'Discover how people in China live across different social positions, regions, jobs and households.',
   });
 
   return (
