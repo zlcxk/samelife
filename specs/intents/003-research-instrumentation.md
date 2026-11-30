@@ -73,7 +73,7 @@
 
 ## 执行结果
 
-- 研究埋点执行于 `97722fe2f371919325240ed780d27a2cdb5ad30d`。
+- 研究埋点执行于 `9a3475d388e28527e194894bf852b1ecbbedbe87`。
 - `npm run typecheck`、`npm run lint`、`npm run test`、`npm run build`、`npm run test:e2e`、`npm run test:a11y`、`npm run test:responsive`、`npm run test:research` 和 `npx @sublang/spex lint` 均退出 0。
 - Vitest：16 个测试文件、71 个测试通过。
 - Playwright：15 个端到端测试通过；其中 2 个验证研究导出和跳过事件。

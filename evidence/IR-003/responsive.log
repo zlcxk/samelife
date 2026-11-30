@@ -5,12 +5,12 @@
 
 Running 7 tests using 7 workers
 
-  ok 2 [chromium] › e2e\responsive.spec.ts:30:5 › tablet › home and Atlas fit at 1024px (1.5s)
-  ok 1 [chromium] › e2e\responsive.spec.ts:30:5 › mobile › home and Atlas fit at 390px (1.7s)
-  ok 5 [chromium] › e2e\responsive.spec.ts:92:1 › public pages expose alt text for images (1.4s)
-  ok 3 [chromium] › e2e\responsive.spec.ts:55:1 › mobile assessment and role detail fit (1.7s)
-  ok 6 [chromium] › e2e\responsive.spec.ts:80:1 › Atlas search and filters remain usable (1.5s)
-  ok 7 [chromium] › e2e\responsive.spec.ts:30:5 › desktop › home and Atlas fit at 1440px (1.5s)
-  ok 4 [chromium] › e2e\responsive.spec.ts:68:1 › desktop result and postcard fit (6.5s)
+  ok 2 [chromium] › e2e\responsive.spec.ts:55:1 › mobile assessment and role detail fit (1.2s)
+  ok 1 [chromium] › e2e\responsive.spec.ts:30:5 › tablet › home and Atlas fit at 1024px (1.3s)
+  ok 6 [chromium] › e2e\responsive.spec.ts:92:1 › public pages expose alt text for images (1.1s)
+  ok 4 [chromium] › e2e\responsive.spec.ts:80:1 › Atlas search and filters remain usable (1.3s)
+  ok 3 [chromium] › e2e\responsive.spec.ts:30:5 › mobile › home and Atlas fit at 390px (1.4s)
+  ok 7 [chromium] › e2e\responsive.spec.ts:30:5 › desktop › home and Atlas fit at 1440px (1.3s)
+  ok 5 [chromium] › e2e\responsive.spec.ts:68:1 › desktop result and postcard fit (6.1s)
 
-  7 passed (8.2s)
+  7 passed (7.5s)

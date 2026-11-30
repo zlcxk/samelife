@@ -1,6 +1,6 @@
 # IR-003 verification matrix
 
-Tested commit: `97722fe2f371919325240ed780d27a2cdb5ad30d`
+Tested commit: `9a3475d388e28527e194894bf852b1ecbbedbe87`
 All listed commands exited 0 on 2026-11-30.
 
 ## Spec coverage
