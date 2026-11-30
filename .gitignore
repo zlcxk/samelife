@@ -15,3 +15,4 @@ evidence/IR-002/test-results/
 !evidence/IR-004/*.log
 !evidence/IR-005/*.log
 !evidence/IR-006/*.log
+!evidence/IR-007/*.log

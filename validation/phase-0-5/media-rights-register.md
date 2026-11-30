@@ -2,17 +2,19 @@
 
 Status: **Prototype-only. Not cleared for production publication.**
 
-The current home and Atlas use remote Unsplash images as visual placeholders.
+The home has no hero image.
+Atlas and role-detail scenes use local generated SVG illustrations, and the postcard front uses local prototype JPEGs.
 They are marked in the interface as illustrative, but their authors, license terms, model releases and production-use suitability have not been verified for SAME LIFE.
-Do not treat these URLs as a production media license.
+Do not treat these local files as a production media license.
 
-| Asset | Source URL | Author | License | Scope | Expiry | Status |
+| Asset | Local file | Author | License | Scope | Expiry | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| Home hero | `https://images.unsplash.com/photo-1697859654964-3efe30b6f1ec` | Unknown | Unsplash License (to verify) | Prototype only | N/A | Pending verification |
-| Home city/market | `https://images.unsplash.com/photo-1750513450692-8674319f31fb` | Unknown | Unsplash License (to verify) | Prototype only | N/A | Pending verification |
-| Home rural | `https://images.unsplash.com/photo-1776687856110-a1f738a07a6b` | Unknown | Unsplash License (to verify) | Prototype only | N/A | Pending verification |
-| Home/Atlas factory | `https://images.unsplash.com/photo-1581091226825-a6a2a5aee158` | Unknown | Unsplash License (to verify) | Prototype only | N/A | Pending verification |
-| Atlas domain images | Same sources as above | Unknown | Unsplash License (to verify) | Prototype only | N/A | Pending verification |
+| Factory role scenes | `public/images/factory-*.svg` | SAME LIFE prototype | Generated prototype illustration | Prototype only | 2027-12-31 | Illustrative; production rights not cleared |
+| Service role scenes | `public/images/service-*.svg` | SAME LIFE prototype | Generated prototype illustration | Prototype only | 2027-12-31 | Illustrative; production rights not cleared |
+| Rural role scenes | `public/images/rural-*.svg` | SAME LIFE prototype | Generated prototype illustration | Prototype only | 2027-12-31 | Illustrative; production rights not cleared |
+| Factory postcard front | `public/images/role-factory.jpg` | Unknown | Unverified | Prototype only | N/A | Provenance unverified |
+| Service postcard front | `public/images/role-service.jpg` | Unknown | Unverified | Prototype only | N/A | Provenance unverified |
+| Rural postcard front | `public/images/role-rural.jpg` | Unknown | Unverified | Prototype only | N/A | Provenance unverified |
 
 ## Required before production
 

@@ -25,6 +25,13 @@ Templates and blank matrices are not evidence that research, licensing, content 
 - Detailed field audit: [`evidence/IR-006/field-audit.md`](../../evidence/IR-006/field-audit.md).
 - Status: engineering complete; real user testing, verified geography/policy sources and image rights remain pending.
 
+## v0.4 core logic and postcard iteration
+
+- Field-purpose separation, annual pre-tax income, synthetic-only Illustrative Detail, grouped role narratives and the three-part result page are implemented.
+- The postcard now has front/back 3:2 previews, role-data modules, PNG export and module-aware share restoration.
+- Verification: [`evidence/IR-007/verification-matrix.md`](../../evidence/IR-007/verification-matrix.md); field audit: [`evidence/IR-007/field-audit.md`](../../evidence/IR-007/field-audit.md).
+- Status: engineering complete; real non-synthetic sources, user testing, image rights and Go / Revise / Stop remain pending.
+
 ## Rules
 
 - Do not record real participant identifiers, raw answers, precise income, addresses or other sensitive data in this repository.

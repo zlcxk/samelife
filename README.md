@@ -6,7 +6,7 @@ A runnable, privacy-safe research prototype of the SAME LIFE journey:
 
 > **Synthetic data only.** This prototype uses illustrative fixtures. It does not contain real US or China microdata, does not validate a real cross-country mapping, and does not predict what would happen to a person who moves to China. Results are population-level illustrations, not personal predictions.
 
-This repository is in the **Phase 0.5 validation** stage defined by [`SAME_LIFE_Phase_0.5_Validation_PRD_v0.1.md`](SAME_LIFE_Phase_0.5_Validation_PRD_v0.1.md) and the v0.3 core-content iteration in [`SAME_LIFE_Next_Iteration_PRD_v0.3.md`](SAME_LIFE_Next_Iteration_PRD_v0.3.md). It is not a Phase 1 MVP and does not claim a real mapping.
+This repository is in the **Phase 0.5 validation** stage defined by [`SAME_LIFE_Phase_0.5_Validation_PRD_v0.1.md`](SAME_LIFE_Phase_0.5_Validation_PRD_v0.1.md), with the v0.4 core-logic and postcard iteration in [`SAME_LIFE_Next_Iteration_PRD_v0.4.md`](SAME_LIFE_Next_Iteration_PRD_v0.4.md). It is not a Phase 1 MVP and does not claim a real mapping.
 
 ## Quick start
 
@@ -33,7 +33,9 @@ npm run test:research
 npx @sublang/spex lint
 ```
 
-Current v0.3 evidence is in [`evidence/IR-006/`](evidence/IR-006/), including the field audit, home/result/role screenshots, test logs and verification matrix.
+Current v0.4 evidence is in [`evidence/IR-007/`](evidence/IR-007/), including the field audit, verification matrix, home/result/role/postcard screenshots, PNG downloads and test logs.
+
+Earlier v0.3 evidence is in [`evidence/IR-006/`](evidence/IR-006/), including its field audit and verification matrix.
 
 Earlier WP-0 evidence remains in [`evidence/IR-002/`](evidence/IR-002/):
 
@@ -65,12 +67,12 @@ The export contains a random session ID, `prototype` environment, build version,
 | --- | --- |
 | Home | Centered editorial title "Your life, seen from another side.", one value line, centered primary and Atlas CTAs, brand-only header, no hero image, low-weight privacy/prototype note |
 | Atlas | Published-only discovery directory with three illustrative pilot roles, keyword search, domain/region/life-stage filters, no social ranking |
-| Assessment | 12-question Basic Profile with age band, broad US region, settlement, household size and structure, education, work, income and housing; optional Detailed branch with lifecycle, earners, protection and conditional follow-ups |
-| Mapping | Normalization, origin percentiles, weighted fixture matching, stop rules, model card, versioned results and a single Exploratory fixture status |
+| Assessment | 12-question Basic Profile with age band, broad US region, settlement, household size and structure, education, work, annual pre-tax income and housing; optional Deeper Profile with lifecycle, earners, protection and conditional follow-ups; separate Skip and Prefer not to say states |
+| Mapping | Explicit field-purpose registry; only mapping inputs affect distance, coverage and match explanations; normalization, origin percentiles, weighted fixture matching, stop rules, model card, versioned results and a single Exploratory fixture status |
 | Result | Primary match, why-match explanation, where life differs, role preview, collapsed method/data limits, feedback and save/delete controls |
-| Role detail | Life story, geographic context, public support with eligibility limits, personas, life cards with truth labels, evidence, updated date and media credits |
-| Postcard | Template, field toggles, preview, SVG download, link copy, confirmation before public sharing |
-| Shared card | Public route with only approved card fields; no raw answers or editing controls |
+| Role detail | Grouped life-story chapters, expanded narratives, geographic context, public support with eligibility limits, differentiated personas, truth labels, sources and media credits |
+| Postcard | 3:2 front/back product card with role imagery, role-data modules, immediate preview updates, 1800 × 1200 PNG download, link copy and confirmed public sharing |
+| Shared card | Public route that restores the selected modules from the share link; no raw answers, defaults override or editing controls |
 | Content studio | Source registry, evidence, state machine, versioning, dependency checks, feedback queue, cost records; not in public navigation |
 | Analytics | Funnel events, referral attribution, meaningful-read signals, quality report, prototype environment label, anonymous question timing and research-session export |
 | Privacy | Session-only answers by default, separate save consent, deletion, share-link hygiene |
@@ -105,6 +107,7 @@ evidence/     verification logs and matrices
 | Core experience alignment (v0.2 Phase A/C) | Engineering contract implemented; user testing pending |
 | Pilot role library (v0.2 Phase B) | Three illustrative roles implemented; real research and image rights pending |
 | v0.3 core-content iteration | Entry-only home, Exploratory result, truth-label correction, geographic/public support, household structure implemented; user testing pending |
+| v0.4 core logic and postcard | Field-purpose separation, annual pre-tax income, synthetic-only Illustrative Detail, grouped role stories, three-part result and productized front/back postcard implemented; real sources and user testing pending |
 
 See [`validation/phase-0-5/`](validation/phase-0-5/) for the work-package status and templates.
 The core experience audit, mapping result contract and role template are in [`core-experience-contract.md`](validation/phase-0-5/core-experience-contract.md).
@@ -115,8 +118,8 @@ In scope: the Phase 0.5 research prototype with synthetic fixtures, in-browser s
 
 Not in scope: real data licensing, real archetype content production, real mapping validation, production deployment, legal review, Privacy Impact Assessment, multi-country support, accounts, communities, friend comparison, and a full multi-user CMS.
 
-The home, Atlas and role pages currently use remote Unsplash images as **prototype-only illustrative placeholders**. Their authors and production-use rights are not verified; see [`media-rights-register.md`](validation/phase-0-5/media-rights-register.md). Do not treat them as production media.
+The home has no hero image. Atlas and role-detail scenes use local generated SVG illustrations, and the postcard front uses local prototype JPEGs. Their provenance, authors and production-use rights are not verified; see [`media-rights-register.md`](validation/phase-0-5/media-rights-register.md). Do not treat them as production media.
 
-Current prototype source records are synthetic fixtures. No `Supported Fact` claims are published; group-level content uses `Reasoned Synthesis`, and persona or scene details use `Illustrative Detail`.
+Current prototype source records are synthetic fixtures. No `Supported Fact` or `Reasoned Synthesis` claims are published; all current group-level, persona and scene content is `Illustrative Detail`.
 
-Behavior is defined by the spec packages in [`specs/packages/`](specs/packages/). The v0.3 scope is recorded in [DR-012](specs/decisions/012-next-iteration-core-content.md), and the current execution status is in [IR-006](specs/intents/006-next-iteration-core-content.md).
+Behavior is defined by the spec packages in [`specs/packages/`](specs/packages/). The v0.4 scope is recorded in [DR-015](specs/decisions/015-v0-4-core-logic-and-postcard.md), and the current execution status is in [IR-007](specs/intents/007-v0-4-core-logic-and-postcard.md).
