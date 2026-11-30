@@ -29,6 +29,7 @@ npx playwright install chromium   # once
 npm run test:e2e
 npm run test:a11y
 npm run test:responsive
+npm run test:research
 npx @sublang/spex lint
 ```
 
@@ -45,6 +46,15 @@ Current WP-0 evidence is in [`evidence/IR-002/`](evidence/IR-002/):
 Historical IR-001 evidence remains in [`evidence/IR-001/`](evidence/IR-001/).
 Do not use the older logs as proof for the latest UI.
 
+Research instrumentation evidence is in [`evidence/IR-003/`](evidence/IR-003/), including an anonymized sample export and the analytics-14/15/16/17 mapping.
+
+## Research session export
+
+The Studio page (`/#/studio`, direct URL only) provides an **anonymized research session export** for WP-2 and WP-5.
+It records question IDs, per-question timing, skips, Deeper decisions, profile-edit dimensions and share channels.
+It never records answer values, raw income, occupation values or personal identifiers.
+The export contains a random session ID, `prototype` environment, build version, events and a question-timing summary.
+
 ## What is implemented
 
 | Area | Behavior |
@@ -58,7 +68,7 @@ Do not use the older logs as proof for the latest UI.
 | Postcard | Template, field toggles, preview, SVG download, link copy, confirmation before public sharing |
 | Shared card | Public route with only approved card fields; no raw answers or editing controls |
 | Content studio | Source registry, evidence, state machine, versioning, dependency checks, feedback queue, cost records; not in public navigation |
-| Analytics | Funnel events, referral attribution, meaningful-read signals, quality report, prototype environment label |
+| Analytics | Funnel events, referral attribution, meaningful-read signals, quality report, prototype environment label, anonymous question timing and research-session export |
 | Privacy | Session-only answers by default, separate save consent, deletion, share-link hygiene |
 
 ## Project layout

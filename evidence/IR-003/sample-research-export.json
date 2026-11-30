@@ -1,0 +1,416 @@
+{
+  "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0",
+  "environment": "prototype",
+  "buildVersion": "0.1.0",
+  "exportedAt": "2026-11-30T06:01:48.316Z",
+  "eventCount": 31,
+  "events": [
+    {
+      "id": "event-1",
+      "name": "landing_view",
+      "timestamp": "2026-11-30T06:01:46.652Z",
+      "metadata": {
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    },
+    {
+      "id": "event-2",
+      "name": "landing_view",
+      "timestamp": "2026-11-30T06:01:46.653Z",
+      "metadata": {
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    },
+    {
+      "id": "event-3",
+      "name": "quiz_start",
+      "timestamp": "2026-11-30T06:01:46.716Z",
+      "metadata": {
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    },
+    {
+      "id": "event-4",
+      "name": "question_shown",
+      "timestamp": "2026-11-30T06:01:46.728Z",
+      "metadata": {
+        "questionId": "geography",
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    },
+    {
+      "id": "event-5",
+      "name": "question_answered",
+      "timestamp": "2026-11-30T06:01:46.829Z",
+      "metadata": {
+        "questionId": "geography",
+        "elapsedMs": 101,
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    },
+    {
+      "id": "event-6",
+      "name": "question_shown",
+      "timestamp": "2026-11-30T06:01:46.833Z",
+      "metadata": {
+        "questionId": "household_size",
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    },
+    {
+      "id": "event-7",
+      "name": "question_answered",
+      "timestamp": "2026-11-30T06:01:46.913Z",
+      "metadata": {
+        "questionId": "household_size",
+        "elapsedMs": 80,
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    },
+    {
+      "id": "event-8",
+      "name": "question_shown",
+      "timestamp": "2026-11-30T06:01:46.915Z",
+      "metadata": {
+        "questionId": "earners",
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    },
+    {
+      "id": "event-9",
+      "name": "question_answered",
+      "timestamp": "2026-11-30T06:01:46.978Z",
+      "metadata": {
+        "questionId": "earners",
+        "elapsedMs": 63,
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    },
+    {
+      "id": "event-10",
+      "name": "question_shown",
+      "timestamp": "2026-11-30T06:01:46.981Z",
+      "metadata": {
+        "questionId": "household_income",
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    },
+    {
+      "id": "event-11",
+      "name": "question_answered",
+      "timestamp": "2026-11-30T06:01:47.079Z",
+      "metadata": {
+        "questionId": "household_income",
+        "elapsedMs": 98,
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    },
+    {
+      "id": "event-12",
+      "name": "question_shown",
+      "timestamp": "2026-11-30T06:01:47.082Z",
+      "metadata": {
+        "questionId": "income_stability",
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    },
+    {
+      "id": "event-13",
+      "name": "question_answered",
+      "timestamp": "2026-11-30T06:01:47.219Z",
+      "metadata": {
+        "questionId": "income_stability",
+        "elapsedMs": 137,
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    },
+    {
+      "id": "event-14",
+      "name": "question_shown",
+      "timestamp": "2026-11-30T06:01:47.224Z",
+      "metadata": {
+        "questionId": "employment_status",
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    },
+    {
+      "id": "event-15",
+      "name": "question_answered",
+      "timestamp": "2026-11-30T06:01:47.328Z",
+      "metadata": {
+        "questionId": "employment_status",
+        "elapsedMs": 104,
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    },
+    {
+      "id": "event-16",
+      "name": "question_shown",
+      "timestamp": "2026-11-30T06:01:47.333Z",
+      "metadata": {
+        "questionId": "occupation",
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    },
+    {
+      "id": "event-17",
+      "name": "question_answered",
+      "timestamp": "2026-11-30T06:01:47.432Z",
+      "metadata": {
+        "questionId": "occupation",
+        "elapsedMs": 99,
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    },
+    {
+      "id": "event-18",
+      "name": "question_shown",
+      "timestamp": "2026-11-30T06:01:47.434Z",
+      "metadata": {
+        "questionId": "housing_tenure",
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    },
+    {
+      "id": "event-19",
+      "name": "question_answered",
+      "timestamp": "2026-11-30T06:01:47.527Z",
+      "metadata": {
+        "questionId": "housing_tenure",
+        "elapsedMs": 93,
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    },
+    {
+      "id": "event-20",
+      "name": "question_shown",
+      "timestamp": "2026-11-30T06:01:47.529Z",
+      "metadata": {
+        "questionId": "housing_burden",
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    },
+    {
+      "id": "event-21",
+      "name": "question_answered",
+      "timestamp": "2026-11-30T06:01:47.664Z",
+      "metadata": {
+        "questionId": "housing_burden",
+        "elapsedMs": 135,
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    },
+    {
+      "id": "event-22",
+      "name": "question_shown",
+      "timestamp": "2026-11-30T06:01:47.668Z",
+      "metadata": {
+        "questionId": "education",
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    },
+    {
+      "id": "event-23",
+      "name": "question_answered",
+      "timestamp": "2026-11-30T06:01:47.771Z",
+      "metadata": {
+        "questionId": "education",
+        "elapsedMs": 103,
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    },
+    {
+      "id": "event-24",
+      "name": "question_shown",
+      "timestamp": "2026-11-30T06:01:47.773Z",
+      "metadata": {
+        "questionId": "lifecycle",
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    },
+    {
+      "id": "event-25",
+      "name": "question_answered",
+      "timestamp": "2026-11-30T06:01:47.897Z",
+      "metadata": {
+        "questionId": "lifecycle",
+        "elapsedMs": 124,
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    },
+    {
+      "id": "event-26",
+      "name": "question_shown",
+      "timestamp": "2026-11-30T06:01:47.906Z",
+      "metadata": {
+        "questionId": "protection",
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    },
+    {
+      "id": "event-27",
+      "name": "question_answered",
+      "timestamp": "2026-11-30T06:01:48.029Z",
+      "metadata": {
+        "questionId": "protection",
+        "elapsedMs": 123,
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    },
+    {
+      "id": "event-28",
+      "name": "deeper_declined",
+      "timestamp": "2026-11-30T06:01:48.080Z",
+      "metadata": {
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    },
+    {
+      "id": "event-29",
+      "name": "quiz_complete",
+      "timestamp": "2026-11-30T06:01:48.080Z",
+      "metadata": {
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    },
+    {
+      "id": "event-30",
+      "name": "result_view",
+      "timestamp": "2026-11-30T06:01:48.169Z",
+      "metadata": {
+        "archetypeId": "archetype-factory",
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    },
+    {
+      "id": "event-31",
+      "name": "research_exported",
+      "timestamp": "2026-11-30T06:01:48.316Z",
+      "metadata": {
+        "environment": "prototype",
+        "sessionId": "74b39bc8-2df0-4bdb-a2c9-638b01224ca0"
+      }
+    }
+  ],
+  "questionSummary": [
+    {
+      "questionId": "geography",
+      "shown": 1,
+      "answered": 1,
+      "skipped": 0,
+      "totalMs": 101
+    },
+    {
+      "questionId": "household_size",
+      "shown": 1,
+      "answered": 1,
+      "skipped": 0,
+      "totalMs": 80
+    },
+    {
+      "questionId": "earners",
+      "shown": 1,
+      "answered": 1,
+      "skipped": 0,
+      "totalMs": 63
+    },
+    {
+      "questionId": "household_income",
+      "shown": 1,
+      "answered": 1,
+      "skipped": 0,
+      "totalMs": 98
+    },
+    {
+      "questionId": "income_stability",
+      "shown": 1,
+      "answered": 1,
+      "skipped": 0,
+      "totalMs": 137
+    },
+    {
+      "questionId": "employment_status",
+      "shown": 1,
+      "answered": 1,
+      "skipped": 0,
+      "totalMs": 104
+    },
+    {
+      "questionId": "occupation",
+      "shown": 1,
+      "answered": 1,
+      "skipped": 0,
+      "totalMs": 99
+    },
+    {
+      "questionId": "housing_tenure",
+      "shown": 1,
+      "answered": 1,
+      "skipped": 0,
+      "totalMs": 93
+    },
+    {
+      "questionId": "housing_burden",
+      "shown": 1,
+      "answered": 1,
+      "skipped": 0,
+      "totalMs": 135
+    },
+    {
+      "questionId": "education",
+      "shown": 1,
+      "answered": 1,
+      "skipped": 0,
+      "totalMs": 103
+    },
+    {
+      "questionId": "lifecycle",
+      "shown": 1,
+      "answered": 1,
+      "skipped": 0,
+      "totalMs": 124
+    },
+    {
+      "questionId": "protection",
+      "shown": 1,
+      "answered": 1,
+      "skipped": 0,
+      "totalMs": 123
+    }
+  ],
+  "deeper": {
+    "optIn": 0,
+    "declined": 1
+  },
+  "shareActions": {}
+}

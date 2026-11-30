@@ -5,7 +5,7 @@
 
 ## 状态
 
-进行中
+已完成
 
 ## 意图
 
@@ -25,12 +25,12 @@
 
 ## 交付项
 
-- [ ] 分析事件记录题目展示、作答、跳过和用时，且不包含答案值
-- [ ] 每次原型会话分配匿名 ID，并在事件和导出中保留 prototype 环境标记
-- [ ] 记录 Deeper 选择、画像修改维度和分享渠道
-- [ ] Studio 提供匿名研究会话导出，并说明导出字段
-- [ ] 端到端测试验证导出包含题目计时、不含原始答案，并保留样例 JSON
-- [ ] analytics 规约、README 和证据更新
+- [x] 分析事件记录题目展示、作答、跳过和用时，且不包含答案值
+- [x] 每次原型会话分配匿名 ID，并在事件和导出中保留 prototype 环境标记
+- [x] 记录 Deeper 选择、画像修改维度和分享渠道
+- [x] Studio 提供匿名研究会话导出，并说明导出字段
+- [x] 端到端测试验证导出包含题目计时、不含原始答案，并保留样例 JSON
+- [x] analytics 规约、README 和证据更新
 
 ## 任务
 
@@ -59,7 +59,7 @@
 证据应保存在 `evidence/IR-003/`：
 
 - `sample-research-export.json`：端到端测试生成的匿名样例导出。
-- `unit.log`、`e2e.log`、`a11y.log`、`responsive.log`、`typecheck.log`、`lint.log`、`build.log` 和 `spec-lint.log`。
+- `unit.log`、`e2e.log`、`a11y.log`、`responsive.log`、`research.log`、`typecheck.log`、`lint.log`、`build.log` 和 `spec-lint.log`。
 - `verification-matrix.md`：analytics-14/15/16/17 与测试的映射。
 - `commit-sha.txt`：实际执行的 commit SHA。
 
@@ -70,3 +70,12 @@
 - 研究导出只用于 WP-2/WP-5 的受控研究记录，不代表真实研究已完成。
 - 未执行或失败的检查保持未完成。
 - 业务逻辑不明或需要改变对外行为时，先确认再修订规约。
+
+## 执行结果
+
+- 研究埋点执行于 `97722fe2f371919325240ed780d27a2cdb5ad30d`。
+- `npm run typecheck`、`npm run lint`、`npm run test`、`npm run build`、`npm run test:e2e`、`npm run test:a11y`、`npm run test:responsive`、`npm run test:research` 和 `npx @sublang/spex lint` 均退出 0。
+- Vitest：16 个测试文件、71 个测试通过。
+- Playwright：15 个端到端测试通过；其中 2 个验证研究导出和跳过事件。
+- 样例导出包含 12 个题目的计时、Deeper 拒绝和匿名会话 ID，且不含 `50_75k`、`manufacturing`、`urban` 或 `employer_partial`。
+- 该结果只证明研究工具可用，不证明 WP-2 真实可用性研究已完成。
