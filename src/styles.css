@@ -1099,19 +1099,7 @@ main {
   pointer-events: none;
 }
 
-.hero-photo__caption {
-  position: absolute;
-  z-index: 1;
-  right: 20px;
-  bottom: 18px;
-  left: 20px;
-  display: flex;
-  justify-content: space-between;
-  color: white;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 0.13em;
-}
+
 
 .hero-feature-card {
   position: absolute;
@@ -1127,28 +1115,11 @@ main {
 }
 
 .hero-feature-card__top {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 13px;
+  margin-bottom: 10px;
   color: #76818a;
   font-size: 9px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-}
-
-.status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #e6a15f;
-}
-
-.hero-feature-card__kicker {
-  margin: 0 0 5px;
-  color: #78838b;
-  font-size: 11px;
-  font-weight: 600;
+  font-weight: 750;
+  letter-spacing: 0.1em;
 }
 
 .hero-feature-card h2 {
@@ -1186,7 +1157,7 @@ main {
   grid-template-columns: repeat(3, 1fr);
   gap: 18px;
   margin: 12px 0 72px;
-  padding: 20px 24px;
+  padding: 19px 24px;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: white;
@@ -1195,35 +1166,17 @@ main {
 .landing-trust > div {
   display: flex;
   align-items: center;
-  gap: 13px;
   min-width: 0;
 }
 
-.trust-icon {
-  display: grid;
-  flex: 0 0 37px;
-  place-items: center;
-  width: 37px;
-  height: 37px;
-  border-radius: 10px;
-  background: var(--accent-soft);
-  color: var(--accent-dark);
-  font-size: 19px;
-}
-
-.landing-trust strong,
-.landing-trust small {
-  display: block;
+.landing-trust > div + div {
+  padding-left: 24px;
+  border-left: 1px solid var(--line);
 }
 
 .landing-trust strong {
-  margin-bottom: 2px;
-  font-size: 12px;
-}
-
-.landing-trust small {
-  color: #78828a;
-  font-size: 11px;
+  font-size: 13px;
+  font-weight: 650;
 }
 
 .landing-section {
@@ -1304,22 +1257,7 @@ main {
   transform: scale(1.035);
 }
 
-.image-index {
-  position: absolute;
-  top: 13px;
-  left: 13px;
-  display: grid;
-  place-items: center;
-  width: 29px;
-  height: 29px;
-  border: 1px solid rgba(255,255,255,0.65);
-  border-radius: 8px;
-  background: rgba(24, 31, 30, 0.42);
-  color: white;
-  font-size: 10px;
-  font-weight: 750;
-  backdrop-filter: blur(8px);
-}
+
 
 .landing-domain-card__body {
   display: flex;
@@ -1392,8 +1330,9 @@ main {
 
 .method-points > div {
   display: grid;
-  grid-template-columns: 35px 1fr;
-  gap: 13px;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: 20px;
   padding-bottom: 18px;
   border-bottom: 1px solid #d7e3dc;
 }
@@ -1401,12 +1340,6 @@ main {
 .method-points > div:last-child {
   padding-bottom: 0;
   border-bottom: 0;
-}
-
-.method-points > div > span {
-  color: #7d978a;
-  font-size: 12px;
-  font-weight: 800;
 }
 
 .method-points h3 {
@@ -1477,7 +1410,7 @@ main {
 }
 
 .landing-privacy h2 {
-  margin: 4px 0 5px;
+  margin: 0 0 5px;
   font-size: 19px;
 }
 
