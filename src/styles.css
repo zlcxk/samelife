@@ -2105,3 +2105,85 @@ main {
   object-fit: cover;
   border-radius: 0.9rem;
 }
+
+.exploratory-badge {
+  display: inline-block;
+  margin: 0 0 0.8rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: #fff1df;
+  color: #7a3f16;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.method-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.75rem;
+}
+
+.method-grid dt {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.method-grid dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.geo-section,
+.support-section {
+  margin: 1.5rem 0;
+}
+
+.geo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 1rem;
+}
+
+.geo-grid h3 {
+  margin-top: 0;
+}
+
+.support-list {
+  display: grid;
+  gap: 1rem;
+  padding-left: 0;
+  list-style: none;
+}
+
+.support-list li {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: white;
+}
+
+.support-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.support-status {
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: #fff1df;
+  color: #7a3f16;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.profile-details {
+  margin: 1.5rem 0;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+}

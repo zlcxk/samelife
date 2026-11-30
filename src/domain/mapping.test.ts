@@ -15,6 +15,7 @@ const answers: AssessmentAnswers = {
   us_region: 'west',
   age_band: '35_44',
   household_size: 3,
+  household_structure: 'couple_children',
   earners: 2,
   household_income: '50_75k',
   income_stability: 'variable',
@@ -54,7 +55,7 @@ describe('mapping pipeline', () => {
     expect(result.primaryMatch.candidate.id).toBe('candidate-factory');
     expect(result.profileCoverage).toBe('Complete');
     expect(result.mappingConfidence).toBe('high');
-    expect(result.confidenceBasis).toBe('Strong basis');
+    expect(result.confidenceBasis).toBe('Exploratory');
     expect(result.whyMatch).toMatch(/comparable/i);
     expect(result.whyMatch).not.toContain('%');
     expect(result.materialDifferences).toEqual(expect.any(Array));

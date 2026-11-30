@@ -257,20 +257,7 @@ export function mapProfile(
   const materialDimensions = [
     ...new Set([...primaryDistance.differentDimensions, ...profile.missingDimensions]),
   ];
-  const institutionalNonComparable = nonComparableDimensions.filter(
-    (dimension) => !profile.missingDimensions.includes(dimension),
-  );
-  const confidenceBasis: ConfidenceBasis =
-    coverage === 'Limited' ||
-    primary.candidate.dataQuality === 'low' ||
-    closeCandidates ||
-    primary.distance > 0.5
-      ? 'Exploratory'
-      : coverage === 'Complete' &&
-          primary.distance <= 0.25 &&
-          primary.candidate.contentConfidence !== 'low'
-        ? 'Strong basis'
-        : 'Moderate basis';
+  const confidenceBasis: ConfidenceBasis = 'Exploratory';
 
   const comparablePart =
     primaryDistance.similarDimensions.length > 0
@@ -280,11 +267,7 @@ export function mapProfile(
     materialDimensions.length > 0
       ? ` Key differences or missing information: ${dimensionList(materialDimensions).toLowerCase()}.`
       : ' No major material differences were detected in the compared dimensions.';
-  const nonComparablePart =
-    institutionalNonComparable.length > 0
-      ? ` Not directly comparable: ${dimensionList(institutionalNonComparable).toLowerCase()}.`
-      : '';
-  const whyMatch = `${comparablePart}${materialPart}${nonComparablePart}`;
+  const whyMatch = `${comparablePart}${materialPart}`;
 
   const materialDifferences = materialDimensions.map((dimension) => ({
     dimension,

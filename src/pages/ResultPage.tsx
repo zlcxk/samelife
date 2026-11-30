@@ -55,7 +55,10 @@ export default function ResultPage() {
   return (
     <div className="result" data-testid="result">
       <section className="result-hero" aria-labelledby="result-title">
-        <p className="eyebrow">Your China Life Type</p>
+        <p className="eyebrow">Your China Life Match</p>
+        <p className="exploratory-badge" data-testid="exploratory-match">
+          Exploratory match
+        </p>
         <h1 id="result-title" data-testid="primary-match">
           {candidate.nameEn}
         </h1>
@@ -67,20 +70,20 @@ export default function ResultPage() {
           A population-level comparison, not a personal prediction.
         </p>
         <div className="hero__actions">
-          <Button onClick={() => navigate({ name: 'postcard' })} data-testid="create-postcard">
-            Create a postcard
-          </Button>
           {publishedArchetype ? (
             <Button
-              variant="secondary"
               onClick={() => navigate({ name: 'archetype', id: publishedArchetype.id })}
               data-testid="open-profile"
             >
-              Read the profile
+              Explore this life
             </Button>
           ) : null}
-          <Button variant="quiet" onClick={() => navigate({ name: 'model-card' })}>
-            How the comparison works
+          <Button
+            variant="secondary"
+            onClick={() => navigate({ name: 'postcard' })}
+            data-testid="create-postcard"
+          >
+            Create a postcard
           </Button>
         </div>
         {publishedArchetype?.media[0] ? (
@@ -110,8 +113,7 @@ export default function ResultPage() {
       </section>
 
       <section className="why-match" data-testid="why-match" aria-labelledby="why-title">
-        <p className="eyebrow">Why this match</p>
-        <h2 id="why-title">A reasoned comparison, not an exact equivalence.</h2>
+        <h2 id="why-title">Why this match</h2>
         <p>{result.whyMatch}</p>
       </section>
 
@@ -121,39 +123,10 @@ export default function ResultPage() {
         </p>
       ) : null}
 
-      {result.confidenceBasis === 'Exploratory' ? (
-        <p className="notice" data-testid="exploratory-notice">
-          This is an exploratory result. Some core dimensions are missing, the top candidates are
-          close, or the fixture data cannot support a finer match.
-        </p>
-      ) : null}
-
-      <section className="confidence-grid" aria-label="Result confidence">
-        <div className="confidence-card confidence-card--wide">
-          <span>Evidence basis</span>
-          <strong data-testid="confidence-basis">{result.confidenceBasis}</strong>
-        </div>
-        <div className="confidence-card">
-          <span>Mapping Confidence</span>
-          <strong data-testid="confidence-mapping">{result.mappingConfidence}</strong>
-        </div>
-        <div className="confidence-card">
-          <span>Profile Coverage</span>
-          <strong data-testid="coverage">{result.profileCoverage}</strong>
-        </div>
-        <div className="confidence-card">
-          <span>Data Quality</span>
-          <strong>{result.dataQuality}</strong>
-        </div>
-        <div className="confidence-card">
-          <span>Content Confidence</span>
-          <strong>{result.contentConfidence}</strong>
-        </div>
-        <div className="confidence-card confidence-card--wide">
-          <span>Data Freshness</span>
-          <strong>{result.dataFreshness}</strong>
-        </div>
-      </section>
+      <p className="notice" data-testid="exploratory-notice">
+        This is a prototype comparison using synthetic fixture data. It is not a validated
+        statistical match, and no similarity percentage is claimed.
+      </p>
 
       <section className="dimension-columns" aria-label="Dimension comparison">
         <div>
@@ -187,7 +160,7 @@ export default function ResultPage() {
       </section>
 
       <section className="material-differences" aria-labelledby="material-title">
-        <h2 id="material-title">Key differences and missing information</h2>
+        <h2 id="material-title">Where life differs</h2>
         <ul data-testid="material-differences">
           {result.materialDifferences.length > 0 ? (
             result.materialDifferences.map((difference) => (
@@ -213,8 +186,30 @@ export default function ResultPage() {
         </section>
       ) : null}
 
-      <details className="result-details">
-        <summary>Result versions and limits</summary>
+      <details className="result-details" data-testid="method-details">
+        <summary>Method and data limits</summary>
+        <dl className="method-grid">
+          <div>
+            <dt>Profile coverage</dt>
+            <dd data-testid="coverage">{result.profileCoverage}</dd>
+          </div>
+          <div>
+            <dt>Data quality</dt>
+            <dd>{result.dataQuality}</dd>
+          </div>
+          <div>
+            <dt>Content confidence</dt>
+            <dd>{result.contentConfidence}</dd>
+          </div>
+          <div>
+            <dt>Data freshness</dt>
+            <dd>{result.dataFreshness}</dd>
+          </div>
+        </dl>
+        <p>
+          This is a fixture mapping. No calibrated confidence or similarity percentage is
+          claimed. <a href="#/model-card">Read the model card</a>.
+        </p>
         <ul data-testid="result-versions">
           <li>Assessment: {result.versions.assessment}</li>
           <li>Mapping model: {result.versions.mappingModel}</li>
@@ -222,10 +217,6 @@ export default function ResultPage() {
           <li>Content: {result.versions.content}</li>
           <li>Model card: {result.modelCardId}</li>
         </ul>
-        <p className="notice">
-          Synthetic fixture result. Identical answers and versions reproduce the same fixture
-          result, but this does not validate a real cross-country mapping.
-        </p>
       </details>
 
       <section className="feedback-panel" aria-labelledby="feedback-title">

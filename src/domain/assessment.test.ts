@@ -13,6 +13,7 @@ const completeAnswers: AssessmentAnswers = {
   us_region: 'west',
   age_band: '35_44',
   household_size: 3,
+  household_structure: 'couple_children',
   earners: 2,
   household_income: '50_75k',
   income_stability: 'variable',
@@ -50,6 +51,7 @@ describe('assessment engine', () => {
         'us_region',
         'geography',
         'household_size',
+        'household_structure',
         'education',
         'employment_status',
         'occupation',
@@ -61,7 +63,8 @@ describe('assessment engine', () => {
     );
     expect(quickIds).not.toContain('earners');
     expect(quickIds).not.toContain('protection');
-    expect(deeperIds).toEqual(expect.arrayContaining(['earners', 'protection']));
+    expect(quickIds).not.toContain('lifecycle');
+    expect(deeperIds).toEqual(expect.arrayContaining(['earners', 'protection', 'lifecycle']));
   });
 
   it('adds adaptive Deeper questions only for the matching branch', () => {
@@ -109,6 +112,7 @@ describe('assessment engine', () => {
     expect(profile.incomePeriod).toBe('annual');
     expect(profile.earners).toBe(2);
     expect(profile.householdSize).toBe(3);
+    expect(profile.householdStructure).toBe('couple_children');
     expect(profile.ageBand).toBe('35_44');
     expect(profile.usRegion).toBe('west');
     expect(profile.housingBurden).toBe('heavy');

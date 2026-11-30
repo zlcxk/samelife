@@ -14,6 +14,74 @@ export const SERVICE_ARCHETYPE: Archetype = {
   status: 'Published',
   contentVersion: 'sample-archetype-service-1',
   updatedAt: '2026-11-30',
+  geographicContext: {
+    region: {
+      description:
+        'Inland county town (illustrative; no specific county is claimed).',
+      administrativeLevel: 'County town',
+    },
+    residence: {
+      areaType: 'Older flat near the county center',
+      housingType: 'Private rental or family-owned',
+      description: 'Near shops, a school and a community clinic.',
+    },
+    workplace: {
+      areaType: 'County commercial street and local care sites',
+      industryOrWorkplaceType: 'Retail, cleaning and care',
+      description: 'Several small workplaces within the county town.',
+    },
+    commute: {
+      modes: ['walking', 'e-bike'],
+      durationRange: '10–20 minutes',
+      description: 'Short local trips; the range is illustrative, not measured.',
+      isIllustrative: true,
+    },
+  },
+  publicSupport: {
+    introduction:
+      'Illustrative public-support context for a county service household; local eligibility must be verified.',
+    items: [
+      {
+        category: 'Medical',
+        programName: 'Basic medical insurance (employee or resident schemes)',
+        status: 'potentially_applicable',
+        description:
+          'Coverage depends on employment status and local enrollment rules.',
+        eligibilityFactors: ['employment status', 'local enrollment rules', 'contribution record'],
+        localityScope: 'Local policy varies',
+        limitations: 'No claim that this household is enrolled.',
+      },
+      {
+        category: 'Pension',
+        programName: 'Basic pension schemes',
+        status: 'potentially_applicable',
+        description:
+          'Pension coverage depends on contributions and local rules.',
+        eligibilityFactors: ['contribution years', 'employment status'],
+        localityScope: 'Local policy varies',
+        limitations: 'No claim of actual pension receipt.',
+      },
+      {
+        category: 'Employment',
+        programName: 'Public employment services and training',
+        status: 'system_available',
+        description:
+          'Public employment services and training programmes exist; access and eligibility vary.',
+        localityScope: 'Local service availability varies',
+        limitations: 'Not a claim that this household uses the service.',
+      },
+      {
+        category: 'Education',
+        programName: 'Compulsory education and local school access',
+        status: 'potentially_applicable',
+        description:
+          'School access depends on residence and local enrollment rules.',
+        eligibilityFactors: ['residence documents', 'local enrollment rules'],
+        localityScope: 'Local policy varies',
+        limitations: 'No claim of a specific school placement.',
+      },
+    ],
+  },
   lifeProfile: {
     definition:
       'A synthetic sample of households supported by shop, care and service work in an inland county town.',
@@ -45,25 +113,25 @@ export const SERVICE_ARCHETYPE: Archetype = {
   lifeStory: {
     sections: {
       at_a_glance:
-        'A household where shop and care shifts set the rhythm of the day.',
+        'A county-town household where shop, cleaning and care shifts set the rhythm of the day. Work is local, but hours are often split and income is modest.',
       where_home_is:
-        'Home is an older flat or family house near the county center.',
+        'Home is an older flat or a family-owned house near the county center. Shops, a school and a clinic are close, and family members often live within a short walk.',
       work_and_survival:
-        'Work is local, often split between shop, cleaning and care shifts.',
+        'Work is local and fragmented: a shop shift, a cleaning round or a care visit. Schedules change with the employer and the season, and few jobs offer long contracts.',
       money_and_reality:
-        'Income is modest; school and elder-care costs shape every budget.',
+        'Income covers everyday food and transport, but school costs, elder care and health expenses absorb most of the margin. Families rely on small savings and nearby support.',
       a_day_in_their_life:
-        'A shift starts early, with errands and family care fitted around it.',
+        'A shift starts early, with errands and family care fitted around it. Lunch may be at the shop or at home, and the evening is organized around school pickup or an elderly relative.',
       family_and_relationships:
-        'Grandparents, parents and children often share care across nearby homes.',
+        'Grandparents, parents and children often share care across nearby homes. Responsibilities are practical: who can collect a child, who can visit a clinic, who can cover a shift.',
       mind_culture_free_time:
-        'Free time is small; nearby markets and family visits matter.',
+        'Free time is small. Nearby markets, family meals and short videos are the main ways to rest and stay connected.',
       hopes_choices_challenges:
-        'The hope is steadier hours and a more predictable family budget.',
+        'The hope is steadier hours, a more predictable income and less anxiety about school and elder-care costs. The constraint is that local service work rarely offers all three at once.',
       unexpected_details:
-        'The same person may combine shop work with elder care in the same week.',
+        'The same person may combine shop work with elder care in the same week, or move between a county shop and a nearby city for a short period.',
       regional_variations:
-        'County towns vary with local industry and proximity to larger cities.',
+        'County towns vary with local industry, transport links and proximity to larger cities; service work and public support differ by locality.',
     },
   },
   personas: [
@@ -105,7 +173,7 @@ export const SERVICE_ARCHETYPE: Archetype = {
       title: 'Split shifts',
       body: 'Shop and care work are often split across the day, leaving little continuous rest.',
       contentType: 'research_finding',
-      editorialLabel: 'supported_fact',
+      editorialLabel: 'reasoned_synthesis',
       evidenceId: 'svc-ev-2',
     },
     {
@@ -121,7 +189,7 @@ export const SERVICE_ARCHETYPE: Archetype = {
       title: 'School costs',
       body: 'School fees, tutoring and transport compete with food and care spending.',
       contentType: 'research_finding',
-      editorialLabel: 'supported_fact',
+      editorialLabel: 'reasoned_synthesis',
       evidenceId: 'svc-ev-4',
     },
     {
@@ -129,7 +197,7 @@ export const SERVICE_ARCHETYPE: Archetype = {
       title: 'Elder care',
       body: 'Care responsibilities often fall on nearby family members.',
       contentType: 'research_finding',
-      editorialLabel: 'supported_fact',
+      editorialLabel: 'reasoned_synthesis',
       evidenceId: 'svc-ev-5',
     },
     {
@@ -157,7 +225,7 @@ export const SERVICE_ARCHETYPE: Archetype = {
       referenceYear: 2024,
       region: 'Inland county',
       contentType: 'statistical_fact',
-      editorialLabel: 'supported_fact',
+      editorialLabel: 'illustrative_detail',
       synthetic: true,
     },
     {
@@ -167,7 +235,7 @@ export const SERVICE_ARCHETYPE: Archetype = {
       referenceYear: 2025,
       region: 'Inland county',
       contentType: 'research_finding',
-      editorialLabel: 'supported_fact',
+      editorialLabel: 'reasoned_synthesis',
       synthetic: true,
     },
     {
@@ -187,7 +255,7 @@ export const SERVICE_ARCHETYPE: Archetype = {
       referenceYear: 2025,
       region: 'Inland county',
       contentType: 'research_finding',
-      editorialLabel: 'supported_fact',
+      editorialLabel: 'reasoned_synthesis',
       synthetic: true,
     },
     {
@@ -197,7 +265,7 @@ export const SERVICE_ARCHETYPE: Archetype = {
       referenceYear: 2025,
       region: 'Inland county',
       contentType: 'research_finding',
-      editorialLabel: 'supported_fact',
+      editorialLabel: 'reasoned_synthesis',
       synthetic: true,
     },
     {
@@ -278,6 +346,77 @@ export const RURAL_ARCHETYPE: Archetype = {
   status: 'Published',
   contentVersion: 'sample-archetype-rural-1',
   updatedAt: '2026-11-30',
+  geographicContext: {
+    region: {
+      description:
+        'Inland agricultural county (illustrative; no specific county is claimed).',
+      administrativeLevel: 'County / village',
+    },
+    residence: {
+      areaType: 'Village family house',
+      housingType: 'Self-built family house',
+      description:
+        'Near fields, a village road and a weekly market; the household may include several generations.',
+    },
+    workplace: {
+      areaType: 'Fields and a township logistics point',
+      industryOrWorkplaceType: 'Agriculture and local logistics',
+      description:
+        'Work is split between the farm and a nearby township.',
+    },
+    commute: {
+      modes: ['walking', 'e-bike', 'bus'],
+      durationRange: '20–40 minutes',
+      description:
+        'Varies by field and township location; the range is illustrative.',
+      isIllustrative: true,
+    },
+  },
+  publicSupport: {
+    introduction:
+      'Illustrative public-support context for a rural commuting household; local eligibility must be verified.',
+    items: [
+      {
+        category: 'Medical',
+        programName: 'Rural resident basic medical insurance',
+        status: 'potentially_applicable',
+        description:
+          'Rural residents may enroll in the resident medical insurance scheme; local rules and contribution levels vary.',
+        eligibilityFactors: ['local residence', 'enrollment rules', 'contribution record'],
+        localityScope: 'County and village policy varies',
+        limitations: 'No claim that this household is enrolled or reimbursed.',
+      },
+      {
+        category: 'Pension',
+        programName: 'Rural resident basic pension',
+        status: 'potentially_applicable',
+        description:
+          'Pension eligibility depends on enrollment, contributions and local rules.',
+        eligibilityFactors: ['age', 'contribution record', 'local rules'],
+        localityScope: 'Local policy varies',
+        limitations: 'No claim of actual pension receipt.',
+      },
+      {
+        category: 'Agriculture',
+        programName: 'Agricultural extension and support services',
+        status: 'system_available',
+        description:
+          'Public agricultural extension and support services exist; access varies by crop and locality.',
+        localityScope: 'County and township services vary',
+        limitations: 'Not a claim that this household receives a specific subsidy.',
+      },
+      {
+        category: 'Education',
+        programName: 'Compulsory education and local school access',
+        status: 'potentially_applicable',
+        description:
+          'School access depends on residence, local enrollment rules and transport.',
+        eligibilityFactors: ['residence', 'local enrollment rules', 'school catchment'],
+        localityScope: 'Local policy varies',
+        limitations: 'No claim of a specific school placement.',
+      },
+    ],
+  },
   lifeProfile: {
     definition:
       'A synthetic sample of rural households that combine small-scale farming with commuting to nearby towns.',
@@ -308,25 +447,25 @@ export const RURAL_ARCHETYPE: Archetype = {
   lifeStory: {
     sections: {
       at_a_glance:
-        'A multigenerational household where farm work, commuting and care overlap.',
+        'A multigenerational rural household where farm work, commuting and care overlap. The family house is a base for several kinds of work and support.',
       where_home_is:
-        'Home is a self-built family house in a village or township.',
+        'Home is a self-built family house in a village or township, near fields and a village road. A weekly market and a bus or e-bike route connect the household to nearby services.',
       work_and_survival:
-        'Farm seasons set the year; local commuting fills the cash gaps.',
+        'Farm seasons set the year, while local construction, transport or township logistics fill the cash gaps. At least one member often commutes because farm income alone is seasonal.',
       money_and_reality:
-        'Cash is seasonal; school, health and travel costs dominate.',
+        'Cash is seasonal. School, health, travel and housing repair costs dominate planning, and remittances from relatives working elsewhere can matter.',
       a_day_in_their_life:
-        'The day starts with the farm and ends with family care.',
+        'The day starts with the farm or an early commute and ends with family care. Meals, school runs and errands are arranged around the season and the weather.',
       family_and_relationships:
-        'Three generations often share a house and its costs.',
+        'Three generations often share a house and its costs. Grandparents may provide childcare while younger adults commute or work nearby.',
       mind_culture_free_time:
-        'Village visits, markets and family meals fill the little free time.',
+        'Village visits, markets, family meals and phone calls fill the little free time. Leisure is local and inexpensive.',
       hopes_choices_challenges:
-        'The hope is a steadier income and family nearby.',
+        'The hope is a steadier income and family nearby. The constraint is that farm income, local jobs and care responsibilities rarely align neatly.',
       unexpected_details:
-        'A household may farm, run a small shop and commute at the same time.',
+        'A household may farm, run a small shop and commute at the same time; the mix changes with the season and with who is available at home.',
       regional_variations:
-        'Land, transport and proximity to towns change the mix of work.',
+        'Land, transport, local services and proximity to towns change the mix of farm and non-farm work.',
     },
   },
   personas: [
@@ -368,7 +507,7 @@ export const RURAL_ARCHETYPE: Archetype = {
       title: 'Seasonal harvest',
       body: 'Farm income rises and falls with the harvest and local weather.',
       contentType: 'research_finding',
-      editorialLabel: 'supported_fact',
+      editorialLabel: 'reasoned_synthesis',
       evidenceId: 'rural-ev-2',
     },
     {
@@ -384,7 +523,7 @@ export const RURAL_ARCHETYPE: Archetype = {
       title: 'Commuting for cash',
       body: 'At least one member often commutes to a township or nearby city for non-farm work.',
       contentType: 'research_finding',
-      editorialLabel: 'supported_fact',
+      editorialLabel: 'reasoned_synthesis',
       evidenceId: 'rural-ev-4',
     },
     {
@@ -392,7 +531,7 @@ export const RURAL_ARCHETYPE: Archetype = {
       title: 'Three generations',
       body: 'Grandparents, parents and children often share housing and care.',
       contentType: 'research_finding',
-      editorialLabel: 'supported_fact',
+      editorialLabel: 'reasoned_synthesis',
       evidenceId: 'rural-ev-5',
     },
     {
@@ -420,7 +559,7 @@ export const RURAL_ARCHETYPE: Archetype = {
       referenceYear: 2024,
       region: 'Inland agricultural county',
       contentType: 'statistical_fact',
-      editorialLabel: 'supported_fact',
+      editorialLabel: 'illustrative_detail',
       synthetic: true,
     },
     {
@@ -430,7 +569,7 @@ export const RURAL_ARCHETYPE: Archetype = {
       referenceYear: 2025,
       region: 'Inland agricultural county',
       contentType: 'research_finding',
-      editorialLabel: 'supported_fact',
+      editorialLabel: 'reasoned_synthesis',
       synthetic: true,
     },
     {
@@ -450,7 +589,7 @@ export const RURAL_ARCHETYPE: Archetype = {
       referenceYear: 2023,
       region: 'China',
       contentType: 'research_finding',
-      editorialLabel: 'supported_fact',
+      editorialLabel: 'reasoned_synthesis',
       synthetic: true,
     },
     {
@@ -460,7 +599,7 @@ export const RURAL_ARCHETYPE: Archetype = {
       referenceYear: 2022,
       region: 'Inland agricultural county',
       contentType: 'research_finding',
-      editorialLabel: 'supported_fact',
+      editorialLabel: 'reasoned_synthesis',
       synthetic: true,
     },
     {

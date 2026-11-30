@@ -153,6 +153,24 @@ const quickQuestions: AssessmentQuestion[] = [
     max: 12,
   },
   {
+    id: 'household_structure',
+    dimension: 'household',
+    prompt: 'Which best describes your household?',
+    type: 'single',
+    core: true,
+    skipAllowed: true,
+    options: [
+      { value: 'living_alone', label: 'Living alone' },
+      { value: 'partner', label: 'Living with a partner or spouse' },
+      { value: 'couple_children', label: 'With a partner and children' },
+      { value: 'single_parent', label: 'Single-parent household' },
+      { value: 'multigenerational', label: 'With parents, grandparents or other generations' },
+      { value: 'shared', label: 'With roommates or other non-family members' },
+      { value: 'other', label: 'Other' },
+      { value: 'prefer_not_to_say', label: 'Prefer not to say' },
+    ],
+  },
+  {
     id: 'household_income',
     dimension: 'income',
     prompt: 'What is your household income before taxes?',
@@ -225,22 +243,6 @@ const quickQuestions: AssessmentQuestion[] = [
       { value: 'graduate', label: 'Graduate degree' },
     ],
   },
-  {
-    id: 'lifecycle',
-    dimension: 'lifeCircumstances',
-    prompt: 'Which life stage are you in?',
-    type: 'single',
-    core: true,
-    skipAllowed: true,
-    options: [
-      { value: 'early_career', label: 'Early career' },
-      { value: 'mid_career', label: 'Mid career' },
-      { value: 'late_career', label: 'Late career' },
-      { value: 'retired', label: 'Retired' },
-      { value: 'student', label: 'Student' },
-      { value: 'between_jobs', label: 'Between jobs' },
-    ],
-  },
   ];
 
 const deeperQuestions: AssessmentQuestion[] = [
@@ -262,6 +264,7 @@ const deeperQuestions: AssessmentQuestion[] = [
     core: false,
     skipAllowed: true,
     deeper: true,
+    dependsOn: { questionId: 'household_income', oneOf: Object.keys(INCOME_RANGES) },
     options: [
       { value: 'pre-tax', label: 'Before taxes' },
       { value: 'post-tax', label: 'After taxes' },
@@ -276,6 +279,7 @@ const deeperQuestions: AssessmentQuestion[] = [
     core: false,
     skipAllowed: true,
     deeper: true,
+    dependsOn: { questionId: 'household_income', oneOf: Object.keys(INCOME_RANGES) },
     options: [
       { value: 'annual', label: 'Annual' },
       { value: 'monthly', label: 'Monthly' },
@@ -373,6 +377,23 @@ const deeperQuestions: AssessmentQuestion[] = [
       { value: 'public_only', label: 'Public coverage only' },
       { value: 'none', label: 'No coverage' },
       { value: 'unknown', label: 'Not sure' },
+    ],
+  },
+  {
+    id: 'lifecycle',
+    dimension: 'lifeCircumstances',
+    prompt: 'Which life stage are you in?',
+    type: 'single',
+    core: false,
+    skipAllowed: true,
+    deeper: true,
+    options: [
+      { value: 'early_career', label: 'Early career' },
+      { value: 'mid_career', label: 'Mid career' },
+      { value: 'late_career', label: 'Late career' },
+      { value: 'retired', label: 'Retired' },
+      { value: 'student', label: 'Student' },
+      { value: 'between_jobs', label: 'Between jobs' },
     ],
   },
   {
@@ -666,12 +687,12 @@ export const SOURCES: SourceRecord[] = [
 ];
 
 export const EVIDENCE: EvidenceItem[] = [
-  { id: 'ev-1', claim: 'The sample household income band is illustrative.', sourceId: 'source-nbs-2024', referenceYear: 2024, region: 'Pearl River Delta', contentType: 'statistical_fact', editorialLabel: 'supported_fact', synthetic: true },
-  { id: 'ev-2', claim: 'Rotating day and night shifts are common in this sample.', sourceId: 'source-field-notes-2025', referenceYear: 2025, region: 'Pearl River Delta', contentType: 'research_finding', editorialLabel: 'supported_fact', synthetic: true },
+  { id: 'ev-1', claim: 'The sample household income band is illustrative.', sourceId: 'source-nbs-2024', referenceYear: 2024, region: 'Pearl River Delta', contentType: 'statistical_fact', editorialLabel: 'illustrative_detail', synthetic: true },
+  { id: 'ev-2', claim: 'Rotating day and night shifts are common in this sample.', sourceId: 'source-field-notes-2025', referenceYear: 2025, region: 'Pearl River Delta', contentType: 'research_finding', editorialLabel: 'reasoned_synthesis', synthetic: true },
   { id: 'ev-3', claim: 'The composite persona describes housing near an industrial park.', sourceId: 'source-cfps-2022', referenceYear: 2022, region: 'Guangdong', contentType: 'composite_scenario', editorialLabel: 'illustrative_detail', synthetic: true },
-  { id: 'ev-4', claim: 'Grandparents and parents often share childcare in this sample.', sourceId: 'source-field-notes-2025', referenceYear: 2025, region: 'Guangdong', contentType: 'research_finding', editorialLabel: 'supported_fact', synthetic: true },
+  { id: 'ev-4', claim: 'Grandparents and parents often share childcare in this sample.', sourceId: 'source-field-notes-2025', referenceYear: 2025, region: 'Guangdong', contentType: 'research_finding', editorialLabel: 'reasoned_synthesis', synthetic: true },
   { id: 'ev-5', claim: 'Wages differ between coastal and inland manufacturing areas.', sourceId: 'source-migration-study-2023', referenceYear: 2023, region: 'China', contentType: 'research_finding', editorialLabel: 'reasoned_synthesis', synthetic: true },
-  { id: 'ev-6', claim: 'The sample includes dormitory and rented housing.', sourceId: 'source-nbs-2024', referenceYear: 2024, region: 'Pearl River Delta', contentType: 'statistical_fact', editorialLabel: 'supported_fact', synthetic: true },
+  { id: 'ev-6', claim: 'The sample includes dormitory and rented housing.', sourceId: 'source-nbs-2024', referenceYear: 2024, region: 'Pearl River Delta', contentType: 'statistical_fact', editorialLabel: 'illustrative_detail', synthetic: true },
 ];
 
 export const ARCHETYPE: Archetype = {
@@ -687,6 +708,78 @@ export const ARCHETYPE: Archetype = {
   status: 'Published',
   contentVersion: 'sample-archetype-1',
   updatedAt: '2026-11-30',
+  geographicContext: {
+    region: {
+      description:
+        'Pearl River Delta industrial park area (illustrative; no specific city or park is claimed).',
+      administrativeLevel: 'Industrial park / urban fringe',
+    },
+    residence: {
+      areaType: 'Rented room or employer dormitory near an industrial park',
+      housingType: 'Private rental or dormitory',
+      description:
+        'Within a short commute of the factory gate, with shops and a market nearby.',
+    },
+    workplace: {
+      areaType: 'Industrial park',
+      industryOrWorkplaceType: 'Manufacturing',
+      description:
+        'Factory buildings, canteens and dormitories in a planned industrial park.',
+    },
+    commute: {
+      modes: ['e-bike', 'bus', 'walking'],
+      durationRange: '15–30 minutes',
+      description:
+        'Shift-dependent; the range is illustrative, not a measured commute.',
+      isIllustrative: true,
+    },
+  },
+  publicSupport: {
+    introduction:
+      'Illustrative public-support context for a factory household; local eligibility must be verified.',
+    items: [
+      {
+        category: 'Medical',
+        programName: 'Basic medical insurance (employee or resident schemes)',
+        status: 'potentially_applicable',
+        description:
+          'Coverage depends on employment status and local enrollment rules.',
+        eligibilityFactors: ['employment status', 'local enrollment rules', 'contribution record'],
+        localityScope: 'Local policy varies',
+        limitations: 'No claim that this household is enrolled.',
+      },
+      {
+        category: 'Pension',
+        programName: 'Basic pension schemes',
+        status: 'potentially_applicable',
+        description:
+          'Pension coverage depends on contributions and local rules.',
+        eligibilityFactors: ['contribution years', 'employment status'],
+        localityScope: 'Local policy varies',
+        limitations: 'No claim of actual pension receipt.',
+      },
+      {
+        category: 'Housing',
+        programName: 'Housing provident fund or employer housing',
+        status: 'potentially_applicable',
+        description:
+          'Some employers provide dormitories or housing support; access varies.',
+        eligibilityFactors: ['employer policy', 'contract type'],
+        localityScope: 'Employer and local policy vary',
+        limitations: 'Dormitory arrangements are illustrative.',
+      },
+      {
+        category: 'Education',
+        programName: 'Compulsory education and local school access',
+        status: 'potentially_applicable',
+        description:
+          'School access depends on residence and local enrollment rules.',
+        eligibilityFactors: ['residence documents', 'local enrollment rules'],
+        localityScope: 'Local policy varies',
+        limitations: 'No claim of a specific school placement.',
+      },
+    ],
+  },
   lifeProfile: {
     definition: 'A synthetic sample of households supported by industrial shift work in a Pearl River Delta industrial park.',
     inclusion: 'At least one household member works rotating industrial shifts and lives within commuting distance of the park.',
@@ -705,16 +798,26 @@ export const ARCHETYPE: Archetype = {
   },
   lifeStory: {
     sections: {
-      at_a_glance: 'A household where shift schedules shape meals, sleep, childcare, and the walk to work.',
-      where_home_is: 'Home is a rented room or dormitory within a short commute of the industrial park.',
-      work_and_survival: 'Work runs on rotating shifts; overtime is common when orders are strong.',
-      money_and_reality: 'Income moves with overtime, while rent, food, and family obligations stay fixed.',
-      a_day_in_their_life: 'A shift starts before dawn or ends after dark, with meals fitted around handover times.',
-      family_and_relationships: 'Grandparents and parents often share childcare across households and regions.',
-      mind_culture_free_time: 'Free time is scarce; rest, phone calls home, and nearby markets matter.',
-      hopes_choices_challenges: 'The hope is steadier hours and a more predictable family budget.',
-      unexpected_details: 'The same household may combine dormitory housing with a rented room for children.',
-      regional_variations: 'Coastal parks offer more overtime; inland areas often pay less and rely more on local networks.',
+      at_a_glance:
+        'A household organized around rotating factory shifts, shared care and housing near an industrial park. Work, sleep and family time move with the shift calendar.',
+      where_home_is:
+        'Home is a rented room or an employer dormitory within a short commute of the factory gate. Shops, a market and transport links sit nearby, while space is limited and often shared.',
+      work_and_survival:
+        'Work runs on rotating day and night shifts, with overtime when orders are strong. Handover times shape meals and sleep, and a missed shift can affect the whole household.',
+      money_and_reality:
+        'Monthly income moves with overtime, while rent, food, travel and family obligations stay fixed. Savings are limited, so an unexpected health or travel cost can reset the household budget.',
+      a_day_in_their_life:
+        'A shift starts before dawn or ends after dark. The day is fitted around handover, canteen meals, a short commute and phone calls home; rest is planned around the next shift.',
+      family_and_relationships:
+        'Grandparents and parents often share childcare across the park and the hometown. Decisions about who stays, who moves and who cares for children are Practical rather than dramatic.',
+      mind_culture_free_time:
+        'Free time is scarce. Rest, short videos, phone calls and nearby markets matter more than long trips or expensive leisure.',
+      hopes_choices_challenges:
+        'The hope is steadier hours, predictable pay and more time with children. The constraint is that overtime and shift schedules are set by the employer and order cycle.',
+      unexpected_details:
+        'The same household may combine dormitory housing with a rented room for children, or split its week between the park and the hometown.',
+      regional_variations:
+        'Coastal parks offer more overtime; inland areas often pay less and rely more on local networks and shorter commutes.',
     },
   },
   personas: [
@@ -750,11 +853,11 @@ export const ARCHETYPE: Archetype = {
     },
   ],
   lifeCards: [
-    { id: 'lc-1', title: 'Rotating shifts', body: 'Day and night shifts rotate on a fixed cycle, with handover times that shape the whole day.', contentType: 'research_finding', editorialLabel: 'supported_fact', evidenceId: 'ev-2' },
+    { id: 'lc-1', title: 'Rotating shifts', body: 'Day and night shifts rotate on a fixed cycle, with handover times that shape the whole day.', contentType: 'research_finding', editorialLabel: 'reasoned_synthesis', evidenceId: 'ev-2' },
     { id: 'lc-2', title: 'Housing near the park', body: 'Many workers live in dormitories or rented rooms within a short commute of the factory gate.', contentType: 'composite_scenario', editorialLabel: 'illustrative_detail', evidenceId: 'ev-3' },
-    { id: 'lc-3', title: 'Shared childcare', body: 'Grandparents and parents often split childcare across the hometown and the industrial park.', contentType: 'research_finding', editorialLabel: 'supported_fact', evidenceId: 'ev-4' },
+    { id: 'lc-3', title: 'Shared childcare', body: 'Grandparents and parents often split childcare across the hometown and the industrial park.', contentType: 'research_finding', editorialLabel: 'reasoned_synthesis', evidenceId: 'ev-4' },
     { id: 'lc-4', title: 'Pay bands vary by region', body: 'Coastal parks and inland areas can offer different wage bands for similar work.', contentType: 'research_finding', editorialLabel: 'reasoned_synthesis', evidenceId: 'ev-5' },
-    { id: 'lc-5', title: 'Dorm or rented room', body: 'The sample includes both employer dormitories and small rented rooms.', contentType: 'statistical_fact', editorialLabel: 'supported_fact', evidenceId: 'ev-6' },
+    { id: 'lc-5', title: 'Dorm or rented room', body: 'The sample includes both employer dormitories and small rented rooms.', contentType: 'statistical_fact', editorialLabel: 'illustrative_detail', evidenceId: 'ev-6' },
     { id: 'lc-6', title: 'Weekend market', body: 'A nearby market is a practical place to buy food, repair clothes, and meet neighbors.', contentType: 'composite_scenario', editorialLabel: 'illustrative_detail', evidenceId: 'ev-3' },
   ],
   evidence: EVIDENCE,

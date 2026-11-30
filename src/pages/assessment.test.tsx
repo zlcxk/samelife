@@ -33,6 +33,7 @@ describe('assessment UI', () => {
     await choose(user, 'west');
     await choose(user, '35_44');
     await enterNumber(user, 'household_size', '3');
+    await choose(user, 'couple_children');
     await choose(user, '50_75k');
     await choose(user, 'variable');
     await choose(user, 'employed_full_time');
@@ -40,7 +41,6 @@ describe('assessment UI', () => {
     await choose(user, 'rent');
     await choose(user, 'heavy');
     await choose(user, 'high_school');
-    await choose(user, 'mid_career');
 
     expect(screen.getByTestId('deeper-prompt')).toBeInTheDocument();
     await user.click(screen.getByTestId('decline-deeper'));
@@ -66,6 +66,7 @@ describe('assessment UI', () => {
     await choose(user, 'west');
     await choose(user, '35_44');
     await enterNumber(user, 'household_size', '3');
+    await choose(user, 'couple_children');
     await choose(user, '50_75k');
     await choose(user, 'variable');
     await choose(user, 'employed_full_time');
@@ -73,7 +74,6 @@ describe('assessment UI', () => {
     await choose(user, 'rent');
     await choose(user, 'heavy');
     await choose(user, 'high_school');
-    await choose(user, 'mid_career');
     await user.click(screen.getByTestId('decline-deeper'));
 
     await user.selectOptions(screen.getByTestId('review-household_income'), '');

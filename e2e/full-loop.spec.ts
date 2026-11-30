@@ -6,7 +6,7 @@ test('completes the privacy-safe core loop', async ({ page, context }) => {
   await page.goto('/');
 
   await expect(
-    page.getByRole('heading', { name: 'Your life, seen from another side.' }),
+    page.getByRole('heading', { name: 'SAME LIFE' }),
   ).toBeVisible();
   await expect(page.getByTestId('boundary-notice')).toContainText(
     /not a personal prediction/i,
@@ -16,8 +16,7 @@ test('completes the privacy-safe core loop', async ({ page, context }) => {
   await expect(page.getByTestId('primary-match')).toContainText(
     'Factory Shift Worker Household',
   );
-  await expect(page.getByTestId('confidence-mapping')).toContainText('high');
-  await expect(page.getByTestId('confidence-basis')).toContainText('Strong basis');
+  await expect(page.getByTestId('exploratory-match')).toContainText('Exploratory match');
   await expect(page.getByTestId('why-match')).toContainText(/comparable/i);
   await expect(page.getByTestId('role-preview')).toBeVisible();
   await expect(page.getByTestId('coverage')).toContainText('Complete');
@@ -101,7 +100,7 @@ test('keeps an exploratory result when core dimensions are skipped', async ({ pa
   await expect(page.getByTestId('review-coverage')).toContainText('Limited');
   await page.getByTestId('confirm-result').click();
   await expect(page.getByTestId('exploratory-notice')).toBeVisible();
-  await expect(page.getByTestId('confidence-mapping')).toContainText('low');
+  await expect(page.getByTestId('exploratory-match')).toContainText('Exploratory match');
 });
 
 test('supports the Deeper Profile branch', async ({ page }) => {

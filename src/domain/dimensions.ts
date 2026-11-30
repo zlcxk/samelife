@@ -4,7 +4,7 @@ export const DIMENSION_LABELS: Record<DimensionKey, string> = {
   income: 'Income and household economy',
   employment: 'Work and employment',
   education: 'Education and skills',
-  household: 'Household and care',
+  household: 'Household size',
   housing: 'Housing and living costs',
   geography: 'Geography and mobility',
   protection: 'Social protection',

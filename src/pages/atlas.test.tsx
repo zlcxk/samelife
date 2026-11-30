@@ -54,8 +54,11 @@ describe('Atlas and archetype pages', () => {
 
     expect(screen.getByTestId('archetype-page')).toHaveTextContent('County Service Worker');
     expect(screen.getByTestId('persona-persona-lina')).toHaveTextContent('Composite Persona');
-    expect(screen.getByTestId('life-card-svc-lc-1')).toHaveTextContent('Supported fact');
-    expect(screen.getByTestId('evidence-svc-ev-1')).toHaveTextContent('Supported fact');
+    expect(screen.getByTestId('life-card-svc-lc-1')).toHaveTextContent('Reasoned synthesis');
+    expect(screen.getByTestId('evidence-svc-ev-1')).toHaveTextContent('Illustrative detail');
+    expect(screen.getByTestId('geographic-context')).toHaveTextContent('Where They Live & Work');
+    expect(screen.getByTestId('public-support')).toHaveTextContent('Potentially applicable');
+    expect(screen.getByTestId('public-support-0')).toHaveTextContent('No claim');
     expect(screen.getByText(/last updated 2026-11-30/i)).toBeInTheDocument();
   });
 

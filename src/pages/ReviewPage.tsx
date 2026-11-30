@@ -10,6 +10,7 @@ const EDITABLE_IDS = [
   'us_region',
   'age_band',
   'household_size',
+  'household_structure',
   'earners',
   'household_income',
   'income_stability',

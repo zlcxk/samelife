@@ -28,6 +28,18 @@ describe('content model validation', () => {
     expect(() => assertValidArchetype(broken, SOURCES)).toThrow(/Invalid archetype/);
   });
 
+  it('validates geographic context and public support statuses', () => {
+    const broken = structuredClone(ARCHETYPE);
+    broken.geographicContext!.commute.durationRange = '10 minutes';
+    broken.geographicContext!.commute.isIllustrative = false;
+    broken.publicSupport!.items[0].status = 'potentially_applicable';
+    delete broken.publicSupport!.items[0].eligibilityFactors;
+    delete broken.publicSupport!.items[0].limitations;
+    const issues = validateArchetype(broken, SOURCES);
+    expect(issues.some((issue) => issue.path.includes('commute.durationRange'))).toBe(true);
+    expect(issues.some((issue) => issue.path.includes('publicSupport.items[0]'))).toBe(true);
+  });
+
   it('requires evidence for personas and life cards', () => {
     const broken = structuredClone(ARCHETYPE);
     broken.personas[0].evidenceIds = [];

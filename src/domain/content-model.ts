@@ -128,6 +128,52 @@ export function validateArchetype(
   if (!isNonEmpty(archetype.updatedAt)) {
     issues.push({ path: 'updatedAt', message: 'Archetype needs a last-edited date.' });
   }
+
+  if (archetype.geographicContext) {
+    const geo = archetype.geographicContext;
+    if (!isNonEmpty(geo.region.description)) {
+      issues.push({ path: 'geographicContext.region.description', message: 'Region description is required.' });
+    }
+    if (!isNonEmpty(geo.residence.areaType) || !isNonEmpty(geo.residence.description)) {
+      issues.push({ path: 'geographicContext.residence', message: 'Residence area and description are required.' });
+    }
+    if (!isNonEmpty(geo.workplace.areaType) || !isNonEmpty(geo.workplace.description)) {
+      issues.push({ path: 'geographicContext.workplace', message: 'Workplace area and description are required.' });
+    }
+    if (geo.commute.modes.length === 0 || !isNonEmpty(geo.commute.description)) {
+      issues.push({ path: 'geographicContext.commute', message: 'Commute modes and description are required.' });
+    }
+    if (geo.commute.durationRange && geo.commute.isIllustrative !== true) {
+      issues.push({
+        path: 'geographicContext.commute.durationRange',
+        message: 'Commute duration needs a source or an illustrative flag.',
+      });
+    }
+  }
+
+  if (archetype.publicSupport) {
+    const statuses = ['system_available', 'potentially_applicable', 'illustrative_scenario'];
+    archetype.publicSupport.items.forEach((item, index) => {
+      if (!isNonEmpty(item.category) || !isNonEmpty(item.programName) || !isNonEmpty(item.description)) {
+        issues.push({ path: `publicSupport.items[${index}]`, message: 'Public support item needs category, name and description.' });
+      }
+      if (!statuses.includes(item.status)) {
+        issues.push({ path: `publicSupport.items[${index}].status`, message: 'Invalid public support status.' });
+      }
+      if (item.status === 'potentially_applicable' && !item.eligibilityFactors?.length && !item.limitations) {
+        issues.push({
+          path: `publicSupport.items[${index}]`,
+          message: 'Potentially applicable support needs eligibility factors or limitations.',
+        });
+      }
+      if (item.status === 'illustrative_scenario' && !item.limitations) {
+        issues.push({
+          path: `publicSupport.items[${index}].limitations`,
+          message: 'Illustrative scenario needs a limitation note.',
+        });
+      }
+    });
+  }
   if (archetype.occupationTags.length === 0) {
     issues.push({ path: 'occupationTags', message: 'Archetype needs occupation tags.' });
   }

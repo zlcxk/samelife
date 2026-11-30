@@ -130,6 +130,7 @@ export function normalizeAnswers(
     incomePeriod,
     earners: numberAnswer(answers, 'earners'),
     householdSize: numberAnswer(answers, 'household_size'),
+    householdStructure: stringAnswer(answers, 'household_structure'),
     ageBand: stringAnswer(answers, 'age_band'),
     usRegion: stringAnswer(answers, 'us_region'),
     incomeStability,

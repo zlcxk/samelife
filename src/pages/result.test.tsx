@@ -21,6 +21,7 @@ async function completeToResult(user: ReturnType<typeof userEvent.setup>) {
   await choose(user, 'west');
   await choose(user, '35_44');
   await enterNumber(user, 'household_size', '3');
+  await choose(user, 'couple_children');
   await choose(user, '50_75k');
   await choose(user, 'variable');
   await choose(user, 'employed_full_time');
@@ -28,7 +29,6 @@ async function completeToResult(user: ReturnType<typeof userEvent.setup>) {
   await choose(user, 'rent');
   await choose(user, 'heavy');
   await choose(user, 'high_school');
-  await choose(user, 'mid_career');
   await user.click(screen.getByTestId('decline-deeper'));
   await user.click(screen.getByTestId('confirm-result'));
 }
@@ -44,8 +44,8 @@ describe('result page', () => {
 
     expect(screen.getByTestId('result')).toBeInTheDocument();
     expect(screen.getByTestId('primary-match')).toHaveTextContent('Factory Shift Worker Household');
-    expect(screen.getByTestId('confidence-mapping')).toHaveTextContent('high');
-    expect(screen.getByTestId('confidence-basis')).toHaveTextContent('Strong basis');
+    expect(screen.getByTestId('exploratory-match')).toHaveTextContent('Exploratory match');
+    expect(screen.queryByText(/strong basis|high confidence/i)).not.toBeInTheDocument();
     expect(screen.getByTestId('coverage')).toHaveTextContent('Complete');
     expect(screen.getByTestId('why-match')).toHaveTextContent(/comparable/i);
     expect(screen.getByTestId('material-differences')).toBeInTheDocument();

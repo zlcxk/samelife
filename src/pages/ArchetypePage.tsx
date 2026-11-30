@@ -7,7 +7,7 @@ import {
   EDITORIAL_LABEL_LABELS,
   LIFE_STORY_SECTIONS,
 } from '../domain/content-model';
-import type { CompositePersona, LifeProfile } from '../domain/types';
+import type { CompositePersona, LifeProfile, PublicSupportStatus } from '../domain/types';
 import { EmptyState } from '../ui/interaction';
 import { useDocumentMeta } from '../ui/meta';
 
@@ -27,6 +27,12 @@ const PROFILE_LABELS: { key: keyof LifeProfile; label: string }[] = [
   { key: 'mobility', label: 'Mobility' },
   { key: 'limitations', label: 'Data limitations' },
 ];
+
+const SUPPORT_STATUS_LABELS: Record<PublicSupportStatus, string> = {
+  system_available: 'System available',
+  potentially_applicable: 'Potentially applicable',
+  illustrative_scenario: 'Illustrative scenario',
+};
 
 const PERSONA_LABELS: { key: keyof CompositePersona; label: string }[] = [
   { key: 'background', label: 'Background' },
@@ -82,8 +88,82 @@ export default function ArchetypePage() {
       <p className="notice">{SYNTHETIC_NOTICE}</p>
       <p className="image-note">Last updated {archetype.updatedAt}.</p>
 
-      <section aria-labelledby="life-profile-title" data-testid="life-profile">
-        <h2 id="life-profile-title">Life Profile</h2>
+      {archetype.geographicContext ? (
+        <section className="geo-section" data-testid="geographic-context" aria-labelledby="geo-title">
+          <h2 id="geo-title">Where They Live & Work</h2>
+          <div className="geo-grid">
+            <div>
+              <h3>Home</h3>
+              <p>{archetype.geographicContext.region.description}</p>
+              <p>
+                {archetype.geographicContext.residence.areaType}
+                {archetype.geographicContext.residence.housingType
+                  ? ` · ${archetype.geographicContext.residence.housingType}`
+                  : ''}
+              </p>
+              <p>{archetype.geographicContext.residence.description}</p>
+            </div>
+            <div>
+              <h3>Work</h3>
+              <p>
+                {archetype.geographicContext.workplace.areaType}
+                {archetype.geographicContext.workplace.industryOrWorkplaceType
+                  ? ` · ${archetype.geographicContext.workplace.industryOrWorkplaceType}`
+                  : ''}
+              </p>
+              <p>{archetype.geographicContext.workplace.description}</p>
+            </div>
+            <div>
+              <h3>Commute</h3>
+              <p>
+                {archetype.geographicContext.commute.modes.join(', ')}
+                {archetype.geographicContext.commute.durationRange
+                  ? ` · ${archetype.geographicContext.commute.durationRange}`
+                  : ''}
+              </p>
+              <p>{archetype.geographicContext.commute.description}</p>
+              {archetype.geographicContext.commute.isIllustrative ? (
+                <p className="image-note">Illustrative commute range.</p>
+              ) : null}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
+      {archetype.publicSupport ? (
+        <section className="support-section" data-testid="public-support" aria-labelledby="support-title">
+          <h2 id="support-title">Public Support</h2>
+          {archetype.publicSupport.introduction ? (
+            <p>{archetype.publicSupport.introduction}</p>
+          ) : null}
+          <ul className="support-list">
+            {archetype.publicSupport.items.map((item, index) => (
+              <li key={`${item.programName}-${index}`} data-testid={`public-support-${index}`}>
+                <div className="support-head">
+                  <strong>{item.programName}</strong>
+                  <span className="support-status">{SUPPORT_STATUS_LABELS[item.status]}</span>
+                </div>
+                <p>{item.description}</p>
+                {item.eligibilityFactors?.length ? (
+                  <p>
+                    <strong>Eligibility factors:</strong> {item.eligibilityFactors.join(', ')}
+                  </p>
+                ) : null}
+                {item.localityScope ? (
+                  <p>
+                    <strong>Scope:</strong> {item.localityScope}
+                  </p>
+                ) : null}
+                {item.limitations ? <p className="image-note">{item.limitations}</p> : null}
+              </li>
+            ))}
+          </ul>
+          <p className="notice">This is not a benefits eligibility determination.</p>
+        </section>
+      ) : null}
+
+      <details className="profile-details" data-testid="life-profile">
+        <summary id="life-profile-title">Group profile and definitions</summary>
         <dl className="profile-list">
           {PROFILE_LABELS.map(({ key, label }) => (
             <div key={key}>
@@ -92,7 +172,7 @@ export default function ArchetypePage() {
             </div>
           ))}
         </dl>
-      </section>
+      </details>
 
       <section aria-labelledby="life-story-title" data-testid="life-story">
         <h2 id="life-story-title">Life Story</h2>
@@ -186,6 +266,10 @@ export default function ArchetypePage() {
 
       <details className="evidence-register" aria-labelledby="evidence-title">
         <summary id="evidence-title">Evidence register</summary>
+        <p className="notice">
+          Current prototype source records are synthetic fixtures; no Supported Fact claims are
+          published.
+        </p>
         <ul>
           {archetype.evidence.map((evidence) => {
             const source = sourceById.get(evidence.sourceId);

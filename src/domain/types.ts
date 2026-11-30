@@ -84,6 +84,7 @@ export interface NormalizedProfile {
   incomePeriod: 'annual' | 'monthly' | 'unknown';
   earners: number | null;
   householdSize: number | null;
+  householdStructure: string | null;
   ageBand: string | null;
   usRegion: string | null;
   incomeStability: 'stable' | 'variable' | 'uncertain' | 'unknown';
@@ -287,6 +288,58 @@ export interface SourceRecord {
   synthetic: true;
 }
 
+export interface GeographicContext {
+  region: {
+    province?: string;
+    city?: string;
+    countyOrDistrict?: string;
+    administrativeLevel?: string;
+    description: string;
+  };
+  residence: {
+    areaType: string;
+    housingType?: string;
+    description: string;
+  };
+  workplace: {
+    areaType: string;
+    industryOrWorkplaceType?: string;
+    description: string;
+  };
+  commute: {
+    modes: string[];
+    durationRange?: string;
+    description: string;
+    isIllustrative?: boolean;
+  };
+  hukou?: {
+    type?: string;
+    location?: string;
+    relevance?: string;
+  };
+}
+
+export type PublicSupportStatus =
+  | 'system_available'
+  | 'potentially_applicable'
+  | 'illustrative_scenario';
+
+export interface PublicSupportItem {
+  category: string;
+  programName: string;
+  status: PublicSupportStatus;
+  description: string;
+  eligibilityFactors?: string[];
+  localityScope?: string;
+  limitations?: string;
+  evidenceIds?: string[];
+}
+
+export interface PublicSupport {
+  introduction?: string;
+  items: PublicSupportItem[];
+}
+
 export interface Archetype {
   id: string;
   nameEn: string;
@@ -302,6 +355,8 @@ export interface Archetype {
   updatedAt: string;
   lifeProfile: LifeProfile;
   lifeStory: LifeStory;
+  geographicContext?: GeographicContext;
+  publicSupport?: PublicSupport;
   personas: CompositePersona[];
   lifeCards: LifeCard[];
   evidence: EvidenceItem[];

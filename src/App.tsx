@@ -62,7 +62,6 @@ function AppShell() {
           </a>
           <nav className="site-nav" aria-label="Primary">
             <a href="#/atlas">Explore lives</a>
-            <a href="#/model-card">How it works</a>
             <button type="button" className="nav-cta" onClick={startAssessment}>
               Find my match <span aria-hidden="true">↗</span>
             </button>

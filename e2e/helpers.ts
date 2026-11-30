@@ -15,6 +15,7 @@ export async function completeQuickProfile(page: Page) {
   await choose(page, 'west');
   await choose(page, '35_44');
   await enterNumber(page, 'household_size', '3');
+  await choose(page, 'couple_children');
   await choose(page, '50_75k');
   await choose(page, 'variable');
   await choose(page, 'employed_full_time');
@@ -22,7 +23,6 @@ export async function completeQuickProfile(page: Page) {
   await choose(page, 'rent');
   await choose(page, 'heavy');
   await choose(page, 'high_school');
-  await choose(page, 'mid_career');
 }
 
 export async function completeToResult(page: Page) {
