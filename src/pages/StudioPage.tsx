@@ -6,11 +6,28 @@ import { useDocumentMeta } from '../ui/meta';
 export default function StudioPage() {
   const [tasks, setTasks] = useState(() => studio.getReviewTasks());
   const [message, setMessage] = useState<string | null>(null);
+  const [exportMessage, setExportMessage] = useState<string | null>(null);
   const records = studio.getRecords();
   const sources = studio.getSources();
   const costs = studio.getCosts();
   const funnel = analytics.funnel();
   const quality = analytics.qualityReport();
+  const sessionId = analytics.getSessionId();
+  const eventCount = analytics.getEvents().length;
+
+  const downloadResearch = () => {
+    const data = analytics.exportResearchData();
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = 'same-life-research-session.json';
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    URL.revokeObjectURL(url);
+    setExportMessage(`Exported ${data.eventCount} anonymized events.`);
+  };
 
   useDocumentMeta({
     title: 'Content studio — SAME LIFE',
@@ -117,6 +134,22 @@ export default function StudioPage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section aria-labelledby="research-export-title" data-testid="research-export">
+        <h2 id="research-export-title">Research session export</h2>
+        <p>
+          Anonymous session ID: <code data-testid="research-session-id">{sessionId}</code> ·{' '}
+          {eventCount} recorded events
+        </p>
+        <p>
+          The export contains event names, question IDs, timings, skip counts, Deeper choice and
+          share channel. It excludes answer values and personal identifiers.
+        </p>
+        <Button onClick={downloadResearch} data-testid="download-research">
+          Download anonymized session JSON
+        </Button>
+        {exportMessage ? <p role="status">{exportMessage}</p> : null}
       </section>
 
       <section aria-labelledby="quality-title" data-testid="studio-quality">

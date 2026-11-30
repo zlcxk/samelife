@@ -16,6 +16,8 @@ describe('content studio page', () => {
     expect(screen.getByTestId('studio-records')).toHaveTextContent('Published');
     expect(screen.getByTestId('studio-funnel')).toHaveTextContent('Referral visit');
     expect(screen.getByTestId('studio-quality')).toHaveTextContent('Result misunderstanding rate');
+    expect(screen.getByTestId('research-export')).toHaveTextContent('Research session export');
+    expect(screen.getByTestId('download-research')).toBeInTheDocument();
   });
 
   it('queues review tasks after a source update check', async () => {
