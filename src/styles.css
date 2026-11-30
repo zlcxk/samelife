@@ -816,7 +816,6 @@ main {
   margin: 0;
   padding: 0 24px;
   background: rgba(255, 255, 255, 0.92);
-  border-bottom: 1px solid rgba(228, 232, 236, 0.92);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
@@ -1099,12 +1098,6 @@ main {
   font-size: 20px;
   letter-spacing: -0.04em;
   line-height: 1.15;
-}
-
-.sample-data-note {
-  margin: 0 0 10px;
-  color: #7a858d;
-  font-size: 11px;
 }
 
 .hero-feature-card .text-link {
