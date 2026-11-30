@@ -1,0 +1,42 @@
+
+> same-life@0.1.0 test
+> vitest run
+
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90md:/CODE/samelife[39m
+
+ [32m✓[39m src/data/synthetic.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/domain/assessment.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 5[2mms[22m[39m
+ [32m✓[39m src/domain/analytics.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m src/domain/content-studio.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m src/domain/content-model.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m src/domain/postcard.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 14[2mms[22m[39m
+ [32m✓[39m src/domain/mapping.test.ts [2m([22m[2m7 tests[22m[2m)[22m[32m 13[2mms[22m[39m
+ [32m✓[39m src/ui/interaction.test.tsx [2m([22m[2m5 tests[22m[2m)[22m[33m 330[2mms[22m[39m
+ [32m✓[39m src/App.test.tsx [2m([22m[2m1 test[22m[2m)[22m[33m 348[2mms[22m[39m
+   [33m[2m✓[22m[39m App shell[2m > [22mrenders the product name [33m 342[2mms[22m[39m
+ [32m✓[39m src/pages/studio.test.tsx [2m([22m[2m2 tests[22m[2m)[22m[33m 542[2mms[22m[39m
+   [33m[2m✓[22m[39m content studio page[2m > [22mqueues review tasks after a source update check [33m 344[2mms[22m[39m
+ [32m✓[39m src/domain/privacy.test.ts [2m([22m[2m5 tests[22m[2m)[22m[32m 7[2mms[22m[39m
+ [32m✓[39m src/pages/landing.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 697[2mms[22m[39m
+   [33m[2m✓[22m[39m landing page[2m > [22mshows value, sample, boundary, privacy and one primary action [33m 370[2mms[22m[39m
+ [32m✓[39m src/pages/atlas.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 731[2mms[22m[39m
+   [33m[2m✓[22m[39m Atlas and archetype pages[2m > [22mfilters by domain and can clear filters [33m 449[2mms[22m[39m
+ [32m✓[39m src/pages/assessment.test.tsx [2m([22m[2m3 tests[22m[2m)[22m[33m 3369[2mms[22m[39m
+   [33m[2m✓[22m[39m assessment UI[2m > [22mmoves through Quick Profile and reaches review [33m 1776[2mms[22m[39m
+   [33m[2m✓[22m[39m assessment UI[2m > [22mrecomputes coverage when an answer is edited in review [33m 1538[2mms[22m[39m
+ [32m✓[39m src/pages/result.test.tsx [2m([22m[2m4 tests[22m[2m)[22m[33m 5095[2mms[22m[39m
+   [33m[2m✓[22m[39m result page[2m > [22mshows the primary match with separated confidence fields [33m 1904[2mms[22m[39m
+   [33m[2m✓[22m[39m result page[2m > [22mqueues lightweight feedback [33m 1558[2mms[22m[39m
+   [33m[2m✓[22m[39m result page[2m > [22mrequires consent before saving and supports deletion [33m 1548[2mms[22m[39m
+ [32m✓[39m src/pages/postcard.test.tsx [2m([22m[2m6 tests[22m[2m)[22m[33m 6987[2mms[22m[39m
+   [33m[2m✓[22m[39m postcard page[2m > [22mshows a preview with sensitive fields hidden by default [33m 2023[2mms[22m[39m
+   [33m[2m✓[22m[39m postcard page[2m > [22mcopies a share link without raw answers [33m 1569[2mms[22m[39m
+   [33m[2m✓[22m[39m postcard page[2m > [22mconfirms before a public share action [33m 1743[2mms[22m[39m
+   [33m[2m✓[22m[39m postcard page[2m > [22mdownloads the card [33m 1608[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m16 passed[39m[22m[90m (16)[39m
+[2m      Tests [22m [1m[32m70 passed[39m[22m[90m (70)[39m
+[2m   Start at [22m 13:50:22
+[2m   Duration [22m 11.42s[2m (transform 2.10s, setup 4.38s, collect 16.08s, tests 18.18s, environment 20.27s, prepare 2.72s)[22m
+

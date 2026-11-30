@@ -5,7 +5,7 @@
 
 ## 状态
 
-进行中
+部分完成
 
 ## 意图
 
@@ -25,11 +25,11 @@
 
 ## 交付项
 
-- [ ] WP-0：最新 UI 的 typecheck、lint、单测、构建、E2E、A11y 和 Spec Lint 全部通过，并关联实际 commit SHA
-- [ ] WP-0：桌面 1440×900、平板 1024×768、移动 390×844 的首页与 Atlas 截图和溢出检查
-- [ ] WP-0：公开页面无 Studio 导航入口；首页保留原型/合成数据说明和单一主 CTA
-- [ ] WP-0：README、landing/atlas/analytics 规约与最新 UI 文案同步
-- [ ] WP-1–WP-6：用户研究协议、数据许可矩阵、变量 Crosswalk、角色样板清单、分享实验矩阵、成本/合规风险清单和决策模板
+- [x] WP-0：最新 UI 的 typecheck、lint、单测、构建、E2E、A11y 和 Spec Lint 全部通过，并关联实际 commit SHA
+- [x] WP-0：桌面 1440×900、平板 1024×768、移动 390×844 的首页与 Atlas 截图和溢出检查
+- [x] WP-0：公开页面无 Studio 导航入口；首页保留原型/合成数据说明和单一主 CTA
+- [x] WP-0：README、landing/atlas/analytics 规约与最新 UI 文案同步
+- [x] WP-1–WP-6：用户研究协议、数据许可矩阵、变量 Crosswalk、角色样板清单、分享实验矩阵、成本/合规风险清单和决策模板
 - [ ] WP-1：真实用户研究与概念测试证据（待执行）
 - [ ] WP-2：真实 Quick / Deeper 负担测试证据（待执行）
 - [ ] WP-3：真实数据许可、Crosswalk、联合分布与映射 Spike（待执行）
@@ -52,6 +52,7 @@
 每个任务应包含相关测试或检查，并在提交前通过。
 任务 3–4 的测试必须实际执行；未执行或失败时保持未完成。
 任务 5 只建立模板，不得填入未经执行的研究数据、许可结论或角色内容。
+任务 1–6 已完成；任务 5 只交付模板，不代表 WP-1–WP-6 已执行。
 
 ## 验证
 
@@ -82,3 +83,15 @@
 - 研究数据、受限数据、原始答案和可识别个人信息不得进入公开仓库、截图、测试 fixture 或公开日志。
 - 所有测试记录关联实际 commit SHA；不得沿用旧日志。
 - 业务逻辑不明或需要改变对外行为时，先确认再修订规约。
+
+## 执行结果
+
+- 工程验收执行于 `154591e376682fb341c0c0c670150d7f1e41fad6`。
+- `npm run typecheck`、`npm run lint`、`npm run test`、`npm run build`、`npm run test:e2e`、`npm run test:a11y`、`npm run test:responsive` 和 `npx @sublang/spex lint` 均退出 0。
+- Vitest：16 个测试文件、70 个测试通过。
+- Playwright：13 个端到端测试通过；其中 7 个响应式测试覆盖 1440、1024、390 像素视口。
+- 可访问性：3 个 axe 测试通过，0 个 WCAG A/AA 违规。
+- WP-0 截图与检查记录见 `evidence/IR-002/ui-acceptance.md` 和 `evidence/IR-002/screenshots/`。
+- WP-1–WP-6 的真实用户研究、数据许可、Crosswalk、映射 Spike、角色内容、分享行为和成本/合规审查尚未执行；模板见 `validation/phase-0-5/`。
+- WP-7 Go / Revise / Stop 尚未决定。
+- 原型仍只使用合成 fixtures；不得据此宣称真实的中美社会位置匹配。

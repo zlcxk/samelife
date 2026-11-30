@@ -1,0 +1,16 @@
+
+> same-life@0.1.0 test:responsive
+> playwright test e2e/responsive.spec.ts
+
+
+Running 7 tests using 7 workers
+
+  ok 1 [chromium] › e2e\responsive.spec.ts:30:5 › tablet › home and Atlas fit at 1024px (1.5s)
+  ok 2 [chromium] › e2e\responsive.spec.ts:30:5 › mobile › home and Atlas fit at 390px (1.6s)
+  ok 3 [chromium] › e2e\responsive.spec.ts:55:1 › mobile assessment and role detail fit (1.7s)
+  ok 4 [chromium] › e2e\responsive.spec.ts:80:1 › Atlas search and filters remain usable (1.6s)
+  ok 7 [chromium] › e2e\responsive.spec.ts:92:1 › public pages expose alt text for images (1.7s)
+  ok 6 [chromium] › e2e\responsive.spec.ts:30:5 › desktop › home and Atlas fit at 1440px (2.1s)
+  ok 5 [chromium] › e2e\responsive.spec.ts:68:1 › desktop result and postcard fit (7.4s)
+
+  7 passed (11.5s)

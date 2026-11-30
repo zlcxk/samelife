@@ -1,10 +1,12 @@
-# SAME LIFE — Phase 0.5 vertical slice
+# SAME LIFE — Phase 0.5 validation prototype
 
-A runnable, privacy-safe prototype of the SAME LIFE loop:
+A runnable, privacy-safe research prototype of the SAME LIFE journey:
 
 **landing → Quick/Deeper profile → fixture-backed mapping → result → Atlas profile → postcard → shared card**
 
 > **Synthetic data only.** This prototype uses illustrative fixtures. It does not contain real US or China microdata, does not validate a real cross-country mapping, and does not predict what would happen to a person who moves to China. Results are population-level illustrations, not personal predictions.
+
+This repository is in the **Phase 0.5 validation** stage defined by [`SAME_LIFE_Phase_0.5_Validation_PRD_v0.1.md`](SAME_LIFE_Phase_0.5_Validation_PRD_v0.1.md). It is not a Phase 1 MVP and does not claim a real mapping.
 
 ## Quick start
 
@@ -26,33 +28,37 @@ npm run build
 npx playwright install chromium   # once
 npm run test:e2e
 npm run test:a11y
+npm run test:responsive
 npx @sublang/spex lint
 ```
 
-Evidence from the latest run is in [`evidence/IR-001/`](evidence/IR-001/):
+Current WP-0 evidence is in [`evidence/IR-002/`](evidence/IR-002/):
 
 - `unit.log` — Vitest results
 - `e2e.log` — Playwright end-to-end results
 - `a11y.log` — axe WCAG A/AA results
+- `responsive.log` and `screenshots/` — desktop, tablet and mobile checks
 - `typecheck.log`, `lint.log`, `build.log`, `spec-lint.log`
-- `verification-matrix.md` — spec verification entry to test mapping
-- `url-privacy-check.txt` — share-link privacy evidence
-- `synthetic-data-labels.md` — where the prototype labels synthetic data
-- `commit-hashes.txt` — commits produced for IR-001
+- `verification-matrix.md` — WP-0 checks and pending work-package status
+- `commit-sha.txt` — the commit used for the evidence run
+
+Historical IR-001 evidence remains in [`evidence/IR-001/`](evidence/IR-001/).
+Do not use the older logs as proof for the latest UI.
 
 ## What is implemented
 
 | Area | Behavior |
 | --- | --- |
-| Landing | Value proposition, illustrative sample, boundary notice, privacy entry, one primary CTA |
+| Home | Mobbin-inspired discovery layout, illustrative example, prototype/synthetic notice, privacy entry, one primary CTA |
+| Atlas | Published-only discovery directory, keyword search, domain/region/life-stage filters, no social ranking |
 | Assessment | 12-question Quick Profile, optional Deeper branch, Skip/Prefer not to say, progress, profile review |
 | Mapping | Normalization, origin percentiles, weighted fixture matching, four separate confidence fields, stop rules, model card, versioned results |
 | Result | Primary match, similar/different/not-comparable dimensions, feedback, save/delete controls |
-| Atlas | Published-only directory, domain/region/life-stage filters, archetype page with Life Profile, Life Story, personas, life cards, evidence and media credits |
+| Role detail | Life Profile, Life Story, personas, life cards, evidence and media credits |
 | Postcard | Template, field toggles, preview, SVG download, link copy, confirmation before public sharing |
 | Shared card | Public route with only approved card fields; no raw answers or editing controls |
-| Content studio | Source registry, evidence, state machine, versioning, dependency checks, feedback queue, cost records |
-| Analytics | Funnel events, referral attribution, meaningful-read signals, quality report |
+| Content studio | Source registry, evidence, state machine, versioning, dependency checks, feedback queue, cost records; not in public navigation |
+| Analytics | Funnel events, referral attribution, meaningful-read signals, quality report, prototype environment label |
 | Privacy | Session-only answers by default, separate save consent, deletion, share-link hygiene |
 
 ## Project layout
@@ -64,15 +70,33 @@ src/
   domain/     assessment, mapping, content, privacy, postcard, analytics logic
   pages/      landing, assessment, review, result, atlas, archetype, postcard, model card, studio
   ui/         interaction primitives and document metadata
-e2e/          Playwright end-to-end and axe accessibility tests
+e2e/          Playwright end-to-end, responsive and axe accessibility tests
 specs/        source-of-truth decisions, intent and spec packages
-evidence/     verification logs and matrices for IR-001
+validation/   Phase 0.5 research, data-rights, content, share and compliance templates
+evidence/     verification logs and matrices
 ```
+
+## Phase 0.5 status
+
+| Work package | Status |
+| --- | --- |
+| WP-0 UI acceptance and regression | Complete for the recorded commit |
+| WP-1 User value and concept research | Pending; protocol template only |
+| WP-2 Quick / Deeper usability | Pending; protocol template only |
+| WP-3 Data rights and mapping Spike | Pending; register and crosswalk templates only |
+| WP-4 Archetype content sample | Pending; checklist only |
+| WP-5 Postcard sharing test | Pending; experiment template only |
+| WP-6 Cost, privacy and compliance | Pending; register templates only |
+| WP-7 Go / Revise / Stop | Not decided |
+
+See [`validation/phase-0-5/`](validation/phase-0-5/) for the work-package status and templates.
 
 ## Scope and limits
 
-In scope: the Phase 0.5 vertical slice with synthetic fixtures and in-browser state.
+In scope: the Phase 0.5 research prototype with synthetic fixtures, in-browser state, WP-0 acceptance evidence and validation templates.
 
-Not in scope: real data licensing, real archetype content production, production deployment, legal review, Privacy Impact Assessment, multi-country support, accounts, communities, friend comparison, and a full multi-user CMS.
+Not in scope: real data licensing, real archetype content production, real mapping validation, production deployment, legal review, Privacy Impact Assessment, multi-country support, accounts, communities, friend comparison, and a full multi-user CMS.
 
-Behavior is defined by the spec packages in [`specs/packages/`](specs/packages/); the implementation plan and actual results are in [`IR-001`](specs/intents/001-phase-0-5-vertical-slice.md).
+The home and Atlas currently use remote Unsplash images as **prototype-only illustrative placeholders**. Their authors and production-use rights are not verified; see [`media-rights-register.md`](validation/phase-0-5/media-rights-register.md). Do not treat them as production media.
+
+Behavior is defined by the spec packages in [`specs/packages/`](specs/packages/). The validation scope is recorded in [DR-009](specs/decisions/009-phase-0-5-validation-scope.md), and the current execution status is in [IR-002](specs/intents/002-phase-0-5-validation.md).
