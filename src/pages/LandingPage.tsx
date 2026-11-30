@@ -74,12 +74,11 @@ export default function LandingPage() {
             />
           </div>
           <aside className="hero-feature-card" data-testid="sample-card" aria-labelledby="sample-title">
-            <div className="hero-feature-card__top">A SAMPLE LIFE</div>
             <h2 id="sample-title">{ARCHETYPE.nameEn}</h2>
             <p className="hero-feature-card__summary">
               A household shaped by rotating factory shifts, shared care and a home near work.
             </p>
-            <p className="notice notice--compact">Illustrative sample — not real population data.</p>
+            <p className="notice notice--compact">Illustrative example, not real population data.</p>
             <a className="text-link" href={`#/atlas/${ARCHETYPE.id}`}>
               View example <span aria-hidden="true">↗</span>
             </a>
@@ -89,7 +88,7 @@ export default function LandingPage() {
 
       <section className="landing-trust" aria-label="What matters">
         <div><strong>More than income</strong></div>
-        <div><strong>Grounded in evidence</strong></div>
+        <div><strong>Beyond job titles</strong></div>
         <div><strong>Private by default</strong></div>
       </section>
 
