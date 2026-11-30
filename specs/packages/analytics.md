@@ -51,6 +51,10 @@
 
 当反馈需要内容修正，分析应将反馈转入内容工作室的研究或编辑复核队列 [[content-studio-9](content-studio.md#content-studio-9)]。
 
+### analytics-12
+
+当原型记录分析事件，分析应将事件标记为 prototype，并与真实线上用户事件分开。
+
 ## 验证
 
 ### analytics-8
@@ -68,3 +72,7 @@
 ### analytics-11
 
 给定分析工具和 AI 供应商配置，且用户提交需要内容修正的反馈，当验证检查外发请求和反馈去向，分析验证应断言广告平台不接收测评答案，供应商条款已审核，且反馈进入内容工作室的研究或编辑复核队列 [[analytics-6](#analytics-6)] [[analytics-7](#analytics-7)]。
+
+### analytics-13
+
+给定原型记录漏斗事件，当验证检查事件载荷，分析验证应断言每个事件带有 prototype 环境标记，且不包含原始答案 [[analytics-1](#analytics-1)] [[analytics-12](#analytics-12)]。
