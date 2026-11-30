@@ -13,7 +13,7 @@ describe('Atlas and archetype pages', () => {
 
     expect(screen.getByTestId('atlas')).toBeInTheDocument();
     expect(screen.getByTestId('atlas-card-archetype-factory')).toBeInTheDocument();
-    expect(screen.getByText(/not a ranking of social positions/i)).toBeInTheDocument();
+    expect(screen.getByText(/not ranked by social status/i)).toBeInTheDocument();
     expect(screen.getByTestId('domain-Rural & Agricultural Life')).toBeInTheDocument();
   });
 

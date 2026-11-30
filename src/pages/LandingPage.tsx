@@ -64,6 +64,7 @@ export default function LandingPage() {
             />
           </div>
           <aside className="hero-feature-card" data-testid="sample-card" aria-labelledby="sample-title">
+            <p className="eyebrow">Illustrative example</p>
             <h2 id="sample-title">{ARCHETYPE.nameEn}</h2>
             <a className="text-link" href={`#/atlas/${ARCHETYPE.id}`}>
               View example <span aria-hidden="true">↗</span>
@@ -109,7 +110,9 @@ export default function LandingPage() {
           <h2 id="cta-title">See your place in a different context.</h2>
         </div>
         <div className="landing-cta__actions">
-          <Button onClick={startAssessment}>Find my China life <span aria-hidden="true">↗</span></Button>
+          <Button variant="secondary" onClick={startAssessment}>
+            Find my China life <span aria-hidden="true">↗</span>
+          </Button>
           <a href="#/atlas" className="section-link">Explore all lives →</a>
         </div>
       </section>
@@ -117,7 +120,10 @@ export default function LandingPage() {
       <section className="privacy-panel landing-privacy" aria-labelledby="privacy-title">
         <div>
           <h2 id="privacy-title">Private by default.</h2>
-          <p data-testid="privacy-notice">No account needed. Your answers stay in this session by default.</p>
+          <p data-testid="privacy-notice">No account is required. Your answers stay in this session by default.</p>
+          <p className="prototype-note" data-testid="boundary-notice">
+            Prototype with illustrative data — a population-level comparison, not a personal prediction.
+          </p>
         </div>
         <a className="text-link" href="#/model-card" data-testid="method-link">Privacy & methodology <span aria-hidden="true">↗</span></a>
       </section>

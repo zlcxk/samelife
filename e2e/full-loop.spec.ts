@@ -5,8 +5,12 @@ test('completes the privacy-safe core loop', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.goto('/');
 
-  await expect(page.getByRole('heading', { name: 'SAME LIFE' })).toBeVisible();
-  await expect(page.getByTestId('boundary-notice')).toHaveCount(0);
+  await expect(
+    page.getByRole('heading', { name: 'Your life, seen from another side.' }),
+  ).toBeVisible();
+  await expect(page.getByTestId('boundary-notice')).toContainText(
+    /not a personal prediction/i,
+  );
 
   await completeToResult(page);
   await expect(page.getByTestId('primary-match')).toContainText(
@@ -62,7 +66,7 @@ test('completes the privacy-safe core loop', async ({ page, context }) => {
 
   await page.goto('/#/atlas');
   await expect(page.getByTestId('atlas-card-archetype-factory')).toBeVisible();
-  await page.getByRole('link', { name: 'Read the profile' }).first().click();
+  await page.getByRole('link', { name: 'Explore this life' }).first().click();
   await expect(page.getByTestId('archetype-page')).toBeVisible();
   await expect(page.getByTestId('life-profile')).toContainText('Definition');
   await expect(page.getByTestId('life-card-lc-1')).toContainText('Research finding');
