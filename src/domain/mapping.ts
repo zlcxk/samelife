@@ -3,6 +3,7 @@ import type { ReferenceRow } from '../data/synthetic';
 import type {
   CandidateGroup,
   CandidateMatch,
+  ConfidenceBasis,
   DimensionKey,
   MappingResult,
   ModelCard,
@@ -11,6 +12,7 @@ import type {
   ProfileCoverage,
 } from './types';
 import { ASSESSMENT_VERSION, DATA_SNAPSHOT_VERSION, MAPPING_MODEL_VERSION } from './types';
+import { DIMENSION_LABELS, dimensionList } from './dimensions';
 
 const EDUCATION_ORDER: Record<string, number> = {
   below_high_school: 0,
@@ -252,6 +254,45 @@ export function mapProfile(
         ? 'high'
         : 'medium';
 
+  const materialDimensions = [
+    ...new Set([...primaryDistance.differentDimensions, ...profile.missingDimensions]),
+  ];
+  const institutionalNonComparable = nonComparableDimensions.filter(
+    (dimension) => !profile.missingDimensions.includes(dimension),
+  );
+  const confidenceBasis: ConfidenceBasis =
+    coverage === 'Limited' ||
+    primary.candidate.dataQuality === 'low' ||
+    closeCandidates ||
+    primary.distance > 0.5
+      ? 'Exploratory'
+      : coverage === 'Complete' &&
+          primary.distance <= 0.25 &&
+          primary.candidate.contentConfidence !== 'low'
+        ? 'Strong basis'
+        : 'Moderate basis';
+
+  const comparablePart =
+    primaryDistance.similarDimensions.length > 0
+      ? `Closest fixture match because ${dimensionList(primaryDistance.similarDimensions).toLowerCase()} are comparable.`
+      : 'Closest fixture match, but no dimension is strongly comparable.';
+  const materialPart =
+    materialDimensions.length > 0
+      ? ` Key differences or missing information: ${dimensionList(materialDimensions).toLowerCase()}.`
+      : ' No major material differences were detected in the compared dimensions.';
+  const nonComparablePart =
+    institutionalNonComparable.length > 0
+      ? ` Not directly comparable: ${dimensionList(institutionalNonComparable).toLowerCase()}.`
+      : '';
+  const whyMatch = `${comparablePart}${materialPart}${nonComparablePart}`;
+
+  const materialDifferences = materialDimensions.map((dimension) => ({
+    dimension,
+    note: profile.missingDimensions.includes(dimension)
+      ? 'Not provided; reduces precision.'
+      : `Material difference in ${DIMENSION_LABELS[dimension]}.`,
+  }));
+
   return {
     primaryMatch: primary,
     alternativeMatch: meaningfulAlternative ? second : null,
@@ -260,6 +301,9 @@ export function mapProfile(
     nonComparableDimensions,
     profileCoverage: coverage,
     mappingConfidence,
+    confidenceBasis,
+    whyMatch,
+    materialDifferences,
     dataQuality: primary.candidate.dataQuality,
     dataFreshness: `Reference year ${primary.candidate.referenceYear}; last verified ${primary.candidate.lastVerified}.`,
     contentConfidence: primary.candidate.contentConfidence,

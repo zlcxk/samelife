@@ -33,6 +33,15 @@ export const INCOME_RANGES: Record<string, [number, number]> = {
   over_150k: [150_000, 250_000],
 };
 
+export const AGE_BANDS: Record<string, [number, number]> = {
+  '18_24': [18, 24],
+  '25_34': [25, 34],
+  '35_44': [35, 44],
+  '45_54': [45, 54],
+  '55_64': [55, 64],
+  '65_plus': [65, 80],
+};
+
 const incomeOptions = [
   { value: 'under_25k', label: 'Under $25,000' },
   { value: '25_50k', label: '$25,000–$49,999' },
@@ -103,6 +112,36 @@ const quickQuestions: AssessmentQuestion[] = [
     ],
   },
   {
+    id: 'us_region',
+    dimension: 'geography',
+    prompt: 'Which broad US region do you live in?',
+    type: 'single',
+    core: true,
+    skipAllowed: true,
+    options: [
+      { value: 'northeast', label: 'Northeast' },
+      { value: 'midwest', label: 'Midwest' },
+      { value: 'south', label: 'South' },
+      { value: 'west', label: 'West' },
+    ],
+  },
+  {
+    id: 'age_band',
+    dimension: 'lifeCircumstances',
+    prompt: 'Which age band are you in?',
+    type: 'single',
+    core: true,
+    skipAllowed: true,
+    options: [
+      { value: '18_24', label: '18–24' },
+      { value: '25_34', label: '25–34' },
+      { value: '35_44', label: '35–44' },
+      { value: '45_54', label: '45–54' },
+      { value: '55_64', label: '55–64' },
+      { value: '65_plus', label: '65 or older' },
+    ],
+  },
+  {
     id: 'household_size',
     dimension: 'household',
     prompt: 'How many people live in your household?',
@@ -111,16 +150,6 @@ const quickQuestions: AssessmentQuestion[] = [
     skipAllowed: true,
     min: 1,
     max: 12,
-  },
-  {
-    id: 'earners',
-    dimension: 'household',
-    prompt: 'How many people in your household earn income?',
-    type: 'number',
-    core: true,
-    skipAllowed: true,
-    min: 0,
-    max: 8,
   },
   {
     id: 'household_income',
@@ -211,22 +240,7 @@ const quickQuestions: AssessmentQuestion[] = [
       { value: 'between_jobs', label: 'Between jobs' },
     ],
   },
-  {
-    id: 'protection',
-    dimension: 'protection',
-    prompt: 'What kind of health and retirement coverage do you have?',
-    type: 'single',
-    core: true,
-    skipAllowed: true,
-    options: [
-      { value: 'employer_full', label: 'Employer coverage' },
-      { value: 'employer_partial', label: 'Partial employer coverage' },
-      { value: 'public_only', label: 'Public coverage only' },
-      { value: 'none', label: 'No coverage' },
-      { value: 'unknown', label: 'Not sure' },
-    ],
-  },
-];
+  ];
 
 const deeperQuestions: AssessmentQuestion[] = [
   {
@@ -331,6 +345,33 @@ const deeperQuestions: AssessmentQuestion[] = [
       { value: 'frugal', label: 'Frugal' },
       { value: 'moderate', label: 'Moderate' },
       { value: 'comfortable', label: 'Comfortable' },
+    ],
+  },
+  {
+    id: 'earners',
+    dimension: 'household',
+    prompt: 'How many people in your household earn income?',
+    type: 'number',
+    core: false,
+    skipAllowed: true,
+    deeper: true,
+    min: 0,
+    max: 8,
+  },
+  {
+    id: 'protection',
+    dimension: 'protection',
+    prompt: 'What kind of health and retirement coverage do you have?',
+    type: 'single',
+    core: false,
+    skipAllowed: true,
+    deeper: true,
+    options: [
+      { value: 'employer_full', label: 'Employer coverage' },
+      { value: 'employer_partial', label: 'Partial employer coverage' },
+      { value: 'public_only', label: 'Public coverage only' },
+      { value: 'none', label: 'No coverage' },
+      { value: 'unknown', label: 'Not sure' },
     ],
   },
   {

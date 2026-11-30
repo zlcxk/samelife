@@ -2067,3 +2067,32 @@ main {
   color: var(--muted);
   font-size: 0.88rem;
 }
+
+.why-match {
+  max-width: 54rem;
+  padding: 1.1rem 1.2rem;
+  border-left: 4px solid var(--accent);
+  border-radius: 0.8rem;
+  background: var(--accent-soft);
+}
+
+.result-visual {
+  max-width: 32rem;
+  margin: 1.2rem 0 0;
+}
+
+.result-visual .media-placeholder {
+  min-height: 14rem;
+}
+
+.material-differences {
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  background: white;
+}
+
+.material-differences ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}

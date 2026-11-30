@@ -12,8 +12,9 @@ export async function enterNumber(page: Page, id: string, value: string) {
 
 export async function completeQuickProfile(page: Page) {
   await choose(page, 'urban');
+  await choose(page, 'west');
+  await choose(page, '35_44');
   await enterNumber(page, 'household_size', '3');
-  await enterNumber(page, 'earners', '2');
   await choose(page, '50_75k');
   await choose(page, 'variable');
   await choose(page, 'employed_full_time');
@@ -22,7 +23,6 @@ export async function completeQuickProfile(page: Page) {
   await choose(page, 'heavy');
   await choose(page, 'high_school');
   await choose(page, 'mid_career');
-  await choose(page, 'employer_partial');
 }
 
 export async function completeToResult(page: Page) {

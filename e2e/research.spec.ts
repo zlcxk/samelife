@@ -41,6 +41,8 @@ test('exports an anonymized research session without answer values', async ({ pa
   expect(raw).not.toContain('50_75k');
   expect(raw).not.toContain('manufacturing');
   expect(raw).not.toContain('urban');
+  expect(raw).not.toContain('west');
+  expect(raw).not.toContain('35_44');
   expect(raw).not.toContain('employer_partial');
 });
 

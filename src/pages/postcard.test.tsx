@@ -18,8 +18,9 @@ async function completeToPostcard(user: ReturnType<typeof userEvent.setup>) {
   render(<App />);
 
   await choose(user, 'urban');
+  await choose(user, 'west');
+  await choose(user, '35_44');
   await enterNumber(user, 'household_size', '3');
-  await enterNumber(user, 'earners', '2');
   await choose(user, '50_75k');
   await choose(user, 'variable');
   await choose(user, 'employed_full_time');
@@ -28,7 +29,6 @@ async function completeToPostcard(user: ReturnType<typeof userEvent.setup>) {
   await choose(user, 'heavy');
   await choose(user, 'high_school');
   await choose(user, 'mid_career');
-  await choose(user, 'employer_partial');
   await user.click(screen.getByTestId('decline-deeper'));
   await user.click(screen.getByTestId('confirm-result'));
   await user.click(screen.getByTestId('create-postcard'));

@@ -2,21 +2,10 @@ import { useState } from 'react';
 import { useApp } from '../app/AppState';
 import { navigate } from '../app/router';
 import { ARCHETYPES } from '../data/synthetic';
-import type { DimensionKey, FeedbackCategory } from '../domain/types';
+import { DIMENSION_LABELS } from '../domain/dimensions';
+import type { FeedbackCategory } from '../domain/types';
 import { Button, EmptyState } from '../ui/interaction';
 import { useDocumentMeta } from '../ui/meta';
-
-const DIMENSION_LABELS: Record<DimensionKey, string> = {
-  income: 'Income and household economy',
-  employment: 'Work and employment',
-  education: 'Education and skills',
-  household: 'Household and care',
-  housing: 'Housing and living costs',
-  geography: 'Geography and mobility',
-  protection: 'Social protection',
-  consumption: 'Consumption',
-  lifeCircumstances: 'Life circumstances',
-};
 
 const FEEDBACK_OPTIONS: { category: FeedbackCategory; label: string }[] = [
   { category: 'accurate', label: 'This feels accurate' },
@@ -94,6 +83,26 @@ export default function ResultPage() {
             How the comparison works
           </Button>
         </div>
+        {publishedArchetype?.media[0] ? (
+          <figure className="result-visual" data-testid="role-preview">
+            <div
+              className="media-placeholder"
+              role="img"
+              aria-label={publishedArchetype.media[0].alt}
+            >
+              <span>Illustrative scene</span>
+            </div>
+            <figcaption>
+              {publishedArchetype.media[0].source} · {publishedArchetype.media[0].license}
+            </figcaption>
+          </figure>
+        ) : null}
+      </section>
+
+      <section className="why-match" data-testid="why-match" aria-labelledby="why-title">
+        <p className="eyebrow">Why this match</p>
+        <h2 id="why-title">A reasoned comparison, not an exact equivalence.</h2>
+        <p>{result.whyMatch}</p>
       </section>
 
       {message ? (
@@ -102,7 +111,7 @@ export default function ResultPage() {
         </p>
       ) : null}
 
-      {result.exploratory ? (
+      {result.confidenceBasis === 'Exploratory' ? (
         <p className="notice" data-testid="exploratory-notice">
           This is an exploratory result. Some core dimensions are missing, the top candidates are
           close, or the fixture data cannot support a finer match.
@@ -110,6 +119,10 @@ export default function ResultPage() {
       ) : null}
 
       <section className="confidence-grid" aria-label="Result confidence">
+        <div className="confidence-card confidence-card--wide">
+          <span>Evidence basis</span>
+          <strong data-testid="confidence-basis">{result.confidenceBasis}</strong>
+        </div>
         <div className="confidence-card">
           <span>Mapping Confidence</span>
           <strong data-testid="confidence-mapping">{result.mappingConfidence}</strong>
@@ -161,6 +174,21 @@ export default function ResultPage() {
             ))}
           </ul>
         </div>
+      </section>
+
+      <section className="material-differences" aria-labelledby="material-title">
+        <h2 id="material-title">Key differences and missing information</h2>
+        <ul data-testid="material-differences">
+          {result.materialDifferences.length > 0 ? (
+            result.materialDifferences.map((difference) => (
+              <li key={difference.dimension}>
+                <strong>{DIMENSION_LABELS[difference.dimension]}</strong>: {difference.note}
+              </li>
+            ))
+          ) : (
+            <li>No material differences were detected in the compared dimensions.</li>
+          )}
+        </ul>
       </section>
 
       {alternative ? (

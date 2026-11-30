@@ -10,6 +10,8 @@ import {
 
 const completeAnswers: AssessmentAnswers = {
   geography: 'urban',
+  us_region: 'west',
+  age_band: '35_44',
   household_size: 3,
   earners: 2,
   household_income: '50_75k',
@@ -37,6 +39,29 @@ describe('assessment engine', () => {
     expect(visibleQuestions({}, ASSESSMENT_TEMPLATE, false)).toHaveLength(
       ASSESSMENT_TEMPLATE.quickQuestions.length,
     );
+  });
+
+  it('collects age band and broad region and moves earners to Deeper', () => {
+    const quickIds = ASSESSMENT_TEMPLATE.quickQuestions.map((question) => question.id);
+    const deeperIds = ASSESSMENT_TEMPLATE.deeperQuestions.map((question) => question.id);
+    expect(quickIds).toEqual(
+      expect.arrayContaining([
+        'age_band',
+        'us_region',
+        'geography',
+        'household_size',
+        'education',
+        'employment_status',
+        'occupation',
+        'household_income',
+        'income_stability',
+        'housing_tenure',
+        'housing_burden',
+      ]),
+    );
+    expect(quickIds).not.toContain('earners');
+    expect(quickIds).not.toContain('protection');
+    expect(deeperIds).toEqual(expect.arrayContaining(['earners', 'protection']));
   });
 
   it('adds adaptive Deeper questions only for the matching branch', () => {
@@ -84,6 +109,8 @@ describe('assessment engine', () => {
     expect(profile.incomePeriod).toBe('annual');
     expect(profile.earners).toBe(2);
     expect(profile.householdSize).toBe(3);
+    expect(profile.ageBand).toBe('35_44');
+    expect(profile.usRegion).toBe('west');
     expect(profile.housingBurden).toBe('heavy');
     expect(profile.assetsBurden).toBe('unknown');
     expect(profile.missingDimensions).toEqual([]);

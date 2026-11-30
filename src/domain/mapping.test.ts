@@ -12,6 +12,8 @@ import {
 
 const answers: AssessmentAnswers = {
   geography: 'urban',
+  us_region: 'west',
+  age_band: '35_44',
   household_size: 3,
   earners: 2,
   household_income: '50_75k',
@@ -52,6 +54,10 @@ describe('mapping pipeline', () => {
     expect(result.primaryMatch.candidate.id).toBe('candidate-factory');
     expect(result.profileCoverage).toBe('Complete');
     expect(result.mappingConfidence).toBe('high');
+    expect(result.confidenceBasis).toBe('Strong basis');
+    expect(result.whyMatch).toMatch(/comparable/i);
+    expect(result.whyMatch).not.toContain('%');
+    expect(result.materialDifferences).toEqual(expect.any(Array));
     expect(result.exploratory).toBe(false);
     expect(result.nonComparableDimensions).toEqual(
       expect.arrayContaining(['geography', 'lifeCircumstances']),
@@ -73,7 +79,9 @@ describe('mapping pipeline', () => {
     );
     const result = mapProfile(incomplete, 'Limited');
     expect(result.mappingConfidence).toBe('low');
+    expect(result.confidenceBasis).toBe('Exploratory');
     expect(result.exploratory).toBe(true);
+    expect(result.materialDifferences.length).toBeGreaterThan(0);
     expect(result.nonComparableDimensions).toEqual(
       expect.arrayContaining(['income', 'housing', 'education']),
     );

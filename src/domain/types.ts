@@ -17,6 +17,7 @@ export type DimensionKey =
 
 export type ProfileCoverage = 'Complete' | 'Partial' | 'Limited';
 export type ConfidenceLevel = 'high' | 'medium' | 'low';
+export type ConfidenceBasis = 'Strong basis' | 'Moderate basis' | 'Exploratory';
 export type ContentType =
   | 'statistical_fact'
   | 'research_finding'
@@ -81,6 +82,8 @@ export interface NormalizedProfile {
   incomePeriod: 'annual' | 'monthly' | 'unknown';
   earners: number | null;
   householdSize: number | null;
+  ageBand: string | null;
+  usRegion: string | null;
   incomeStability: 'stable' | 'variable' | 'uncertain' | 'unknown';
   employmentStatus: string | null;
   occupation: string | null;
@@ -142,6 +145,11 @@ export interface ResultVersions {
   content: string;
 }
 
+export interface MappingDifference {
+  dimension: DimensionKey;
+  note: string;
+}
+
 export interface MappingResult {
   primaryMatch: CandidateMatch;
   alternativeMatch: CandidateMatch | null;
@@ -150,6 +158,9 @@ export interface MappingResult {
   nonComparableDimensions: DimensionKey[];
   profileCoverage: ProfileCoverage;
   mappingConfidence: ConfidenceLevel;
+  confidenceBasis: ConfidenceBasis;
+  whyMatch: string;
+  materialDifferences: MappingDifference[];
   dataQuality: ConfidenceLevel;
   dataFreshness: string;
   contentConfidence: ConfidenceLevel;

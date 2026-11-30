@@ -7,6 +7,8 @@ import { Button, ErrorState, Field } from '../ui/interaction';
 
 const EDITABLE_IDS = [
   'geography',
+  'us_region',
+  'age_band',
   'household_size',
   'earners',
   'household_income',
