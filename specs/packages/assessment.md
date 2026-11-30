@@ -63,7 +63,11 @@
 
 ### assessment-16
 
-当访客完成 Quick Profile，测评应采集年龄带、宽泛地区、城乡背景、家庭规模、教育、就业状态与宽泛职业、家庭收入区间、收入稳定性和住房状态与负担；收入者数量、社会保障、资产/债务和照护细节应在 Deeper Profile 采集。
+当访客完成 Quick Profile，测评应采集年龄带、宽泛地区、城乡背景、家庭规模、家庭结构、教育、就业状态与宽泛职业、家庭收入区间、收入稳定性和住房状态与负担；生命周期、收入者数量、社会保障、资产/债务和照护细节应在 Deeper Profile 采集。
+
+### assessment-18
+
+当基础问卷采集家庭信息，测评应新增且仅新增一个家庭结构问题并保留家庭人数问题；家庭结构选项应覆盖独居、与伴侣同住、与伴侣及孩子同住、单亲家庭、多代同堂、合住、其他和 Prefer not to say，且不得根据家庭人数推断家庭结构。
 
 ## 验证
 
@@ -85,4 +89,4 @@
 
 ### assessment-17
 
-给定访客完成 Quick Profile，当验证检查题目、题目分组和标准化画像，测评验证应断言 Quick Profile 为 10–12 题并包含年龄带、宽泛地区、城乡、家庭规模、教育、就业、收入、稳定性和住房，收入者数量和社会保障出现在 Deeper Profile，年龄带或地区缺失时计入缺失维度，且不以平均值填补 [[assessment-1](#assessment-1)] [[assessment-7](#assessment-7)] [[assessment-16](#assessment-16)]。
+给定访客完成 Quick Profile，当验证检查题目、题目分组和标准化画像，测评验证应断言 Quick Profile 为 10–12 题并包含年龄带、宽泛地区、城乡、家庭规模、家庭结构、教育、就业、收入、稳定性和住房，生命周期、收入者数量和社会保障出现在 Deeper Profile，年龄带、地区或家庭结构缺失时计入缺失维度，且不以平均值填补 [[assessment-1](#assessment-1)] [[assessment-7](#assessment-7)] [[assessment-16](#assessment-16)] [[assessment-18](#assessment-18)]。

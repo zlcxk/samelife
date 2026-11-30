@@ -77,7 +77,7 @@
 
 ### mapping-22
 
-当映射返回主匹配，结果应用简短理由说明选择该角色的最强可比维度，列出关键差异和不可比维度，用 `Strong basis`、`Moderate basis` 或 `Exploratory` 表达证据充分度，并提供已发布角色的视觉预览，不显示相似度百分比。
+当映射返回试点 fixture 结果，结果应统一标记为 `Exploratory match`，用简短理由说明实际参与当前距离计算的维度，列出关键差异和不可比维度，并提供已发布角色的视觉预览，不显示 `Strong basis`、`Moderate basis`、`High confidence` 或相似度百分比。
 
 ## 验证
 
@@ -103,4 +103,4 @@
 
 ### mapping-23
 
-给定一次主匹配结果，当验证检查结果解释和置信度表达，映射验证应断言结果包含 whyMatch 理由、关键差异、不可比维度、纯语言 confidenceBasis 和已发布角色视觉预览，且不包含相似度百分比或个人等价宣称 [[mapping-4](#mapping-4)] [[mapping-5](#mapping-5)] [[mapping-22](#mapping-22)]。
+给定一次试点 fixture 主匹配结果，当验证检查结果解释和状态表达，映射验证应断言结果标记为 Exploratory match，whyMatch 只包含实际参与距离计算的维度，关键差异、不可比维度和已发布角色视觉预览可见，且不包含 Strong/Moderate basis、High confidence、相似度百分比或个人等价宣称 [[mapping-4](#mapping-4)] [[mapping-5](#mapping-5)] [[mapping-22](#mapping-22)]。

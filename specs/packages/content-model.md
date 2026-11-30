@@ -89,6 +89,14 @@
 
 给定一个角色，角色记录应包含最后编辑日期，并且每个 Life Card 和 Evidence Item 应标记为 `supported_fact`、`reasoned_synthesis` 或 `illustrative_detail`。
 
+### content-model-19
+
+给定一个角色，角色应包含地理画像，覆盖居住地区域、住房类型、工作地区域、通勤方式和通勤影响；行政区字段缺失时不得用默认值填补，通勤时间必须标记来源或示意。
+
+### content-model-21
+
+当角色展示公共支持，每个项目应标记 `system_available`、`potentially_applicable` 或 `illustrative_scenario`，并说明资格因素、适用范围和限制；不得把可能适用写成实际享有。
+
 ## 验证
 
 ### content-model-13
@@ -110,3 +118,11 @@
 ### content-model-18
 
 给定一个已发布角色，当验证检查角色记录、Life Cards 和 Evidence Items，内容模型验证应断言最后编辑日期非空，且每个 Life Card 和 Evidence Item 带有 supported fact、reasoned synthesis 或 illustrative detail 三类编辑标签之一 [[content-model-17](#content-model-17)]。
+
+### content-model-20
+
+给定一个角色包含地理画像，当验证检查居住、工作和通勤字段，内容模型验证应断言居住地区域、住房类型、工作地区域和通勤方式存在，行政区缺失时没有默认值填充，通勤时间带有来源或 `isIllustrative` 标记 [[content-model-19](#content-model-19)]。
+
+### content-model-22
+
+给定一个角色包含公共支持项目，当验证检查状态和文案，内容模型验证应断言每个项目使用 system available、potentially applicable 或 illustrative scenario 之一，并带有资格因素、适用范围或限制，且没有把可能适用写成实际享有 [[content-model-21](#content-model-21)]。

@@ -39,6 +39,10 @@
 
 当首页呈现首屏和操作，页面应只突出一个主 CTA [[interaction-1](interaction.md#interaction-1)]，并使用户无需阅读说明即可进入测评或 Atlas [[interaction-2](interaction.md#interaction-2)]，支持键盘操作和非文本内容的文本替代 [[interaction-5](interaction.md#interaction-5)]。
 
+### landing-11
+
+当访客加载首页，首页应只保留 SAME LIFE 标题、一句价值表达、主入口、Atlas 次入口、主视觉和必要的隐私/原型说明，不得包含 How it works、重复 CTA 或重复领域卡片。
+
 ## 验证
 
 ### landing-8
@@ -52,3 +56,7 @@
 ### landing-10
 
 给定访客使用键盘和辅助技术浏览首页，当验证检查首屏交互，首页验证应断言页面只有一个视觉主 CTA，访客无需阅读操作说明即可进入测评或 Atlas，且支持键盘操作和非文本内容的文本替代 [[landing-7](#landing-7)]。
+
+### landing-12
+
+给定首次访客加载首页和顶部导航，当验证检查首屏内容，首页验证应断言页面只保留标题、价值表达、主入口、Atlas 次入口、主视觉和必要说明，不存在 How it works、重复 CTA 或重复领域卡片，Atlas 仍可从首页进入 [[landing-3](#landing-3)] [[landing-7](#landing-7)] [[landing-11](#landing-11)]。
