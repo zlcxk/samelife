@@ -637,9 +637,72 @@ figcaption {
   margin: 1.5rem 0;
 }
 
+.postcard-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(18rem, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  margin-top: 1.5rem;
+}
+
+.postcard-preview {
+  display: grid;
+  gap: 1rem;
+}
+
+.postcard-front {
+  padding: 1.5rem;
+  border: 1px solid #c4d9cf;
+  border-radius: 1.2rem;
+  background: var(--accent-soft);
+}
+
+.postcard-back {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  background: white;
+}
+
+.postcard-image {
+  display: grid;
+  place-items: center;
+  min-height: 12rem;
+  margin: 1rem 0;
+  border-radius: 0.9rem;
+  background: linear-gradient(135deg, #b9d6c7, #e9dfc8);
+  color: var(--accent-dark);
+  font-weight: 700;
+}
+
+.postcard-controls {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: white;
+}
+
+.toggle-row {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+
+.toggle-row input {
+  margin-top: 0.25rem;
+  accent-color: var(--accent);
+}
+
+.shared-postcard {
+  max-width: 60rem;
+}
+
 @media (max-width: 759px) {
   .value-grid,
-  .dimension-columns {
+  .dimension-columns,
+  .postcard-layout {
     grid-template-columns: 1fr;
   }
 

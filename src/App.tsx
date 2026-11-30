@@ -6,8 +6,10 @@ import AtlasPage from './pages/AtlasPage';
 import LandingPage from './pages/LandingPage';
 import ModelCardPage from './pages/ModelCardPage';
 import PlaceholderPage from './pages/PlaceholderPage';
+import PostcardPage from './pages/PostcardPage';
 import ResultPage from './pages/ResultPage';
 import ReviewPage from './pages/ReviewPage';
+import SharedPostcardPage from './pages/SharedPostcardPage';
 
 function RouterView() {
   const route = useRoute();
@@ -25,12 +27,7 @@ function RouterView() {
     case 'archetype':
       return <ArchetypePage />;
     case 'postcard':
-      return (
-        <PlaceholderPage
-          title="Create a postcard"
-          description="The privacy-safe postcard editor will appear here."
-        />
-      );
+      return <PostcardPage />;
     case 'model-card':
       return <ModelCardPage />;
     case 'studio':
@@ -41,12 +38,7 @@ function RouterView() {
         />
       );
     case 'share':
-      return (
-        <PlaceholderPage
-          title="Shared postcard"
-          description={`The public postcard for ${route.id} will appear here.`}
-        />
-      );
+      return <SharedPostcardPage />;
     default:
       return <LandingPage />;
   }
