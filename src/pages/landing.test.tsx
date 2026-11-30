@@ -12,7 +12,7 @@ describe('landing page', () => {
     render(<App />);
 
     expect(screen.getByTestId('landing')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'SAME LIFE' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Your life, seen from another side.' })).toBeInTheDocument();
     expect(screen.getByTestId('sample-card')).toHaveTextContent(/illustrative example/i);
     expect(screen.getByTestId('boundary-notice')).toHaveTextContent(/not a personal prediction/i);
     expect(screen.getByTestId('privacy-notice')).toHaveTextContent(/no account is required/i);
