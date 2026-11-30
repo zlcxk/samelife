@@ -1,13 +1,13 @@
 # IR-006 verification matrix
 
-Tested commit: `9d6522e10e1ab493daf0c15318ee61e51261d515`
+Tested commit: `066c7cb4553be752324ff11ffa4f94b9c19b8160`
 All listed commands exited 0 on 2026-11-30.
 
 ## v0.3 work items
 
 | Work item | Check | Evidence | Status |
 | --- | --- | --- | --- |
-| SL-01 Home editorial entry | Large editorial title, value line, primary CTA, Atlas CTA, no hero image, brand-only header, no How it works/duplicate cards/CTA | `landing.test.tsx`, `full-loop.spec.ts`, `responsive.spec.ts`, `home-1440.png` | Passed |
+| SL-01 Home centered editorial entry | Centered large editorial title, value note, primary CTA and Atlas CTA; no hero image; brand-only header; no How it works/duplicate cards/CTA | `landing.test.tsx`, `full-loop.spec.ts`, `responsive.spec.ts`, `home-1440.png` | Passed |
 | SL-02 Exploratory result | `Exploratory match` badge; no Strong/Moderate/High confidence or percentage; why match; where life differs; method details collapsed | `result.test.tsx`, `full-loop.spec.ts`, `result-1440.png` | Passed |
 | SL-03 Truth labels | No `supported_fact` in current synthetic content; `reasoned_synthesis` and `illustrative_detail` render | `content-model.test.ts`, `atlas.test.tsx`, `role-library.spec.ts` | Passed |
 | SL-04 Role stories | Three roles, 10 story sections, 2 personas, 6 life cards, 4 images each | `synthetic.test.ts`, `role-library.spec.ts`, role screenshots | Passed |

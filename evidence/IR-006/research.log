@@ -5,7 +5,7 @@
 
 Running 2 tests using 2 workers
 
-  ok 1 [chromium] › e2e\research.spec.ts:49:1 › records a skipped question without recording its answer (1.3s)
-  ok 2 [chromium] › e2e\research.spec.ts:18:1 › exports an anonymized research session without answer values (4.2s)
+  ok 1 [chromium] › e2e\research.spec.ts:49:1 › records a skipped question without recording its answer (1.2s)
+  ok 2 [chromium] › e2e\research.spec.ts:18:1 › exports an anonymized research session without answer values (3.9s)
 
   2 passed (5.5s)
