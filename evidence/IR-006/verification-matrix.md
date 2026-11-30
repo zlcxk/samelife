@@ -1,6 +1,6 @@
 # IR-006 verification matrix
 
-Tested commit: `fb71735bbb464dc0d3e07d51c7ce829a6a15b472`
+Tested commit: `b45912dfeaf79960d3c9eb560bd49600b50410f2`
 All listed commands exited 0 on 2026-11-30.
 
 ## v0.3 work items

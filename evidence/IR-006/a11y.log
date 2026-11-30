@@ -5,8 +5,8 @@
 
 Running 3 tests using 3 workers
 
-  ok 2 [chromium] › e2e\a11y.spec.ts:40:1 › keyboard users can start the assessment (615ms)
-  ok 3 [chromium] › e2e\a11y.spec.ts:12:1 › landing, atlas, profile and model card have no WCAG A/AA violations (3.7s)
-  ok 1 [chromium] › e2e\a11y.spec.ts:29:1 › assessment, result and postcard have no WCAG A/AA violations (8.1s)
+  ok 1 [chromium] › e2e\a11y.spec.ts:40:1 › keyboard users can start the assessment (822ms)
+  ok 3 [chromium] › e2e\a11y.spec.ts:12:1 › landing, atlas, profile and model card have no WCAG A/AA violations (4.0s)
+  ok 2 [chromium] › e2e\a11y.spec.ts:29:1 › assessment, result and postcard have no WCAG A/AA violations (8.9s)
 
-  3 passed (9.3s)
+  3 passed (10.2s)

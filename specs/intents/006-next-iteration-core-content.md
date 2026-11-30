@@ -73,7 +73,7 @@
 
 ## 执行结果
 
-- v0.3 代码执行于 `fb71735bbb464dc0d3e07d51c7ce829a6a15b472`。
+- v0.3 代码执行于 `b45912dfeaf79960d3c9eb560bd49600b50410f2`。
 - `npm run typecheck`、`npm run lint`、`npm run test`、`npm run build`、`npm run test:e2e`、`npm run test:a11y`、`npm run test:responsive`、`npm run test:research` 和 `npx @sublang/spex lint` 均退出 0。
 - Vitest：16 个测试文件、76 个测试通过。
 - Playwright：16 个端到端测试通过；3 个 axe 测试通过，0 个 WCAG A/AA 违规；7 个响应式测试通过；2 个研究导出测试通过。
