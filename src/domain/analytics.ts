@@ -4,6 +4,7 @@ import type {
   EvaluationFeedback,
   FeedbackCategory,
 } from './types';
+import { APP_VERSION } from './types';
 
 export const FUNNEL_STEPS: { name: AnalyticsEventName; label: string }[] = [
   { name: 'landing_view', label: 'Landing visit' },
@@ -43,6 +44,53 @@ export interface QualityReport extends QualityBaseline {
 
 export type AnalyticsEnvironment = 'prototype' | 'production';
 
+export interface QuestionTiming {
+  questionId: string;
+  shown: number;
+  answered: number;
+  skipped: number;
+  totalMs: number;
+}
+
+export interface ResearchExport {
+  sessionId: string;
+  environment: AnalyticsEnvironment;
+  buildVersion: string;
+  exportedAt: string;
+  eventCount: number;
+  events: AnalyticsEvent[];
+  questionSummary: QuestionTiming[];
+  deeper: { optIn: number; declined: number };
+  shareActions: Record<string, number>;
+}
+
+const ALLOWED_METADATA_KEYS = new Set([
+  'environment',
+  'sessionId',
+  'questionId',
+  'elapsedMs',
+  'dimension',
+  'reason',
+  'channel',
+  'archetypeId',
+  'category',
+  'resultVersion',
+  'decision',
+]);
+
+function createSessionId(): string {
+  const value = globalThis.crypto;
+  if (value?.randomUUID) return value.randomUUID();
+  return `session-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function safeMetadata(metadata?: AnalyticsEvent['metadata']): AnalyticsEvent['metadata'] {
+  if (!metadata) return {};
+  return Object.fromEntries(
+    Object.entries(metadata).filter(([key]) => ALLOWED_METADATA_KEYS.has(key)),
+  );
+}
+
 const DEFAULT_QUALITY_BASELINE: QualityBaseline = {
   resultUnderstandingRate: 0,
   explanationComprehensionRate: 0,
@@ -58,11 +106,23 @@ export class AnalyticsLedger {
   private pendingReferrals = 0;
   private shareRegrets = 0;
   private sequence = 0;
+  private readonly baseline: QualityBaseline;
+  private readonly environment: AnalyticsEnvironment;
+  private readonly sessionId: string;
 
   constructor(
-    private readonly baseline: QualityBaseline = DEFAULT_QUALITY_BASELINE,
-    private readonly environment: AnalyticsEnvironment = 'prototype',
-  ) {}
+    baseline: QualityBaseline = DEFAULT_QUALITY_BASELINE,
+    environment: AnalyticsEnvironment = 'prototype',
+    sessionId?: string,
+  ) {
+    this.baseline = baseline;
+    this.environment = environment;
+    this.sessionId = sessionId ?? createSessionId();
+  }
+
+  getSessionId(): string {
+    return this.sessionId;
+  }
 
   private nextId(prefix: string): string {
     this.sequence += 1;
@@ -74,7 +134,11 @@ export class AnalyticsLedger {
       id: this.nextId('event'),
       name,
       timestamp: new Date().toISOString(),
-      metadata: { ...metadata, environment: this.environment },
+      metadata: {
+        ...safeMetadata(metadata),
+        environment: this.environment,
+        sessionId: this.sessionId,
+      },
     };
     this.events.push(event);
     return event;
@@ -125,6 +189,84 @@ export class AnalyticsLedger {
 
   recordShareRegret(): void {
     this.shareRegrets += 1;
+  }
+
+  recordQuestionShown(questionId: string): AnalyticsEvent {
+    return this.record('question_shown', { questionId });
+  }
+
+  recordQuestionAnswered(questionId: string, elapsedMs: number): AnalyticsEvent {
+    return this.record('question_answered', {
+      questionId,
+      elapsedMs: Math.max(0, Math.round(elapsedMs)),
+    });
+  }
+
+  recordQuestionSkipped(questionId: string, elapsedMs: number): AnalyticsEvent {
+    return this.record('question_skipped', {
+      questionId,
+      elapsedMs: Math.max(0, Math.round(elapsedMs)),
+    });
+  }
+
+  recordDeeperDecision(decision: 'opt_in' | 'decline', reason?: string): AnalyticsEvent {
+    return this.record(
+      decision === 'opt_in' ? 'deeper_opt_in' : 'deeper_declined',
+      reason ? { reason } : undefined,
+    );
+  }
+
+  recordProfileEdit(dimension: string): AnalyticsEvent {
+    return this.record('profile_edited', { dimension });
+  }
+
+  exportResearchData(): ResearchExport {
+    this.record('research_exported');
+    const events = this.events.map((event) => ({
+      ...event,
+      metadata: event.metadata ? { ...event.metadata } : undefined,
+    }));
+    const summary = new Map<string, QuestionTiming>();
+    const shareActions: Record<string, number> = {};
+
+    for (const event of events) {
+      const questionId = event.metadata?.questionId;
+      if (typeof questionId === 'string') {
+        const item =
+          summary.get(questionId) ??
+          ({ questionId, shown: 0, answered: 0, skipped: 0, totalMs: 0 } satisfies QuestionTiming);
+        if (event.name === 'question_shown') item.shown += 1;
+        if (event.name === 'question_answered') {
+          item.answered += 1;
+          item.totalMs += Number(event.metadata?.elapsedMs ?? 0);
+        }
+        if (event.name === 'question_skipped') {
+          item.skipped += 1;
+          item.totalMs += Number(event.metadata?.elapsedMs ?? 0);
+        }
+        summary.set(questionId, item);
+      }
+      if (event.name === 'share_action') {
+        const channel =
+          typeof event.metadata?.channel === 'string' ? event.metadata.channel : 'unknown';
+        shareActions[channel] = (shareActions[channel] ?? 0) + 1;
+      }
+    }
+
+    return {
+      sessionId: this.sessionId,
+      environment: this.environment,
+      buildVersion: APP_VERSION,
+      exportedAt: new Date().toISOString(),
+      eventCount: events.length,
+      events,
+      questionSummary: [...summary.values()],
+      deeper: {
+        optIn: this.count('deeper_opt_in'),
+        declined: this.count('deeper_declined'),
+      },
+      shareActions,
+    };
   }
 
   meaningfulRead(signals: ReadSignals): boolean {

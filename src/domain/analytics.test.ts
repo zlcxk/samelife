@@ -67,6 +67,32 @@ describe('analytics ledger', () => {
     expect(ledger.count('referral_quiz_complete')).toBe(1);
   });
 
+  it('records question timing and exports an anonymized research session', () => {
+    const ledger = new AnalyticsLedger(undefined, 'prototype', 'session-test');
+    ledger.recordQuestionShown('household_income');
+    ledger.recordQuestionAnswered('household_income', 1200);
+    ledger.recordQuestionShown('occupation');
+    ledger.recordQuestionSkipped('occupation', 800);
+    ledger.recordDeeperDecision('decline', 'not now');
+    ledger.record('share_action', {
+      channel: 'copy',
+      household_income: '50_75k',
+    });
+
+    const exported = ledger.exportResearchData();
+    expect(exported.sessionId).toBe('session-test');
+    expect(exported.environment).toBe('prototype');
+    expect(exported.questionSummary).toEqual([
+      { questionId: 'household_income', shown: 1, answered: 1, skipped: 0, totalMs: 1200 },
+      { questionId: 'occupation', shown: 1, answered: 0, skipped: 1, totalMs: 800 },
+    ]);
+    expect(exported.deeper).toEqual({ optIn: 0, declined: 1 });
+    expect(exported.shareActions).toEqual({ copy: 1 });
+    const json = JSON.stringify(exported);
+    expect(json).toContain('session-test');
+    expect(json).not.toContain('50_75k');
+  });
+
   it('requires a combination of signals for meaningful reading', () => {
     const ledger = new AnalyticsLedger();
     expect(ledger.meaningfulRead({ scrollDepth: 0.8, sectionsOpened: 2, dwellMs: 1000 })).toBe(false);
