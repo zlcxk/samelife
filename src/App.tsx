@@ -1,4 +1,4 @@
-import { AppStateProvider } from './app/AppState';
+import { AppStateProvider, useApp } from './app/AppState';
 import { useRoute } from './app/router';
 import ArchetypePage from './pages/ArchetypePage';
 import AssessmentPage from './pages/AssessmentPage';
@@ -39,9 +39,11 @@ function RouterView() {
   }
 }
 
-export default function App() {
+function AppShell() {
+  const { startAssessment } = useApp();
+
   return (
-    <AppStateProvider>
+    <>
       <a
         className="skip-link"
         href="#main"
@@ -53,17 +55,31 @@ export default function App() {
         Skip to content
       </a>
       <header className="site-header">
-        <a className="brand" href="#/">
-          SAME LIFE
-        </a>
-        <nav className="site-nav" aria-label="Primary">
-          <a href="#/atlas">Atlas</a>
-          <a href="#/studio">Studio</a>
-        </nav>
+        <div className="site-header__inner">
+          <a className="brand" href="#/" aria-label="SAME LIFE home">
+            <span className="brand__mark" aria-hidden="true">SL</span>
+            <span className="brand__wordmark">SAME LIFE</span>
+          </a>
+          <nav className="site-nav" aria-label="Primary">
+            <a href="#/atlas">Explore lives</a>
+            <a href="#/model-card">How it works</a>
+            <button type="button" className="nav-cta" onClick={startAssessment}>
+              Find my match <span aria-hidden="true">↗</span>
+            </button>
+          </nav>
+        </div>
       </header>
       <main id="main" tabIndex={-1}>
         <RouterView />
       </main>
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <AppStateProvider>
+      <AppShell />
     </AppStateProvider>
   );
 }
