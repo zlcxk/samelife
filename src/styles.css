@@ -1114,14 +1114,6 @@ main {
   box-shadow: var(--shadow-float);
 }
 
-.hero-feature-card__top {
-  margin-bottom: 10px;
-  color: #76818a;
-  font-size: 9px;
-  font-weight: 750;
-  letter-spacing: 0.1em;
-}
-
 .hero-feature-card h2 {
   margin: 0 0 3px;
   font-size: 20px;
