@@ -7,6 +7,7 @@ import type {
   ModelCard,
   SourceRecord,
 } from '../domain/types';
+import { RURAL_ARCHETYPE, SERVICE_ARCHETYPE } from './pilot-roles';
 
 export const SYNTHETIC_NOTICE =
   'Synthetic fixture data. This is an illustrative Phase 0.5 prototype, not a real statistical dataset or a personal prediction.';
@@ -665,12 +666,12 @@ export const SOURCES: SourceRecord[] = [
 ];
 
 export const EVIDENCE: EvidenceItem[] = [
-  { id: 'ev-1', claim: 'The sample household income band is illustrative.', sourceId: 'source-nbs-2024', referenceYear: 2024, region: 'Pearl River Delta', contentType: 'statistical_fact', synthetic: true },
-  { id: 'ev-2', claim: 'Rotating day and night shifts are common in this sample.', sourceId: 'source-field-notes-2025', referenceYear: 2025, region: 'Pearl River Delta', contentType: 'research_finding', synthetic: true },
-  { id: 'ev-3', claim: 'The composite persona describes housing near an industrial park.', sourceId: 'source-cfps-2022', referenceYear: 2022, region: 'Guangdong', contentType: 'composite_scenario', synthetic: true },
-  { id: 'ev-4', claim: 'Grandparents and parents often share childcare in this sample.', sourceId: 'source-field-notes-2025', referenceYear: 2025, region: 'Guangdong', contentType: 'research_finding', synthetic: true },
-  { id: 'ev-5', claim: 'Wages differ between coastal and inland manufacturing areas.', sourceId: 'source-migration-study-2023', referenceYear: 2023, region: 'China', contentType: 'research_finding', synthetic: true },
-  { id: 'ev-6', claim: 'The sample includes dormitory and rented housing.', sourceId: 'source-nbs-2024', referenceYear: 2024, region: 'Pearl River Delta', contentType: 'statistical_fact', synthetic: true },
+  { id: 'ev-1', claim: 'The sample household income band is illustrative.', sourceId: 'source-nbs-2024', referenceYear: 2024, region: 'Pearl River Delta', contentType: 'statistical_fact', editorialLabel: 'supported_fact', synthetic: true },
+  { id: 'ev-2', claim: 'Rotating day and night shifts are common in this sample.', sourceId: 'source-field-notes-2025', referenceYear: 2025, region: 'Pearl River Delta', contentType: 'research_finding', editorialLabel: 'supported_fact', synthetic: true },
+  { id: 'ev-3', claim: 'The composite persona describes housing near an industrial park.', sourceId: 'source-cfps-2022', referenceYear: 2022, region: 'Guangdong', contentType: 'composite_scenario', editorialLabel: 'illustrative_detail', synthetic: true },
+  { id: 'ev-4', claim: 'Grandparents and parents often share childcare in this sample.', sourceId: 'source-field-notes-2025', referenceYear: 2025, region: 'Guangdong', contentType: 'research_finding', editorialLabel: 'supported_fact', synthetic: true },
+  { id: 'ev-5', claim: 'Wages differ between coastal and inland manufacturing areas.', sourceId: 'source-migration-study-2023', referenceYear: 2023, region: 'China', contentType: 'research_finding', editorialLabel: 'reasoned_synthesis', synthetic: true },
+  { id: 'ev-6', claim: 'The sample includes dormitory and rented housing.', sourceId: 'source-nbs-2024', referenceYear: 2024, region: 'Pearl River Delta', contentType: 'statistical_fact', editorialLabel: 'supported_fact', synthetic: true },
 ];
 
 export const ARCHETYPE: Archetype = {
@@ -685,6 +686,7 @@ export const ARCHETYPE: Archetype = {
   summary: 'A household organized around rotating factory shifts, shared care, and housing near an industrial park.',
   status: 'Published',
   contentVersion: 'sample-archetype-1',
+  updatedAt: '2026-11-30',
   lifeProfile: {
     definition: 'A synthetic sample of households supported by industrial shift work in a Pearl River Delta industrial park.',
     inclusion: 'At least one household member works rotating industrial shifts and lives within commuting distance of the park.',
@@ -748,42 +750,68 @@ export const ARCHETYPE: Archetype = {
     },
   ],
   lifeCards: [
-    { id: 'lc-1', title: 'Rotating shifts', body: 'Day and night shifts rotate on a fixed cycle, with handover times that shape the whole day.', contentType: 'research_finding', evidenceId: 'ev-2' },
-    { id: 'lc-2', title: 'Housing near the park', body: 'Many workers live in dormitories or rented rooms within a short commute of the factory gate.', contentType: 'composite_scenario', evidenceId: 'ev-3' },
-    { id: 'lc-3', title: 'Shared childcare', body: 'Grandparents and parents often split childcare across the hometown and the industrial park.', contentType: 'research_finding', evidenceId: 'ev-4' },
-    { id: 'lc-4', title: 'Pay bands vary by region', body: 'Coastal parks and inland areas can offer different wage bands for similar work.', contentType: 'research_finding', evidenceId: 'ev-5' },
-    { id: 'lc-5', title: 'Dorm or rented room', body: 'The sample includes both employer dormitories and small rented rooms.', contentType: 'statistical_fact', evidenceId: 'ev-6' },
-    { id: 'lc-6', title: 'Weekend market', body: 'A nearby market is a practical place to buy food, repair clothes, and meet neighbors.', contentType: 'composite_scenario', evidenceId: 'ev-3' },
+    { id: 'lc-1', title: 'Rotating shifts', body: 'Day and night shifts rotate on a fixed cycle, with handover times that shape the whole day.', contentType: 'research_finding', editorialLabel: 'supported_fact', evidenceId: 'ev-2' },
+    { id: 'lc-2', title: 'Housing near the park', body: 'Many workers live in dormitories or rented rooms within a short commute of the factory gate.', contentType: 'composite_scenario', editorialLabel: 'illustrative_detail', evidenceId: 'ev-3' },
+    { id: 'lc-3', title: 'Shared childcare', body: 'Grandparents and parents often split childcare across the hometown and the industrial park.', contentType: 'research_finding', editorialLabel: 'supported_fact', evidenceId: 'ev-4' },
+    { id: 'lc-4', title: 'Pay bands vary by region', body: 'Coastal parks and inland areas can offer different wage bands for similar work.', contentType: 'research_finding', editorialLabel: 'reasoned_synthesis', evidenceId: 'ev-5' },
+    { id: 'lc-5', title: 'Dorm or rented room', body: 'The sample includes both employer dormitories and small rented rooms.', contentType: 'statistical_fact', editorialLabel: 'supported_fact', evidenceId: 'ev-6' },
+    { id: 'lc-6', title: 'Weekend market', body: 'A nearby market is a practical place to buy food, repair clothes, and meet neighbors.', contentType: 'composite_scenario', editorialLabel: 'illustrative_detail', evidenceId: 'ev-3' },
   ],
   evidence: EVIDENCE,
   media: [
     {
       id: 'media-1',
       kind: 'ai_illustration',
-      source: 'Generated fixture',
-      author: 'Synthetic fixture',
-      license: 'Synthetic fixture — production use not permitted',
+      source: 'Unsplash prototype image',
+      author: 'Unsplash contributor',
+      license: 'Prototype-only; license pending verification',
       scope: 'Illustrative scene only',
-      expiresAt: '2026-12-31',
+      expiresAt: '2027-12-31',
       alt: 'Illustration of an industrial park at shift change, with workers walking past a factory gate.',
+      url: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=82',
       synthetic: true,
     },
     {
       id: 'media-2',
       kind: 'photo',
-      source: 'Synthetic fixture',
-      author: 'Synthetic fixture',
-      license: 'Synthetic fixture — production use not permitted',
+      source: 'Unsplash prototype image',
+      author: 'Unsplash contributor',
+      license: 'Prototype-only; license pending verification',
       scope: 'Illustrative scene only',
-      expiresAt: '2026-12-31',
+      expiresAt: '2027-12-31',
       alt: 'Illustration of a small rented room near an industrial park.',
+      url: 'https://images.unsplash.com/photo-1750513450692-8674319f31fb?auto=format&fit=crop&w=1200&q=82',
+      synthetic: true,
+    },
+    {
+      id: 'media-3',
+      kind: 'photo',
+      source: 'Unsplash prototype image',
+      author: 'Unsplash contributor',
+      license: 'Prototype-only; license pending verification',
+      scope: 'Illustrative scene only',
+      expiresAt: '2027-12-31',
+      alt: 'Workers walking past industrial buildings at the end of a shift.',
+      url: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=82',
+      synthetic: true,
+    },
+    {
+      id: 'media-4',
+      kind: 'photo',
+      source: 'Unsplash prototype image',
+      author: 'Unsplash contributor',
+      license: 'Prototype-only; license pending verification',
+      scope: 'Illustrative scene only',
+      expiresAt: '2027-12-31',
+      alt: 'A neighborhood market street with shops and pedestrians.',
+      url: 'https://images.unsplash.com/photo-1750513450692-8674319f31fb?auto=format&fit=crop&w=1200&q=82',
       synthetic: true,
     },
   ],
   synthetic: true,
 };
 
-export const ARCHETYPES: Archetype[] = [ARCHETYPE];
+export const ARCHETYPES: Archetype[] = [ARCHETYPE, SERVICE_ARCHETYPE, RURAL_ARCHETYPE];
 
 export const MODEL_CARD: ModelCard = {
   id: 'model-card-fixture-0-1',

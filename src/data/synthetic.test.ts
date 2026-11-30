@@ -19,29 +19,45 @@ describe('synthetic fixtures', () => {
     expect(MODEL_CARD.synthetic).toBe(true);
   });
 
-  it('provides one published archetype with the required Phase 0.5 content', () => {
-    expect(ARCHETYPES).toHaveLength(1);
-    expect(ARCHETYPE.status).toBe('Published');
-    expect(ARCHETYPE.personas).toHaveLength(2);
-    expect(ARCHETYPE.personas.map((persona) => persona.label).sort()).toEqual([
-      'Composite Persona',
-      'Illustrative Profile',
-    ]);
-    expect(ARCHETYPE.lifeCards).toHaveLength(6);
-    expect(Object.keys(ARCHETYPE.lifeStory.sections)).toHaveLength(10);
+  it('provides three published pilot archetypes with the required content', () => {
+    expect(ARCHETYPES).toHaveLength(3);
+    for (const archetype of ARCHETYPES) {
+      expect(archetype.status).toBe('Published');
+      expect(archetype.updatedAt).toBeTruthy();
+      expect(archetype.personas).toHaveLength(2);
+      expect(archetype.personas.map((persona) => persona.label).sort()).toEqual([
+        'Composite Persona',
+        'Illustrative Profile',
+      ]);
+      expect(archetype.lifeCards).toHaveLength(6);
+      expect(Object.keys(archetype.lifeStory.sections)).toHaveLength(10);
+      expect(archetype.media.length).toBeGreaterThanOrEqual(4);
+      expect(
+        [...archetype.lifeCards, ...archetype.evidence].every((item) =>
+          ['supported_fact', 'reasoned_synthesis', 'illustrative_detail'].includes(
+            item.editorialLabel,
+          ),
+        ),
+      ).toBe(true);
+    }
   });
 
   it('links every evidence item and media asset to a recorded source', () => {
     const sourceIds = new Set(SOURCES.map((source) => source.id));
-    const evidenceIds = new Set(EVIDENCE.map((evidence) => evidence.id));
     expect(EVIDENCE.every((evidence) => sourceIds.has(evidence.sourceId))).toBe(true);
-    expect(ARCHETYPE.lifeCards.every((card) => evidenceIds.has(card.evidenceId))).toBe(true);
-    expect(
-      ARCHETYPE.personas.every((persona) =>
-        persona.evidenceIds.every((evidenceId) => evidenceIds.has(evidenceId)),
-      ),
-    ).toBe(true);
-    expect(ARCHETYPE.media.every((asset) => asset.license && asset.expiresAt && asset.alt)).toBe(true);
+    for (const archetype of ARCHETYPES) {
+      const evidenceIds = new Set(archetype.evidence.map((evidence) => evidence.id));
+      expect(archetype.evidence.every((evidence) => sourceIds.has(evidence.sourceId))).toBe(true);
+      expect(archetype.lifeCards.every((card) => evidenceIds.has(card.evidenceId))).toBe(true);
+      expect(
+        archetype.personas.every((persona) =>
+          persona.evidenceIds.every((evidenceId) => evidenceIds.has(evidenceId)),
+        ),
+      ).toBe(true);
+      expect(
+        archetype.media.every((asset) => asset.license && asset.expiresAt && asset.alt),
+      ).toBe(true);
+    }
   });
 
   it('keeps Quick and Deeper within the configured sizes', () => {

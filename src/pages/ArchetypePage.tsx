@@ -2,7 +2,11 @@ import { useEffect } from 'react';
 import { ARCHETYPES, SOURCES, SYNTHETIC_NOTICE } from '../data/synthetic';
 import { useRoute, navigate } from '../app/router';
 import { analytics } from '../app/services';
-import { CONTENT_TYPE_LABELS, LIFE_STORY_SECTIONS } from '../domain/content-model';
+import {
+  CONTENT_TYPE_LABELS,
+  EDITORIAL_LABEL_LABELS,
+  LIFE_STORY_SECTIONS,
+} from '../domain/content-model';
 import type { CompositePersona, LifeProfile } from '../domain/types';
 import { EmptyState } from '../ui/interaction';
 import { useDocumentMeta } from '../ui/meta';
@@ -76,6 +80,7 @@ export default function ArchetypePage() {
       <p className="hero__lede">{archetype.summary}</p>
       <p className="hero__boundary">A population-level comparison, not a personal prediction.</p>
       <p className="notice">{SYNTHETIC_NOTICE}</p>
+      <p className="image-note">Last updated {archetype.updatedAt}.</p>
 
       <section aria-labelledby="life-profile-title" data-testid="life-profile">
         <h2 id="life-profile-title">Life Profile</h2>
@@ -139,7 +144,10 @@ export default function ArchetypePage() {
             const source = evidence ? sourceById.get(evidence.sourceId) : undefined;
             return (
               <article className="life-card" key={card.id} data-testid={`life-card-${card.id}`}>
-                <p className="eyebrow">{CONTENT_TYPE_LABELS[card.contentType]}</p>
+                <p className="eyebrow">
+                  {CONTENT_TYPE_LABELS[card.contentType]} ·{' '}
+                  {EDITORIAL_LABEL_LABELS[card.editorialLabel]}
+                </p>
                 <h3>{card.title}</h3>
                 <p>{card.body}</p>
                 {evidence ? (
@@ -158,10 +166,17 @@ export default function ArchetypePage() {
         <div className="media-grid">
           {archetype.media.map((asset) => (
             <figure key={asset.id} data-testid={`media-${asset.id}`}>
-              <div className="media-placeholder" role="img" aria-label={asset.alt}>
-                <span>{asset.kind === 'ai_illustration' ? 'AI illustration' : 'Illustrative image'}</span>
-              </div>
+              {asset.url ? (
+                <img className="role-image" src={asset.url} alt={asset.alt} loading="lazy" />
+              ) : (
+                <div className="media-placeholder" role="img" aria-label={asset.alt}>
+                  <span>
+                    {asset.kind === 'ai_illustration' ? 'AI illustration' : 'Illustrative image'}
+                  </span>
+                </div>
+              )}
               <figcaption>
+                {asset.kind === 'ai_illustration' ? 'AI illustration' : 'Illustrative photo'} ·{' '}
                 {asset.source} · {asset.author} · {asset.license}
               </figcaption>
             </figure>
@@ -176,7 +191,8 @@ export default function ArchetypePage() {
             const source = sourceById.get(evidence.sourceId);
             return (
               <li key={evidence.id} id={`evidence-${evidence.id}`} data-testid={`evidence-${evidence.id}`}>
-                <strong>{CONTENT_TYPE_LABELS[evidence.contentType]}</strong> {evidence.claim}{' '}
+                <strong>{CONTENT_TYPE_LABELS[evidence.contentType]}</strong> ·{' '}
+                {EDITORIAL_LABEL_LABELS[evidence.editorialLabel]} {evidence.claim}{' '}
                 {source?.title} · {evidence.referenceYear} · {evidence.region}
               </li>
             );

@@ -1,0 +1,528 @@
+import type { Archetype } from '../domain/types';
+
+export const SERVICE_ARCHETYPE: Archetype = {
+  id: 'archetype-service',
+  nameEn: 'County Service Worker',
+  nameZh: '县域服务业从业者',
+  domain: 'Service & Care Work',
+  region: 'Inland county town',
+  occupationTags: ['service', 'care work'],
+  lifeStageTags: ['mid career', 'family with children'],
+  economyBand: 'lower-middle income',
+  summary:
+    'A household supported by shop, care and service work in an inland county town.',
+  status: 'Published',
+  contentVersion: 'sample-archetype-service-1',
+  updatedAt: '2026-11-30',
+  lifeProfile: {
+    definition:
+      'A synthetic sample of households supported by shop, care and service work in an inland county town.',
+    inclusion:
+      'At least one household member earns income from local retail, food service, cleaning or care work.',
+    exclusion:
+      'Households with no local service income and no county-town residence.',
+    population: 'Illustrative only; no population estimate is claimed.',
+    demographics:
+      'Mixed ages, often two generations, with school-age children in many households.',
+    work:
+      'Shop shifts, cleaning, food service, elder care and seasonal service work.',
+    income:
+      'A modest local wage with limited overtime and occasional informal work.',
+    assets: 'Small savings; housing is often family-owned or shared.',
+    housing:
+      'Older rented flats or family-owned homes near the county center.',
+    consumption:
+      'Frugal spending; food, schooling and elder care take priority.',
+    protection:
+      'Public health schemes and partial employer coverage; gaps vary.',
+    geography:
+      'County towns and surrounding service corridors in inland provinces.',
+    mobility:
+      'Some workers move between counties and nearby cities for work.',
+    limitations:
+      'Synthetic fixture; cannot support production mapping or population claims.',
+  },
+  lifeStory: {
+    sections: {
+      at_a_glance:
+        'A household where shop and care shifts set the rhythm of the day.',
+      where_home_is:
+        'Home is an older flat or family house near the county center.',
+      work_and_survival:
+        'Work is local, often split between shop, cleaning and care shifts.',
+      money_and_reality:
+        'Income is modest; school and elder-care costs shape every budget.',
+      a_day_in_their_life:
+        'A shift starts early, with errands and family care fitted around it.',
+      family_and_relationships:
+        'Grandparents, parents and children often share care across nearby homes.',
+      mind_culture_free_time:
+        'Free time is small; nearby markets and family visits matter.',
+      hopes_choices_challenges:
+        'The hope is steadier hours and a more predictable family budget.',
+      unexpected_details:
+        'The same person may combine shop work with elder care in the same week.',
+      regional_variations:
+        'County towns vary with local industry and proximity to larger cities.',
+    },
+  },
+  personas: [
+    {
+      id: 'persona-lina',
+      label: 'Composite Persona',
+      name: 'Lina',
+      background: 'A shop assistant and part-time elder-care worker in a county town.',
+      work: 'Six-day shop shifts with occasional care visits.',
+      income: 'A modest base wage plus small care payments.',
+      housing: 'Rents a two-room flat near the county center.',
+      family: 'One school-age child; parents live nearby.',
+      daily: 'Opens the shop, handles school pickup, and visits an elderly neighbor.',
+      culture: 'Family meals and short videos are the main leisure.',
+      hopes: 'Wants steadier hours and lower school costs.',
+      challenges: 'Low wage, school expenses and care responsibilities.',
+      evidenceIds: ['svc-ev-1', 'svc-ev-2', 'svc-ev-3'],
+    },
+    {
+      id: 'persona-wei',
+      label: 'Illustrative Profile',
+      name: 'Wei',
+      background:
+        'A cleaner and building caretaker who has worked in the county for years.',
+      work: 'Cleaning shifts and small repair jobs.',
+      income: 'Irregular monthly pay with no overtime.',
+      housing: 'Lives in an older family-owned house.',
+      family: 'Spouse works locally; an adult child works in a nearby city.',
+      daily: 'Starts before offices open and checks on an elderly parent.',
+      culture: 'Neighborhood chats and a weekly market.',
+      hopes: 'Wants stable pension and fewer health worries.',
+      challenges: 'Health, irregular work and the cost of elder care.',
+      evidenceIds: ['svc-ev-4', 'svc-ev-5', 'svc-ev-6'],
+    },
+  ],
+  lifeCards: [
+    {
+      id: 'svc-lc-1',
+      title: 'Split shifts',
+      body: 'Shop and care work are often split across the day, leaving little continuous rest.',
+      contentType: 'research_finding',
+      editorialLabel: 'supported_fact',
+      evidenceId: 'svc-ev-2',
+    },
+    {
+      id: 'svc-lc-2',
+      title: 'County housing',
+      body: 'Older flats and family homes are common near the county center.',
+      contentType: 'composite_scenario',
+      editorialLabel: 'illustrative_detail',
+      evidenceId: 'svc-ev-3',
+    },
+    {
+      id: 'svc-lc-3',
+      title: 'School costs',
+      body: 'School fees, tutoring and transport compete with food and care spending.',
+      contentType: 'research_finding',
+      editorialLabel: 'supported_fact',
+      evidenceId: 'svc-ev-4',
+    },
+    {
+      id: 'svc-lc-4',
+      title: 'Elder care',
+      body: 'Care responsibilities often fall on nearby family members.',
+      contentType: 'research_finding',
+      editorialLabel: 'supported_fact',
+      evidenceId: 'svc-ev-5',
+    },
+    {
+      id: 'svc-lc-5',
+      title: 'Local market',
+      body: 'A weekly market is a practical place to buy food and meet neighbors.',
+      contentType: 'composite_scenario',
+      editorialLabel: 'illustrative_detail',
+      evidenceId: 'svc-ev-3',
+    },
+    {
+      id: 'svc-lc-6',
+      title: 'Commuting',
+      body: 'Some workers commute to nearby towns for service jobs.',
+      contentType: 'research_finding',
+      editorialLabel: 'reasoned_synthesis',
+      evidenceId: 'svc-ev-6',
+    },
+  ],
+  evidence: [
+    {
+      id: 'svc-ev-1',
+      claim: 'The sample service household income band is illustrative.',
+      sourceId: 'source-nbs-2024',
+      referenceYear: 2024,
+      region: 'Inland county',
+      contentType: 'statistical_fact',
+      editorialLabel: 'supported_fact',
+      synthetic: true,
+    },
+    {
+      id: 'svc-ev-2',
+      claim: 'Shop and care shifts are often split across the day in this sample.',
+      sourceId: 'source-field-notes-2025',
+      referenceYear: 2025,
+      region: 'Inland county',
+      contentType: 'research_finding',
+      editorialLabel: 'supported_fact',
+      synthetic: true,
+    },
+    {
+      id: 'svc-ev-3',
+      claim: 'The composite persona describes an older flat near the county center.',
+      sourceId: 'source-cfps-2022',
+      referenceYear: 2022,
+      region: 'Inland county',
+      contentType: 'composite_scenario',
+      editorialLabel: 'illustrative_detail',
+      synthetic: true,
+    },
+    {
+      id: 'svc-ev-4',
+      claim: 'School and transport costs shape household budgets in this sample.',
+      sourceId: 'source-field-notes-2025',
+      referenceYear: 2025,
+      region: 'Inland county',
+      contentType: 'research_finding',
+      editorialLabel: 'supported_fact',
+      synthetic: true,
+    },
+    {
+      id: 'svc-ev-5',
+      claim: 'Nearby family members often share elder care.',
+      sourceId: 'source-field-notes-2025',
+      referenceYear: 2025,
+      region: 'Inland county',
+      contentType: 'research_finding',
+      editorialLabel: 'supported_fact',
+      synthetic: true,
+    },
+    {
+      id: 'svc-ev-6',
+      claim: 'Service workers may commute between county towns and nearby cities.',
+      sourceId: 'source-migration-study-2023',
+      referenceYear: 2023,
+      region: 'China',
+      contentType: 'research_finding',
+      editorialLabel: 'reasoned_synthesis',
+      synthetic: true,
+    },
+  ],
+  media: [
+    {
+      id: 'svc-media-1',
+      kind: 'photo',
+      source: 'Unsplash prototype image',
+      author: 'Unsplash contributor',
+      license: 'Prototype-only; license pending verification',
+      scope: 'Illustrative scene only',
+      expiresAt: '2027-12-31',
+      alt: 'A county-town market street with small shops and shoppers.',
+      url: 'https://images.unsplash.com/photo-1750513450692-8674319f31fb?auto=format&fit=crop&w=1200&q=82',
+      synthetic: true,
+    },
+    {
+      id: 'svc-media-2',
+      kind: 'photo',
+      source: 'Unsplash prototype image',
+      author: 'Unsplash contributor',
+      license: 'Prototype-only; license pending verification',
+      scope: 'Illustrative scene only',
+      expiresAt: '2027-12-31',
+      alt: 'Older residential buildings near a county-town center.',
+      url: 'https://images.unsplash.com/photo-1697859654964-3efe30b6f1ec?auto=format&fit=crop&w=1200&q=82',
+      synthetic: true,
+    },
+    {
+      id: 'svc-media-3',
+      kind: 'photo',
+      source: 'Unsplash prototype image',
+      author: 'Unsplash contributor',
+      license: 'Prototype-only; license pending verification',
+      scope: 'Illustrative scene only',
+      expiresAt: '2027-12-31',
+      alt: 'A shop counter with everyday goods.',
+      url: 'https://images.unsplash.com/photo-1750513450692-8674319f31fb?auto=format&fit=crop&w=1200&q=82',
+      synthetic: true,
+    },
+    {
+      id: 'svc-media-4',
+      kind: 'photo',
+      source: 'Unsplash prototype image',
+      author: 'Unsplash contributor',
+      license: 'Prototype-only; license pending verification',
+      scope: 'Illustrative scene only',
+      expiresAt: '2027-12-31',
+      alt: 'A road connecting a county town to nearby villages.',
+      url: 'https://images.unsplash.com/photo-1776687856110-a1f738a07a6b?auto=format&fit=crop&w=1200&q=82',
+      synthetic: true,
+    },
+  ],
+  synthetic: true,
+};
+
+export const RURAL_ARCHETYPE: Archetype = {
+  id: 'archetype-rural',
+  nameEn: 'Rural Commuting Household',
+  nameZh: '乡村通勤家庭',
+  domain: 'Rural & Agricultural Life',
+  region: 'Inland agricultural county',
+  occupationTags: ['agriculture', 'commuting'],
+  lifeStageTags: ['established household', 'multigenerational'],
+  economyBand: 'lower income',
+  summary:
+    'A multigenerational household combining farm work, local commuting and family care.',
+  status: 'Published',
+  contentVersion: 'sample-archetype-rural-1',
+  updatedAt: '2026-11-30',
+  lifeProfile: {
+    definition:
+      'A synthetic sample of rural households that combine small-scale farming with commuting to nearby towns.',
+    inclusion:
+      'Households with farm income and at least one member commuting to local non-farm work.',
+    exclusion:
+      'Urban households with no agricultural or rural residence tie.',
+    population: 'Illustrative only; no population estimate is claimed.',
+    demographics:
+      'Multigenerational households with older adults and school-age children.',
+    work:
+      'Seasonal farm work, local construction, transport and small trade.',
+    income:
+      'A low and seasonal cash income supplemented by remittances.',
+    assets: 'Land use rights, a family house and limited savings.',
+    housing: 'Self-built family housing in a village or township.',
+    consumption:
+      'Frugal; food from the farm and spending focused on school and health.',
+    protection:
+      'Public health schemes and limited pension coverage.',
+    geography:
+      'Inland agricultural counties and township corridors.',
+    mobility:
+      'Commuting to nearby towns and seasonal migration.',
+    limitations:
+      'Synthetic fixture; cannot support production mapping or population claims.',
+  },
+  lifeStory: {
+    sections: {
+      at_a_glance:
+        'A multigenerational household where farm work, commuting and care overlap.',
+      where_home_is:
+        'Home is a self-built family house in a village or township.',
+      work_and_survival:
+        'Farm seasons set the year; local commuting fills the cash gaps.',
+      money_and_reality:
+        'Cash is seasonal; school, health and travel costs dominate.',
+      a_day_in_their_life:
+        'The day starts with the farm and ends with family care.',
+      family_and_relationships:
+        'Three generations often share a house and its costs.',
+      mind_culture_free_time:
+        'Village visits, markets and family meals fill the little free time.',
+      hopes_choices_challenges:
+        'The hope is a steadier income and family nearby.',
+      unexpected_details:
+        'A household may farm, run a small shop and commute at the same time.',
+      regional_variations:
+        'Land, transport and proximity to towns change the mix of work.',
+    },
+  },
+  personas: [
+    {
+      id: 'persona-fang',
+      label: 'Composite Persona',
+      name: 'Fang',
+      background: 'A farmer and grandparent caregiver in a village household.',
+      work: 'Seasonal field work and small livestock.',
+      income: 'Farm sales and remittances from adult children.',
+      housing: 'Lives in a self-built family house.',
+      family: 'Adult children work in a city; a grandchild lives at home.',
+      daily: 'Starts with the fields, then prepares meals and checks schoolwork.',
+      culture: 'Village visits and a weekly market.',
+      hopes: 'Wants health stability and more family time.',
+      challenges: 'Seasonal income and care responsibilities.',
+      evidenceIds: ['rural-ev-1', 'rural-ev-2', 'rural-ev-3'],
+    },
+    {
+      id: 'persona-bo',
+      label: 'Illustrative Profile',
+      name: 'Bo',
+      background:
+        'A commuter who works in township logistics while helping on the family farm.',
+      work: 'Drives and handles parcels; helps with harvests.',
+      income: 'A small logistics wage plus farm income.',
+      housing: 'Lives with parents in the family house.',
+      family: 'Spouse works in a nearby shop; one child.',
+      daily: 'Commutes to the township and returns for family dinner.',
+      culture: 'Phone videos and nearby town outings.',
+      hopes: 'Wants to build a small local business.',
+      challenges: 'Travel time, childcare and seasonal cash flow.',
+      evidenceIds: ['rural-ev-4', 'rural-ev-5', 'rural-ev-6'],
+    },
+  ],
+  lifeCards: [
+    {
+      id: 'rural-lc-1',
+      title: 'Seasonal harvest',
+      body: 'Farm income rises and falls with the harvest and local weather.',
+      contentType: 'research_finding',
+      editorialLabel: 'supported_fact',
+      evidenceId: 'rural-ev-2',
+    },
+    {
+      id: 'rural-lc-2',
+      title: 'Family house',
+      body: 'Many households live in a self-built family house in the village.',
+      contentType: 'composite_scenario',
+      editorialLabel: 'illustrative_detail',
+      evidenceId: 'rural-ev-3',
+    },
+    {
+      id: 'rural-lc-3',
+      title: 'Commuting for cash',
+      body: 'At least one member often commutes to a township or nearby city for non-farm work.',
+      contentType: 'research_finding',
+      editorialLabel: 'supported_fact',
+      evidenceId: 'rural-ev-4',
+    },
+    {
+      id: 'rural-lc-4',
+      title: 'Three generations',
+      body: 'Grandparents, parents and children often share housing and care.',
+      contentType: 'research_finding',
+      editorialLabel: 'supported_fact',
+      evidenceId: 'rural-ev-5',
+    },
+    {
+      id: 'rural-lc-5',
+      title: 'Village market',
+      body: 'A weekly market is a practical place to buy food and meet neighbors.',
+      contentType: 'composite_scenario',
+      editorialLabel: 'illustrative_detail',
+      evidenceId: 'rural-ev-3',
+    },
+    {
+      id: 'rural-lc-6',
+      title: 'School and health costs',
+      body: 'School and health costs shape how seasonal cash is planned.',
+      contentType: 'research_finding',
+      editorialLabel: 'reasoned_synthesis',
+      evidenceId: 'rural-ev-6',
+    },
+  ],
+  evidence: [
+    {
+      id: 'rural-ev-1',
+      claim: 'The sample rural household income band is illustrative.',
+      sourceId: 'source-nbs-2024',
+      referenceYear: 2024,
+      region: 'Inland agricultural county',
+      contentType: 'statistical_fact',
+      editorialLabel: 'supported_fact',
+      synthetic: true,
+    },
+    {
+      id: 'rural-ev-2',
+      claim: 'Farm work is seasonal in this sample.',
+      sourceId: 'source-field-notes-2025',
+      referenceYear: 2025,
+      region: 'Inland agricultural county',
+      contentType: 'research_finding',
+      editorialLabel: 'supported_fact',
+      synthetic: true,
+    },
+    {
+      id: 'rural-ev-3',
+      claim: 'The composite persona describes a self-built family house.',
+      sourceId: 'source-cfps-2022',
+      referenceYear: 2022,
+      region: 'Inland agricultural county',
+      contentType: 'composite_scenario',
+      editorialLabel: 'illustrative_detail',
+      synthetic: true,
+    },
+    {
+      id: 'rural-ev-4',
+      claim: 'At least one household member commutes to local non-farm work.',
+      sourceId: 'source-migration-study-2023',
+      referenceYear: 2023,
+      region: 'China',
+      contentType: 'research_finding',
+      editorialLabel: 'supported_fact',
+      synthetic: true,
+    },
+    {
+      id: 'rural-ev-5',
+      claim: 'Three generations often share housing and care.',
+      sourceId: 'source-cfps-2022',
+      referenceYear: 2022,
+      region: 'Inland agricultural county',
+      contentType: 'research_finding',
+      editorialLabel: 'supported_fact',
+      synthetic: true,
+    },
+    {
+      id: 'rural-ev-6',
+      claim: 'School and health costs shape seasonal cash planning.',
+      sourceId: 'source-field-notes-2025',
+      referenceYear: 2025,
+      region: 'Inland agricultural county',
+      contentType: 'research_finding',
+      editorialLabel: 'reasoned_synthesis',
+      synthetic: true,
+    },
+  ],
+  media: [
+    {
+      id: 'rural-media-1',
+      kind: 'photo',
+      source: 'Unsplash prototype image',
+      author: 'Unsplash contributor',
+      license: 'Prototype-only; license pending verification',
+      scope: 'Illustrative scene only',
+      expiresAt: '2027-12-31',
+      alt: 'A rural village road with family homes and fields.',
+      url: 'https://images.unsplash.com/photo-1776687856110-a1f738a07a6b?auto=format&fit=crop&w=1200&q=82',
+      synthetic: true,
+    },
+    {
+      id: 'rural-media-2',
+      kind: 'photo',
+      source: 'Unsplash prototype image',
+      author: 'Unsplash contributor',
+      license: 'Prototype-only; license pending verification',
+      scope: 'Illustrative scene only',
+      expiresAt: '2027-12-31',
+      alt: 'A township market street with small shops.',
+      url: 'https://images.unsplash.com/photo-1750513450692-8674319f31fb?auto=format&fit=crop&w=1200&q=82',
+      synthetic: true,
+    },
+    {
+      id: 'rural-media-3',
+      kind: 'photo',
+      source: 'Unsplash prototype image',
+      author: 'Unsplash contributor',
+      license: 'Prototype-only; license pending verification',
+      scope: 'Illustrative scene only',
+      expiresAt: '2027-12-31',
+      alt: 'A road connecting a village to a nearby township.',
+      url: 'https://images.unsplash.com/photo-1697859654964-3efe30b6f1ec?auto=format&fit=crop&w=1200&q=82',
+      synthetic: true,
+    },
+    {
+      id: 'rural-media-4',
+      kind: 'photo',
+      source: 'Unsplash prototype image',
+      author: 'Unsplash contributor',
+      license: 'Prototype-only; license pending verification',
+      scope: 'Illustrative scene only',
+      expiresAt: '2027-12-31',
+      alt: 'A family courtyard beside fields and a village house.',
+      url: 'https://images.unsplash.com/photo-1776687856110-a1f738a07a6b?auto=format&fit=crop&w=1200&q=82',
+      synthetic: true,
+    },
+  ],
+  synthetic: true,
+};

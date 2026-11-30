@@ -24,6 +24,8 @@ export type ContentType =
   | 'real_case'
   | 'composite_scenario';
 
+export type EditorialLabel = 'supported_fact' | 'reasoned_synthesis' | 'illustrative_detail';
+
 export type ContentState =
   | 'Idea'
   | 'Researching'
@@ -243,6 +245,7 @@ export interface LifeCard {
   title: string;
   body: string;
   contentType: ContentType;
+  editorialLabel: EditorialLabel;
   evidenceId: string;
 }
 
@@ -253,6 +256,7 @@ export interface EvidenceItem {
   referenceYear: number;
   region: string;
   contentType: ContentType;
+  editorialLabel: EditorialLabel;
   synthetic: true;
 }
 
@@ -265,6 +269,7 @@ export interface MediaAsset {
   scope: string;
   expiresAt: string;
   alt: string;
+  url?: string;
   synthetic: true;
 }
 
@@ -294,6 +299,7 @@ export interface Archetype {
   summary: string;
   status: ContentState;
   contentVersion: string;
+  updatedAt: string;
   lifeProfile: LifeProfile;
   lifeStory: LifeStory;
   personas: CompositePersona[];

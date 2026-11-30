@@ -67,6 +67,24 @@ describe('mapping pipeline', () => {
     expect(result).not.toHaveProperty('similarity');
   });
 
+  it('can match a different pilot role for a service-worker profile', () => {
+    const serviceProfile = normalizeAnswers(
+      {
+        ...answers,
+        occupation: 'service',
+        household_income: '25_50k',
+        household_size: 2,
+        housing_burden: 'moderate',
+        education: 'some_college',
+        income_stability: 'stable',
+      },
+      ASSESSMENT_TEMPLATE,
+    );
+    const result = mapProfile(serviceProfile, 'Complete');
+    expect(result.primaryMatch.candidate.id).toBe('candidate-service');
+    expect(result.primaryMatch.candidate.archetypeId).toBe('archetype-service');
+  });
+
   it('downgrades missing core dimensions to exploration', () => {
     const incomplete = normalizeAnswers(
       {

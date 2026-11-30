@@ -13,6 +13,8 @@ describe('Atlas and archetype pages', () => {
 
     expect(screen.getByTestId('atlas')).toBeInTheDocument();
     expect(screen.getByTestId('atlas-card-archetype-factory')).toBeInTheDocument();
+    expect(screen.getByTestId('atlas-card-archetype-service')).toBeInTheDocument();
+    expect(screen.getByTestId('atlas-card-archetype-rural')).toBeInTheDocument();
     expect(screen.getByText(/not ranked by social status/i)).toBeInTheDocument();
     expect(screen.getByTestId('domain-Rural & Agricultural Life')).toBeInTheDocument();
   });
@@ -21,10 +23,10 @@ describe('Atlas and archetype pages', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    await user.click(screen.getByRole('button', { name: 'Rural & Agricultural Life' }));
+    await user.click(screen.getByRole('button', { name: 'Youth & Education' }));
     expect(screen.getByText(/no published profiles match/i)).toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Clear filters' }));
+    await user.click(screen.getByRole('button', { name: /^Clear filters$/ }));
     expect(screen.getByTestId('atlas-card-archetype-factory')).toBeInTheDocument();
   });
 
@@ -44,6 +46,17 @@ describe('Atlas and archetype pages', () => {
     expect(
       document.querySelector('meta[property="og:title"]')?.getAttribute('content'),
     ).toContain('Factory Shift Worker Household');
+  });
+
+  it('renders the service pilot role with truth labels and updated date', () => {
+    window.location.hash = '#/atlas/archetype-service';
+    render(<App />);
+
+    expect(screen.getByTestId('archetype-page')).toHaveTextContent('County Service Worker');
+    expect(screen.getByTestId('persona-persona-lina')).toHaveTextContent('Composite Persona');
+    expect(screen.getByTestId('life-card-svc-lc-1')).toHaveTextContent('Supported fact');
+    expect(screen.getByTestId('evidence-svc-ev-1')).toHaveTextContent('Supported fact');
+    expect(screen.getByText(/last updated 2026-11-30/i)).toBeInTheDocument();
   });
 
   it('does not expose an unpublished or unknown profile', () => {

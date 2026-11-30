@@ -1,10 +1,23 @@
 import { describe, expect, it } from 'vitest';
-import { ARCHETYPE, SOURCES } from '../data/synthetic';
+import { ARCHETYPE, ARCHETYPES, SOURCES } from '../data/synthetic';
 import { assertValidArchetype, validateArchetype } from './content-model';
 
 describe('content model validation', () => {
-  it('accepts the sample archetype', () => {
-    expect(validateArchetype(ARCHETYPE, SOURCES)).toEqual([]);
+  it('accepts all sample archetypes', () => {
+    for (const archetype of ARCHETYPES) {
+      expect(validateArchetype(archetype, SOURCES)).toEqual([]);
+    }
+  });
+
+  it('requires an updated date and editorial truth labels', () => {
+    const broken = structuredClone(ARCHETYPE);
+    broken.updatedAt = '';
+    broken.lifeCards[0].editorialLabel = 'unknown' as typeof broken.lifeCards[0]['editorialLabel'];
+    broken.evidence[0].editorialLabel = 'unknown' as typeof broken.evidence[0]['editorialLabel'];
+    const issues = validateArchetype(broken, SOURCES);
+    expect(issues.some((issue) => issue.path === 'updatedAt')).toBe(true);
+    expect(issues.some((issue) => issue.path.includes('lifeCards[0].editorialLabel'))).toBe(true);
+    expect(issues.some((issue) => issue.path.includes('evidence[0].editorialLabel'))).toBe(true);
   });
 
   it('requires all Life Story sections', () => {

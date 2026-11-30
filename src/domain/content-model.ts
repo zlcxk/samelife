@@ -3,6 +3,7 @@ import type {
   CompositePersona,
   ContentIssue,
   ContentType,
+  EditorialLabel,
   LifeStorySectionId,
   SourceRecord,
 } from './types';
@@ -63,6 +64,18 @@ export const CONTENT_TYPE_LABELS: Record<ContentType, string> = {
   composite_scenario: 'Composite scenario',
 };
 
+export const EDITORIAL_LABELS: EditorialLabel[] = [
+  'supported_fact',
+  'reasoned_synthesis',
+  'illustrative_detail',
+];
+
+export const EDITORIAL_LABEL_LABELS: Record<EditorialLabel, string> = {
+  supported_fact: 'Supported fact',
+  reasoned_synthesis: 'Reasoned synthesis',
+  illustrative_detail: 'Illustrative detail',
+};
+
 const STIGMATIZING_TERMS = ['loser', 'low class', 'failed', 'inferior', 'subhuman'];
 
 function isNonEmpty(value: string): boolean {
@@ -111,6 +124,9 @@ export function validateArchetype(
   }
   if (!isNonEmpty(archetype.region)) {
     issues.push({ path: 'region', message: 'Archetype needs a region for Atlas filters.' });
+  }
+  if (!isNonEmpty(archetype.updatedAt)) {
+    issues.push({ path: 'updatedAt', message: 'Archetype needs a last-edited date.' });
   }
   if (archetype.occupationTags.length === 0) {
     issues.push({ path: 'occupationTags', message: 'Archetype needs occupation tags.' });
@@ -165,6 +181,12 @@ export function validateArchetype(
         message: 'Life card needs a valid content type.',
       });
     }
+    if (!EDITORIAL_LABELS.includes(card.editorialLabel)) {
+      issues.push({
+        path: `lifeCards[${index}].editorialLabel`,
+        message: 'Life card needs an editorial truth label.',
+      });
+    }
   });
 
   archetype.evidence.forEach((evidence, index) => {
@@ -177,6 +199,12 @@ export function validateArchetype(
       issues.push({
         path: `evidence[${index}].sourceId`,
         message: `Unknown source ${evidence.sourceId}.`,
+      });
+    }
+    if (!EDITORIAL_LABELS.includes(evidence.editorialLabel)) {
+      issues.push({
+        path: `evidence[${index}].editorialLabel`,
+        message: 'Evidence item needs an editorial truth label.',
       });
     }
   });

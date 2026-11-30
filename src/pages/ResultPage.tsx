@@ -85,15 +85,25 @@ export default function ResultPage() {
         </div>
         {publishedArchetype?.media[0] ? (
           <figure className="result-visual" data-testid="role-preview">
-            <div
-              className="media-placeholder"
-              role="img"
-              aria-label={publishedArchetype.media[0].alt}
-            >
-              <span>Illustrative scene</span>
-            </div>
+            {publishedArchetype.media[0].url ? (
+              <img
+                className="result-visual__image"
+                src={publishedArchetype.media[0].url}
+                alt={publishedArchetype.media[0].alt}
+                loading="lazy"
+              />
+            ) : (
+              <div
+                className="media-placeholder"
+                role="img"
+                aria-label={publishedArchetype.media[0].alt}
+              >
+                <span>Illustrative scene</span>
+              </div>
+            )}
             <figcaption>
-              {publishedArchetype.media[0].source} · {publishedArchetype.media[0].license}
+              Illustrative scene · {publishedArchetype.media[0].source} ·{' '}
+              {publishedArchetype.media[0].license}
             </figcaption>
           </figure>
         ) : null}
