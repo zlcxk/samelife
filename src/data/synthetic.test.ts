@@ -57,6 +57,9 @@ describe('synthetic fixtures', () => {
       expect(
         archetype.media.every((asset) => asset.license && asset.expiresAt && asset.alt),
       ).toBe(true);
+      const urls = archetype.media.map((asset) => asset.url);
+      expect(new Set(urls).size).toBe(urls.length);
+      expect(urls.every((url) => url?.startsWith('/images/'))).toBe(true);
     }
   });
 

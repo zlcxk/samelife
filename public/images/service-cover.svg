@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="County-town street with small shops">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d9e5df"/><stop offset="100%" stop-color="#8baf9c"/></linearGradient></defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <rect y="520" width="1200" height="280" fill="#6f8f7d"/><rect x="110" y="300" width="260" height="220" fill="#f1eadc"/><rect x="400" y="250" width="300" height="270" fill="#e3d5bf"/><rect x="730" y="330" width="300" height="190" fill="#f1eadc"/><rect x="150" y="340" width="180" height="80" fill="#b8cfc3"/><rect x="450" y="300" width="200" height="80" fill="#b8cfc3"/><circle cx="1010" cy="170" r="50" fill="#f4cf86"/>
+  <rect x="32" y="32" width="320" height="42" rx="21" fill="rgba(255,255,255,0.82)"/>
+  <text x="56" y="60" font-family="sans-serif" font-size="18" fill="#33453b" letter-spacing="2">ILLUSTRATIVE SCENE</text>
+</svg>

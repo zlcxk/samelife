@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="Self-built family house and courtyard">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#ece1d0"/><stop offset="100%" stop-color="#b7a184"/></linearGradient></defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <rect y="560" width="1200" height="240" fill="#7d6b5b"/><rect x="150" y="260" width="420" height="300" fill="#f4eee4"/><path d="M120 260 L360 160 L600 260Z" fill="#9b5f45"/><rect x="220" y="330" width="110" height="90" fill="#a9bfc9"/><rect x="390" y="330" width="110" height="90" fill="#a9bfc9"/><rect x="290" y="450" width="120" height="110" fill="#8a5b44"/><rect x="700" y="360" width="330" height="200" fill="#d8c3a5"/><rect x="730" y="400" width="270" height="60" fill="#f7f1e6"/>
+  <rect x="32" y="32" width="320" height="42" rx="21" fill="rgba(255,255,255,0.82)"/>
+  <text x="56" y="60" font-family="sans-serif" font-size="18" fill="#33453b" letter-spacing="2">ILLUSTRATIVE SCENE</text>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-label="Industrial park at shift change">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#243447"/><stop offset="100%" stop-color="#5b6f82"/></linearGradient></defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <rect y="520" width="1200" height="280" fill="#1b2633"/><rect x="120" y="330" width="260" height="220" fill="#33475b"/><rect x="420" y="260" width="300" height="290" fill="#3f556b"/><rect x="760" y="350" width="220" height="200" fill="#2d4154"/><rect x="180" y="210" width="40" height="140" fill="#8a9bad"/><rect x="520" y="160" width="50" height="120" fill="#8a9bad"/><circle cx="1030" cy="180" r="54" fill="#f2c879"/>
+  <rect x="32" y="32" width="320" height="42" rx="21" fill="rgba(255,255,255,0.82)"/>
+  <text x="56" y="60" font-family="sans-serif" font-size="18" fill="#33453b" letter-spacing="2">ILLUSTRATIVE SCENE</text>
+</svg>
