@@ -12,7 +12,7 @@
 本 IR 按 [SAME LIFE 下一阶段 PRD v0.3](../../SAME_LIFE_Next_Iteration_PRD_v0.3.md) 完成六个 P0 收敛项。
 它收敛首页入口、结果页探索性表达、真实性标签、三个角色故事、地理画像与公共支持，并在基础问卷中补充家庭结构。
 它不新增角色、不扩大问卷题量、不新增地图/福利百科/复杂后台，也不伪造真实地址、政策资格或真实采访。
-范围边界以 [DR-012](../decisions/012-next-iteration-core-content.md) 为准。
+范围边界以 [DR-012](../decisions/012-next-iteration-core-content.md) 为准；首页标题、配图和顶部入口由 [DR-013](../decisions/013-home-editorial-refinement.md) 部分修订。
 
 ### 范围边界
 
@@ -73,11 +73,12 @@
 
 ## 执行结果
 
-- v0.3 代码执行于 `b45912dfeaf79960d3c9eb560bd49600b50410f2`。
+- v0.3 代码执行于 `9d6522e10e1ab493daf0c15318ee61e51261d515`。
 - `npm run typecheck`、`npm run lint`、`npm run test`、`npm run build`、`npm run test:e2e`、`npm run test:a11y`、`npm run test:responsive`、`npm run test:research` 和 `npx @sublang/spex lint` 均退出 0。
 - Vitest：16 个测试文件、76 个测试通过。
 - Playwright：16 个端到端测试通过；3 个 axe 测试通过，0 个 WCAG A/AA 违规；7 个响应式测试通过；2 个研究导出测试通过。
 - 首页、结果页、Atlas、角色页和移动端截图见 `evidence/IR-006/`。
+- 首页按 DR-013 使用大标题 `Your life, seen from another side.`，移除主视觉配图和顶部重复入口。
 - 当前合成内容中 `supported_fact` 数量为 0；无真实来源支持的声明已降级为 reasoned synthesis 或 illustrative detail。
 - 三个角色均包含地理画像、公共支持、完整故事、2 个 Persona、6 张 Life Card 和 4 张图片。
 - Basic Assessment 保持 12 题，新增家庭结构；`lifecycle` 移入 Detailed。
